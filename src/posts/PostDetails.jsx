@@ -291,15 +291,25 @@ export default function PostDetails() {
                             disabled={changingStatus}
                             onClick={() => {
                                 setChangingStatus(true)
-                                router.post('https://backend.imergebuddy.com/admin/posts/'+id+'/change-status', {  status: 'Rejected', reason: reason }, {
-                                    onSuccess: () => {
-                                        router.reload()
-                                        setShowRejectModal(false)
-                                        toast.success('Post Rejected')
-                                        setChangingStatus(false)
+                                axios.post('https://backend.imergebuddy.com/admin/posts/'+id+'/change-status', {  status: 'Rejected', reason: reason }, {
+                                  headers:{
+                                    Authorization: 'Bearer ' + localStorage.getItem('token')
+                                  }
+                                }
+                                ).then((res)=>{
+                                    const jsonRes=res.data
+                                   console.log(jsonRes)
+                                    if(jsonRes.success){
+                                        toast.success('Post rejected')
+                                        getPost()
                                     }
                                 }
-                                )
+                                ).catch((error)=>{
+                                    toast.error(error.message)
+                                }).finally(()=>{
+                                    setChangingStatus(false)
+                                })
+                                
                             }}>Submit</PrimaryButton>
                     </div>
                 </div>
