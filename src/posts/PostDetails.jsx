@@ -141,6 +141,7 @@ export default function PostDetails() {
                                             </tr>
                                         </table>
 
+{/*  */}
                                         <div className='mt-3 flex items-center gap-3 mb-3 pb-3 px-3'>
                                             <PrimaryButton onClick={() => {
                                                 router.post('/admin/posts/trending-status', { id: post.id, status: post.trending ? 0 : 1 }, {
