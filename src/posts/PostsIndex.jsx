@@ -69,7 +69,7 @@ export default function PostsIndex() {
                                     return <tr>
                                         <TableCell>
                                             <div className='flex items-start gap-3'>
-                                                <div className='w-16 h-16 flex items-center justify-center border'>
+                                                <div className='w-16 h-16 flex items-center justify-center border border-neutral-200 rounded'>
                                                     <img className=' rounded h-16' src={item.image} alt="" />
                                                 </div>
                                                 <div className='flex-1'>
