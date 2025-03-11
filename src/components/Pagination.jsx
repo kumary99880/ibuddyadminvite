@@ -1,0 +1,61 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import React from 'react'
+import { useSearchParams } from 'react-router'
+
+export default function Pagination({ data }) {
+
+    const [searchParams, setSearchParams] = useSearchParams()
+
+    const totalPages=data.totalPages
+    return (
+       <div className='flex items-center'>
+         <div className='flex items-center flex-1 py-5 text-base gap-5'>
+            <div className='cursor-pointer flex items-center gap-2 hover:text-[#CE0058]' onClick={() => {
+                if (data.prevPage) {
+                    setSearchParams({ page: data.prevPage })
+                }
+            }}>
+                <ArrowLeft size={18}></ArrowLeft> Prev
+            </div>
+
+           {/* create loop of numbers using total Pages */}
+
+           {
+                Array.from(Array(totalPages).keys()).map((page)=>{
+                     return page<10? <div className={`cursor-pointer hover:text-[#CE0058] ${data.page==(page+1)?'text-[#CE0058]':''}`} onClick={()=>{
+                          setSearchParams({page:page+1})
+                     }}>
+                          {page+1}
+                     </div>:null
+                })
+           }
+
+{
+                totalPages>10?<div className='cursor-pointer'>...</div>:null
+           }
+
+           {
+                totalPages>10?<div className={`cursor-pointer hover:text-[#CE0058] ${data.page==totalPages?'text-[#CE0058]':''}`} onClick={()=>{
+                    setSearchParams({page:totalPages})
+                }}>
+                    {totalPages}
+                </div>:null
+           }
+
+            <div className='cursor-pointer flex items-center gap-2 hover:text-[#CE0058]' onClick={()=>{
+                if(data.nextPage){
+                    setSearchParams({page:data.nextPage})
+                }
+            }}>
+                Next
+
+                <ArrowRight size={18}></ArrowRight>
+            </div>
+        </div>
+
+        <div className='text-base'>
+            Total Item: {data.totalDocs}
+        </div>
+       </div>
+    )
+}

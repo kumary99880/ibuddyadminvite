@@ -2,8 +2,9 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import TableHead from '../components/TableHead'
 import TableCell from '../components/TableCell'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { Eye } from 'lucide-react'
+import Pagination from '../components/Pagination'
 
 export default function PostsIndex() {
 
@@ -11,11 +12,12 @@ export default function PostsIndex() {
 
     const [loading, setLoading] = useState(false)
 
+    const [searchParams, setSearchParams] = useSearchParams()
 
-    const getPosts = async () => {
+    const getPosts = async (page) => {
         try {
             setLoading(true)
-            const res = await axios.get('https://backend.imergebuddy.com/admin/posts', {
+            const res = await axios.get('https://backend.imergebuddy.com/admin/posts?page='+page, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
@@ -31,8 +33,8 @@ export default function PostsIndex() {
     }
 
     useEffect(() => {
-        getPosts()
-    }, [])
+        getPosts(searchParams.get('page') || 1)
+    }, [searchParams])
     return (
         <div className="">
 
@@ -123,6 +125,10 @@ export default function PostsIndex() {
                             }
                         </tbody>
                     </table>
+
+                  { !loading && <div className='px-4'>
+                    <Pagination data={posts} />
+                    </div>}
                 </div>
             </div>
         </div>
