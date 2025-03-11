@@ -15,7 +15,7 @@ export default function Pagination({ data }) {
                     setSearchParams({ page: data.prevPage })
                 }
             }}>
-                <ArrowLeft size={18}></ArrowLeft> Prev
+                <ArrowLeft size={15}></ArrowLeft> Prev
             </div>
 
            {/* create loop of numbers using total Pages */}
@@ -49,7 +49,7 @@ export default function Pagination({ data }) {
             }}>
                 Next
 
-                <ArrowRight size={18}></ArrowRight>
+                <ArrowRight size={15}></ArrowRight>
             </div>
         </div>
 

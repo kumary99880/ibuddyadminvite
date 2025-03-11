@@ -301,6 +301,7 @@ export default function PostDetails() {
                                    console.log(jsonRes)
                                     if(jsonRes.success){
                                         toast.success('Post rejected')
+                                        setShowRejectModal(false)
                                         getPost()
                                     }
                                 }
@@ -309,7 +310,7 @@ export default function PostDetails() {
                                 }).finally(()=>{
                                     setChangingStatus(false)
                                 })
-                                
+
                             }}>Submit</PrimaryButton>
                     </div>
                 </div>

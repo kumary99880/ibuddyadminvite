@@ -14,6 +14,7 @@ import { ToastContainer } from 'react-toastify'
 import SlidesIndex from './masters/slides/SlidesIndex'
 import PostsIndex from './posts/PostsIndex'
 import PostDetails from './posts/PostDetails'
+import UsersIndex from './users/UsersIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -38,6 +39,8 @@ function App() {
               <Route path='/posts' element={<PostsIndex />}></Route>
               <Route path='/posts/:id' element={<PostDetails />}></Route>
 
+
+              <Route path='/users' element={<UsersIndex />}></Route>
 
 
               <Route path='/slides' element={<SlidesIndex />}></Route>
