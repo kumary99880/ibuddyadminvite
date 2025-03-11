@@ -291,7 +291,7 @@ export default function PostDetails() {
                             disabled={changingStatus}
                             onClick={() => {
                                 setChangingStatus(true)
-                                router.post('/admin/posts/change-status', { id: post.id, status: 'Rejected', reason: reason }, {
+                                router.post('https://backend.imergebuddy.com/admin/posts/'+id+'/change-status', {  status: 'Rejected', reason: reason }, {
                                     onSuccess: () => {
                                         router.reload()
                                         setShowRejectModal(false)
