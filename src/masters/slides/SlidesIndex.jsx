@@ -1,0 +1,211 @@
+import React, { useEffect, useState } from 'react'
+import PrimaryButton from '../../components/PrimaryButton';
+import { Delete, Plus } from 'lucide-react';
+import Modal from '../../components/Modal';
+import FileUploader from '../../components/FileUploader';
+import InputLabel from '../../components/InputLabel';
+import TableHead from '../../components/TableHead';
+import TableCell from '../../components/TableCell';
+import axios from 'axios';
+import { useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
+import Select from '../../components/Select';
+
+export default function SlidesIndex() {
+
+    const [showModal, setShowModal] = useState(false);
+    const [imageError, setImageError] = useState(null);
+
+    const [slides, setSlides] = useState(null);
+
+
+    const getSlides = async () => {
+        const response = await axios.get('https://backend.imergebuddy.com/admin/slides', {
+            headers: {
+                Authorization: 'Bearer ' + localStorage.getItem('token')
+            }
+        })
+        const jsonRes = response.data
+        setSlides(jsonRes.data)
+    }
+
+
+    const [contests, setContests] = useState([])
+
+
+    const getContests = () => {
+        console.log('getting contests',localStorage.getItem('token'))
+        axios.get('https://backend.imergebuddy.com/admin/contests', {
+            headers: {
+                Authorization: 'Bearer ' + localStorage.getItem('token')
+            }
+        }).then(res => {
+            setContests(res.data.data)
+        })
+    }
+
+
+
+    useEffect(() => {
+        getSlides()
+        getContests()
+    }, [])
+
+
+    const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
+        defaultValues: {
+            image: null,
+            contest_id: ''
+        }
+    });
+
+    const onSubmit = async (data) => {
+        console.log(data)
+        try {
+            const formData = new FormData();
+            formData.append('image', data.image)
+            formData.append('contest_id', data.contest_id)
+
+            const response = await axios.post('https://backend.imergebuddy.com/admin/slides', formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                    Authorization: 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+
+            const jsonRes = response.data
+            console.log(jsonRes)
+            if (jsonRes.success) {
+                getSlides()
+                setShowModal(false)
+                toast.success('Slide added successfully')
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    const deleteSlide = async (id) => {
+        try {
+            const response = await axios.delete('https://backend.imergebuddy.com/admin/slides/' + id, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+            const jsonRes = response.data
+            console.log(jsonRes)
+            if (jsonRes.success) {
+                getSlides()
+                toast.success('Slide deleted successfully')
+            }
+        }
+        catch (error) {
+            console.log(error)
+        }
+    }
+
+    return (
+
+        <div className="">
+            <div className='flex'>
+                <div className=" cursor-pointer w-full mb-4 flex items-end justify-end ">
+                    <PrimaryButton
+                        onClick={() => {
+                            setShowModal(true);
+                        }}
+                    > <Plus size={16} className='mr-1'></Plus>
+                        Add Slide</PrimaryButton>
+                </div>
+
+
+                <Modal
+                    show={showModal}
+                    maxWidth="lg"
+                    title={'Add New Slide'}
+
+                    onClose={() => {
+                        setShowModal(false);
+                    }}
+                >
+                    <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-4">
+                        <form onSubmit={handleSubmit(onSubmit)} >
+
+                            <div className="mb-3">
+                                <InputLabel>Image <span className="text-red-500">*</span></InputLabel>
+                                <FileUploader
+                                    onChange={(val) => {
+                                       setValue('image', val)
+                                    }}
+                                />
+                                {imageError && (
+                                    <p className="text-red-500 text-sm mt-2">{imageError}</p>
+                                )}
+                            </div>
+
+                            <div className="mb-3">
+                                <InputLabel>Contest</InputLabel>
+                                <Select {...register('contest_id')}>
+                                    <option value=''>Select Contest</option>
+                                    {
+                                        contests.map((item) => {
+                                            return <option value={item._id}>{item.title}</option>
+                                        })
+                                    }
+                                </Select>
+                            </div>
+
+
+                            <PrimaryButton type="submit">Add</PrimaryButton>
+                        </form>
+                    </div>
+                </Modal>
+
+
+            </div>
+            {
+                slides &&
+                <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                    <table className='w-full'>
+                        <thead>
+                            <tr>
+                                <TableHead>#</TableHead>
+                                <TableHead>Image</TableHead>
+                                <TableHead>Contest</TableHead>
+
+
+                                <TableHead>Action</TableHead>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                slides == null ? null : slides.map((item, index) => {
+                                    return <tr>
+                                        <TableCell>{index + 1}</TableCell>
+
+                                        <TableCell>
+                                            <img width={70} src={item.image}></img>
+                                        </TableCell>
+
+
+                                        <TableCell>
+                                            {item.contest?.title}
+                                        </TableCell>
+
+
+
+
+                                        <TableCell> <Delete size={18} className='cursor-pointer' onClick={() => {
+                                            if (confirm('Are you sure you want to delete it?')) {
+                                                deleteSlide(item._id);
+                                            }
+                                        }}>Delete</Delete></TableCell>
+                                    </tr>
+                                })
+                            }
+                        </tbody>
+                    </table>
+                </div>}
+        </div>
+    )
+}

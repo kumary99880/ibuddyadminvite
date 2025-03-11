@@ -1,0 +1,54 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import Dashboard from './Dashboard'
+import Login from './Login'
+import AdminLayout from './layouts/AdminLayout'
+import ContestIndex from './contests/ContestIndex'
+import { AuthProvider } from './contexts/AuthContext'
+import CreateContest from './contests/CreateContest'
+import EditContest from './contests/EditContest'
+import { ToastContainer } from 'react-toastify'
+import SlidesIndex from './masters/slides/SlidesIndex'
+import PostsIndex from './posts/PostsIndex'
+import PostDetails from './posts/PostDetails'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <>
+    <ToastContainer
+    hideProgressBar
+    />
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path='/' element={<Navigate to={'/dashboard'} />}></Route>
+            <Route path={'/login'} element={<Login />}></Route>
+            <Route element={<AdminLayout />}>
+              <Route path='/dashboard' element={<Dashboard />}></Route>
+              <Route path='/contests' element={<ContestIndex />}></Route>
+              <Route path='/contests/create' element={<CreateContest />}></Route>
+              <Route path='/contests/:id/edit' element={<EditContest />}></Route>
+
+
+              <Route path='/posts' element={<PostsIndex />}></Route>
+              <Route path='/posts/:id' element={<PostDetails />}></Route>
+
+
+
+              <Route path='/slides' element={<SlidesIndex />}></Route>
+
+
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </>
+  )
+}
+
+export default App

@@ -1,0 +1,305 @@
+import axios from 'axios'
+import React, { useEffect, useState } from 'react'
+import { useParams } from 'react-router'
+import Modal from '../components/Modal'
+import ReactPlayer from 'react-player'
+import TableCell from '../components/TableCell'
+import { Edit } from 'lucide-react'
+import PrimaryButton from '../components/PrimaryButton'
+import { toast } from 'react-toastify'
+import InputLabel from '../components/InputLabel'
+import Select from '../components/Select'
+import TextArea from '../components/TextArea'
+
+export default function PostDetails() {
+
+    const { id } = useParams()
+
+    const [post, setPost] = useState(null)
+
+    const [contests, setContests] = useState([])
+
+    const [showChangeContestModal, setShowChangeContestModal] = useState(false)
+
+    const [contestId, setContestId] = useState(null)
+
+    const [changingContest, setChangingContest] = useState(false)
+
+    const [showRejectModal, setShowRejectModal] = useState(false)
+
+    const [changingStatus, setChangingStatus] = useState(false)
+
+    const [reason, setReason] = useState('')
+
+
+    const tabs = ['Information', 'Review History']
+
+    const [selTab, setSelTab] = useState(tabs[0])
+
+
+
+    const getPost = async () => {
+        try {
+            const response = await axios.get('https://backend.imergebuddy.com/admin/posts/' + id, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+            const jsonRes = response.data
+            setPost(jsonRes.data)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    useEffect(() => {
+        getPost()
+    }, [])
+
+
+    return (
+       post &&  <div>
+
+            <div>
+                <div className='rounded flex items-start gap-5'>
+                    <div className='bg-white w-1/3'>
+                        <ReactPlayer
+
+                            className='w-32' width={'100%'} height={'500px'} controls url={post.video_url}></ReactPlayer>
+                    </div>
+
+                    <div className='flex-1'>
+                        <div className='flex gap-3 items-center mb-3'>
+                            {
+                                tabs.map((item) => {
+                                    return <div
+                                        onClick={() => {
+                                            setSelTab(item)
+                                        }}
+                                        className={` px-3 py-2 cursor-pointer text-sm rounded ${item == selTab ? 'bg-[#CE0058] text-white' : 'bg-neutral-200'}`}>{item}</div>
+                                })
+                            }
+                        </div>
+                        <div className='bg-white rounded'>
+
+
+
+
+                            <div>
+                                {
+                                    selTab == 'Information' &&
+                                    <>
+                                        <table>
+                                            <tr>
+                                                <TableCell>Caption</TableCell>
+                                                <TableCell>{post.desc}</TableCell>
+                                            </tr>
+
+                                            <tr>
+                                                <TableCell>User</TableCell>
+                                                <TableCell>{post.user?.name} ({post.user?.username})</TableCell>
+                                            </tr>
+
+                                            <tr>
+                                                <TableCell>Contest</TableCell>
+                                                <TableCell>
+                                                    <div className='flex gap-3'>
+                                                        {post.contest?.title}
+                                                        <Edit size={18} className='text-blue-600 cursor-pointer' onClick={() => {
+                                                            setShowChangeContestModal(true)
+                                                        }}></Edit>
+                                                    </div>
+                                                </TableCell>
+                                            </tr>
+
+                                            <tr>
+                                                <TableCell>Published On</TableCell>
+                                                <TableCell>{post.fcreated_at}</TableCell>
+                                            </tr>
+
+                                            <tr>
+                                                <TableCell>Likes</TableCell>
+                                                <TableCell>{post.likes_count}</TableCell>
+                                            </tr>
+
+                                         <tr>
+                                                    <TableCell>Engagement</TableCell>
+                                                    <TableCell>{post.engagement}</TableCell>
+                                                </tr>
+                                            
+
+                                            <tr>
+                                                <TableCell>Dislikes</TableCell>
+                                                <TableCell>{post.dislikes_count}</TableCell>
+                                            </tr>
+
+                                            <tr>
+                                                <TableCell>
+                                                    <strong>Status</strong>
+                                                </TableCell>
+                                                <TableCell>{post.status}</TableCell>
+                                            </tr>
+                                        </table>
+
+
+                                        <div className='mt-3 flex items-center gap-3 mb-3 pb-3 px-3'>
+                                            <PrimaryButton onClick={() => {
+                                                router.post('/admin/posts/trending-status', { id: post.id, status: post.trending ? 0 : 1 }, {
+                                                    onSuccess: () => {
+                                                        router.reload()
+                                                        toast.success('Trending status updated')
+                                                    }
+                                                })
+                                            }}>
+                                                {
+                                                    post.trending ? 'Remove from Trending' : 'Add to Trending'
+                                                }
+                                            </PrimaryButton>
+
+                                            <PrimaryButton onClick={() => {
+                                                router.post('/admin/posts/boost-status', { id: post.id, status: post.boost ? 0 : 1 }, {
+                                                    onSuccess: () => {
+                                                        router.reload()
+                                                        toast.success('Boost status updated')
+                                                    }
+                                                })
+                                            }}>
+                                                {
+                                                    post.boost ? 'Remove from Boost' : 'Boost Post'
+                                                }
+                                            </PrimaryButton>
+
+
+                                            {post.status != 'Published' &&
+                                                <PrimaryButton onClick={() => {
+                                                    router.post('/admin/posts/change-status', { id: post.id, status: 'Published' }, {
+                                                        onSuccess: () => {
+                                                            router.reload()
+                                                            setShowRejectModal(false)
+                                                            toast.success('Post Published')
+                                                            setChangingStatus(false)
+                                                        }
+                                                    }
+                                                    )
+                                                }}>
+                                                    Publish
+                                                </PrimaryButton>
+                                            }
+
+                                            {post.status != 'Rejected' && post.status != 'Published' && <PrimaryButton onClick={() => {
+                                                setShowRejectModal(true)
+                                            }}>
+                                                Reject
+                                            </PrimaryButton>}
+                                        </div>
+                                    </>
+                                }
+
+                                {
+                                    selTab == 'Review History' &&
+                                   <></>
+                                }
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+
+                </div>
+            </div>
+
+
+            <Modal
+
+                show={showChangeContestModal}
+                onClose={() => {
+                    setShowChangeContestModal(false)
+                }}
+            >
+                <div className='p-4'>
+                    <h3 className='font-semibold'>Change Contest</h3>
+                    <div className='mt-2'>
+                        <div className='mb-3'>
+                            <InputLabel>Contest</InputLabel>
+                            <Select
+
+                                onChange={(e) => {
+                                    setContestId(e.target.value)
+                                }
+                                }>
+                                {
+                                    contests.map(contest => {
+                                        return <option value={contest.id} selected={contest.id == post.contest_id}>{contest.title}</option>
+                                    }
+                                    )
+                                }
+                            </Select>
+
+                        </div>
+
+                        <PrimaryButton
+                            disabled={changingContest}
+                            onClick={() => {
+                                setChangingContest(true)
+                                router.post('/admin/posts/change-contest', { id: post.id, contest_id: contestId }, {
+                                    onSuccess: () => {
+                                        router.reload()
+                                        setShowChangeContestModal(false)
+                                        toast.success('Contest updated')
+                                    },
+                                    onError: (error) => {
+                                        toast.error(error.message)
+                                    },
+                                    onFinish: () => {
+                                        setChangingContest(false)
+                                    }
+                                }
+                                )
+                            }}>Update</PrimaryButton>
+                    </div>
+                </div>
+            </Modal>
+
+
+
+
+
+            <Modal
+
+                show={showRejectModal}
+                onClose={() => {
+                    setShowRejectModal(false)
+                }}
+            >
+                <div className='p-4'>
+                    <h3 className='font-semibold'>Reject Post</h3>
+                    <div className='mt-2'>
+                        <div className='mb-3'>
+                            <InputLabel>Reason</InputLabel>
+                            <TextArea value={reason} onChange={(e) => {
+                                setReason(e.target.value)
+                            }}></TextArea>
+                        </div>
+
+                        <PrimaryButton
+                            disabled={changingStatus}
+                            onClick={() => {
+                                setChangingStatus(true)
+                                router.post('/admin/posts/change-status', { id: post.id, status: 'Rejected', reason: reason }, {
+                                    onSuccess: () => {
+                                        router.reload()
+                                        setShowRejectModal(false)
+                                        toast.success('Post Rejected')
+                                        setChangingStatus(false)
+                                    }
+                                }
+                                )
+                            }}>Submit</PrimaryButton>
+                    </div>
+                </div>
+            </Modal>
+        </div>
+    )
+}
