@@ -64,7 +64,6 @@ export default function Sidebar({ mobile = false, onClose,user }) {
 
                 <SidebarLink href={'/event-orders'} title={'Event Bookings'} icon={<List size={18}></List>} />
 
-                <SidebarLink href={'/albums'} title={'Gallery'} icon={<Image size={18}></Image>} />
 
 
 
