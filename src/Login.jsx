@@ -7,12 +7,15 @@ import InputError from './components/InputError'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 import useAuth from './contexts/AuthContext'
+import { Navigate } from 'react-router'
 
 export default function Login() {
 
-    const {login}=useAuth()
+    const {login,loggedIn}=useAuth()
 
     const {register,handleSubmit,formState: { errors,isSubmitting }}=useForm()
+
+    
 
     const onSubmit=async(data)=>{
         console.log(data)
@@ -31,7 +34,7 @@ export default function Login() {
         }
     }
   return (
-    <div className='h-screen flex justify-center items-center'>
+    loggedIn?<Navigate to={'/dashboard'} />:  <div className='h-screen flex justify-center items-center'>
         <div className='w-[500px] bg-white shadow px-8 py-8 rounded-2xl'>
             <h2 className='font-semibold text-xl mb-4'>Login</h2>
             <form onSubmit={handleSubmit(onSubmit)}>
