@@ -115,7 +115,7 @@ export default function PostsIndex() {
                                         </TableCell>
 
                                         <TableCell>
-                                            <Link to={'/admin/posts/' + item._id}>
+                                            <Link to={'/posts/' + item._id}>
                                                 <Eye size={17}></Eye></Link>
                                         </TableCell>
                                     </tr>

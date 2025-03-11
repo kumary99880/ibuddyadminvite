@@ -58,7 +58,7 @@ export default function PostDetails() {
 
 
     return (
-       post &&  <div>
+        post && <div>
 
             <div>
                 <div className='rounded flex items-start gap-5'>
@@ -114,7 +114,7 @@ export default function PostDetails() {
 
                                             <tr>
                                                 <TableCell>Published On</TableCell>
-                                                <TableCell>{post.fcreated_at}</TableCell>
+                                                <TableCell>{post.fcreatedAt}</TableCell>
                                             </tr>
 
                                             <tr>
@@ -122,11 +122,11 @@ export default function PostDetails() {
                                                 <TableCell>{post.likes_count}</TableCell>
                                             </tr>
 
-                                         <tr>
-                                                    <TableCell>Engagement</TableCell>
-                                                    <TableCell>{post.engagement}</TableCell>
-                                                </tr>
-                                            
+                                            <tr>
+                                                <TableCell>Engagement</TableCell>
+                                                <TableCell>{post.engagement}</TableCell>
+                                            </tr>
+
 
                                             <tr>
                                                 <TableCell>Dislikes</TableCell>
@@ -172,15 +172,19 @@ export default function PostDetails() {
 
                                             {post.status != 'Published' &&
                                                 <PrimaryButton onClick={() => {
-                                                    router.post('/admin/posts/change-status', { id: post.id, status: 'Published' }, {
-                                                        onSuccess: () => {
-                                                            router.reload()
-                                                            setShowRejectModal(false)
-                                                            toast.success('Post Published')
-                                                            setChangingStatus(false)
+                                                    axios.post('https://backend.imergebuddy.com/admin/posts/'+id+'/change-status', { status: 'Published' }, {
+                                                        headers: {
+                                                            Authorization: 'Bearer ' + localStorage.getItem('token')
                                                         }
                                                     }
-                                                    )
+                                                    ).then((res)=>{
+                                                        const jsonRes=res.data
+                                                       console.log(jsonRes)
+                                                        if(jsonRes.success){
+                                                            toast.success('Post published')
+                                                            getPost()
+                                                        }
+                                                    })
                                                 }}>
                                                     Publish
                                                 </PrimaryButton>
@@ -197,7 +201,7 @@ export default function PostDetails() {
 
                                 {
                                     selTab == 'Review History' &&
-                                   <></>
+                                    <></>
                                 }
                             </div>
                         </div>
@@ -262,7 +266,7 @@ export default function PostDetails() {
                 </div>
             </Modal>
 
-{/*  */}
+            {/*  */}
 
 
 
