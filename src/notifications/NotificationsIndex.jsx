@@ -1,0 +1,66 @@
+import axios from 'axios'
+import React, { useEffect, useState } from 'react'
+import TableHead from '../components/TableHead'
+import TableCell from '../components/TableCell'
+import { useSearchParams } from 'react-router'
+import Pagination from '../components/Pagination'
+
+export default function NotificationsIndex() {
+
+    const [notifications, setNotifications] = useState(null)
+
+    const [searchParams, setSearchParams] = useSearchParams()
+    const getNotifications = (page) => {
+        console.log('getting notifications', localStorage.getItem('token'))
+        axios.get('https://backend.imergebuddy.com/admin/notifications', {
+            headers: {
+                Authorization: 'Bearer ' + localStorage.getItem('token')
+            }
+        }).then(res => {
+            setNotifications(res.data.data)
+        }
+        )
+    }
+
+    useEffect(() => {
+        getNotifications(searchParams.get('page') || 1)
+    }, [searchParams])
+    return (
+        <div className='rounded bg-white'>
+            <table className='w-full'>
+                <thead>
+                    <tr>
+                        <TableHead>Title</TableHead>
+                        <TableHead>Body</TableHead>
+                        <TableHead>Image</TableHead>
+
+                        <TableHead>Date & Time</TableHead>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        notifications && notifications.docs.map((item, index) => {
+                            return <tr key={index}>
+                                <TableCell>{item.title}</TableCell>
+                                <TableCell>{item.body}</TableCell>
+                                <TableCell><img src={item.image} width={100}></img></TableCell>
+
+                                <TableCell>{item.createdAt}</TableCell>
+                            </tr>
+                        })
+                    }
+                </tbody>
+            </table>
+
+            {
+                notifications && notifications.docs.length==0?<div className='text-center my-4 text-sm'>No notifications found</div>:null
+
+            }
+            {
+                notifications && <div className='px-4'>
+                    <Pagination data={notifications} />
+                </div>
+            }
+        </div>
+    )
+}

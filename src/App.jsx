@@ -15,15 +15,17 @@ import SlidesIndex from './masters/slides/SlidesIndex'
 import PostsIndex from './posts/PostsIndex'
 import PostDetails from './posts/PostDetails'
 import UsersIndex from './users/UsersIndex'
+import NotificationsIndex from './notifications/NotificationsIndex'
+import CreateNotificaiton from './notifications/CreateNotificaiton'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-    <ToastContainer
-    hideProgressBar
-    />
+      <ToastContainer
+        hideProgressBar
+      />
       <AuthProvider>
         <BrowserRouter>
           <Routes>
@@ -44,6 +46,11 @@ function App() {
 
 
               <Route path='/slides' element={<SlidesIndex />}></Route>
+
+              <Route path='/notifications' element={<NotificationsIndex />}></Route>
+              <Route path='/notifications/create' element={<CreateNotificaiton />}></Route>
+
+
 
 
             </Route>
