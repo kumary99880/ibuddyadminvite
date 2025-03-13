@@ -53,6 +53,8 @@ export default function Sidebar({ mobile = false, onClose,user }) {
                 <SidebarLink title={'Events Management'} icon={<Menu size={18} />}>
                     <SidebarLink href={'/events'} title={'All Events'}  />
                     <SidebarLink href={'/events/create'} title={'Event Participations'}  />
+                    <SidebarLink href={'/events/categories'} title={'Event Categories'}  />
+
 
                 </SidebarLink>
 

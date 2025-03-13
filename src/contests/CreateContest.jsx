@@ -67,20 +67,18 @@ export default function CreateContest() {
             <form onSubmit={handleSubmit(onSubmit)} >
                 <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-4">
 
-                    <div className='flex gap-5 mb-3'>
-                        <div className="w-full">
+                        <div className="w-full mb-3">
                             <InputLabel>Title  <span className="text-red-500">*</span></InputLabel>
                             <TextBox className={'w-full'} type="text" name="title" placeholder="Title"  {...register('title', { required: 'This field is required' })}></TextBox>
                             {errors.title && <InputError message={errors.title.message} />}
                         </div>
 
-                        <div className="w-full">
+                        <div className="w-full mb-3">
                             <InputLabel>Slug <span className="text-red-500">*</span></InputLabel>
                             <TextBox className={'w-full'} type="text" name="slug" placeholder="Slug"   {...register('slug', { required: 'This field is required' })}></TextBox>
                             {errors.slug && <InputError message={errors.slug.message} />}
 
                         </div>
-                    </div>
 
 
 
@@ -114,6 +112,7 @@ export default function CreateContest() {
                     <div className="mb-3">
                         <InputLabel>Description</InputLabel>
                         <Editor
+                        className='h-64'
                             onChange={(e) => {
                                 setValue('description', e.target.value)
                             }}
@@ -123,20 +122,7 @@ export default function CreateContest() {
                         </Editor>
                     </div>
 
-                    <div className="mb-3">
-                        <InputLabel>What to win</InputLabel>
-                        <Editor
-                            onChange={(e) => {
-                                setValue('what_to_win', e.target.value)
-                            }
-                            }
-
-                            value={watch('what_to_win')}
-
-                        >
-
-                        </Editor>
-                    </div>
+                  
 
                 </div>
 
