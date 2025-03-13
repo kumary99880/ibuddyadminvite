@@ -2,7 +2,7 @@ import React from 'react'
 import { useEffect } from 'react';
 import { useState } from 'react'
 import { ArrowRight, ChevronRight } from 'lucide-react'
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 export default function SidebarLink({ title, icon, href, children, badge }) {
 
@@ -13,7 +13,9 @@ export default function SidebarLink({ title, icon, href, children, badge }) {
 
     console.log(children)
 
-    if (window.location.pathname == href) {
+    const location=useLocation()
+
+    if (location.pathname == href) {
         active = true;
 
 

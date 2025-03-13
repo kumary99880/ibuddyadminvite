@@ -39,9 +39,9 @@ export default function UsersIndex() {
 
     <div className="bg-white overflow-hidden sm:rounded-lg mt-3">
 
-      <div className="w-full overflow-y-auto">
+      <div className="w-full  overflow-y-auto">
 
-        <table className='w-full '>
+        <table className='w-full'>
           <thead>
             <tr>
               <TableHead>Name</TableHead>
@@ -53,20 +53,19 @@ export default function UsersIndex() {
               <TableHead>Available Points</TableHead>
 
 
-              <TableHead>No of votes</TableHead>
 
               <TableHead>Age</TableHead>
               <TableHead>Gender</TableHead>
 
 
-              <TableHead>Last Login At</TableHead>
+              <TableHead className={'min-w-32'}>Last Login At</TableHead>
               <TableHead>Last Login IP</TableHead>
 
 
 
 
 
-              <TableHead>Joined On</TableHead>
+              <TableHead className={'min-w-32'}>Joined On</TableHead>
 
             </tr>
           </thead>
@@ -98,7 +97,6 @@ export default function UsersIndex() {
 
                   <TableCell>{item.points}</TableCell>
 
-                  <TableCell>{item.no_of_votes}</TableCell>
 
                   <TableCell>{item.age}</TableCell>
                   <TableCell>{item.gender}</TableCell>
@@ -121,11 +119,11 @@ export default function UsersIndex() {
           </tbody>
         </table>
 
+     
+      </div>
       { !loading &&  <div className='px-4'>
             <Pagination data={users} />
         </div>}
-      </div>
-
     </div>
   </div>
   )

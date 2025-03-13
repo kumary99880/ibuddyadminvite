@@ -39,7 +39,7 @@ export default function PostsIndex() {
         <div className="">
 
 
-            <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg mt-3">
+            <div className="bg-white  shadow-sm sm:rounded-lg mt-3">
                 <div className='w-full overflow-y-auto'>
                     <table className='w-full '>
                         <thead>
@@ -113,7 +113,7 @@ export default function PostsIndex() {
 
 
                                         <TableCell>
-                                            {item.fcreated_at}
+                                            {item.createdAt}
                                         </TableCell>
 
                                         <TableCell>
@@ -126,10 +126,11 @@ export default function PostsIndex() {
                         </tbody>
                     </table>
 
-                  { !loading && <div className='px-4'>
+                 
+                </div>
+                { !loading && <div className='px-4'>
                     <Pagination data={posts} />
                     </div>}
-                </div>
             </div>
         </div>
 

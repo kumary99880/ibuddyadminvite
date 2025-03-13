@@ -1,3 +1,4 @@
+import axios from 'axios';
 import React, { createContext, useState, useEffect, useContext } from 'react';
 
 // Create the AuthContext
@@ -9,10 +10,30 @@ export const AuthProvider = ({ children }) => {
 
 
     const [loggedIn, setLoggedIn] = useState(localStorage.getItem('loggedIn'));
+    const [user, setUser] = useState(null);
 
     useEffect(() => {
-
+        if( loggedIn){
+            getUserInfo()
+        }
     }, []);
+
+
+    const getUserInfo=async()=>{
+        try {
+            const response=await axios.get('https://backend.imergebuddy.com/admin/user-info', {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+            const jsonRes=response.data
+            if(jsonRes.success){
+                setUser(jsonRes.data)
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
 
     const login=(token,uid)=>{
@@ -20,9 +41,18 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem('loggedIn', true)
         localStorage.setItem('token', token)
         localStorage.setItem('uid', uid)
+        getUserInfo()
     }
+
+    const logout=()=>{
+        setLoggedIn(false)
+        setUser(null)
+       
+        localStorage.clear()
+    }
+
     return (
-        <AuthContext.Provider value={{ loggedIn, login }}>
+        <AuthContext.Provider value={{ loggedIn, login,user,logout }}>
             {children}
         </AuthContext.Provider>
     );
