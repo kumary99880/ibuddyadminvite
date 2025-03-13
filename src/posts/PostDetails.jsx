@@ -143,12 +143,27 @@ export default function PostDetails() {
 
 
                                         <div className='mt-3 flex items-center gap-3 mb-3 pb-3 px-3'>
-                                            <PrimaryButton onClick={() => {
-                                                router.post('/admin/posts/trending-status', { id: post.id, status: post.trending ? 0 : 1 }, {
-                                                    onSuccess: () => {
-                                                        router.reload()
-                                                        toast.success('Trending status updated')
+                                            <PrimaryButton
+                                            disabled={changingStatus}
+                                            onClick={() => {
+                                                setChangingStatus(true)
+                                                axios.post('https://backend.imergebuddy.com/admin/posts/' + id + '/change-trending', { trending: !post.trending }, {
+                                                    headers: {
+                                                        Authorization: 'Bearer ' + localStorage.getItem('token')
                                                     }
+                                                }
+                                                ).then((res) => {
+                                                    const jsonRes = res.data
+                                                    console.log(jsonRes)
+                                                    if (jsonRes.success) {
+                                                        toast.success(jsonRes.message)
+                                                        getPost()
+                                                    }
+                                                }
+                                                ).catch((error) => {
+                                                    toast.error(error.message)
+                                                }).finally(() => {
+                                                    setChangingStatus(false)
                                                 })
                                             }}>
                                                 {
@@ -156,14 +171,16 @@ export default function PostDetails() {
                                                 }
                                             </PrimaryButton>
 
-                                            <PrimaryButton onClick={() => {
-                                                router.post('/admin/posts/boost-status', { id: post.id, status: post.boost ? 0 : 1 }, {
-                                                    onSuccess: () => {
-                                                        router.reload()
-                                                        toast.success('Boost status updated')
-                                                    }
-                                                })
-                                            }}>
+                                            <PrimaryButton
+                                                className='!hidden'
+                                                onClick={() => {
+                                                    router.post('/admin/posts/boost-status', { id: post.id, status: post.boost ? 0 : 1 }, {
+                                                        onSuccess: () => {
+                                                            router.reload()
+                                                            toast.success('Boost status updated')
+                                                        }
+                                                    })
+                                                }}>
                                                 {
                                                     post.boost ? 'Remove from Boost' : 'Boost Post'
                                                 }
@@ -172,15 +189,15 @@ export default function PostDetails() {
 
                                             {post.status != 'Published' &&
                                                 <PrimaryButton onClick={() => {
-                                                    axios.post('https://backend.imergebuddy.com/admin/posts/'+id+'/change-status', { status: 'Published' }, {
+                                                    axios.post('https://backend.imergebuddy.com/admin/posts/' + id + '/change-status', { status: 'Published' }, {
                                                         headers: {
                                                             Authorization: 'Bearer ' + localStorage.getItem('token')
                                                         }
                                                     }
-                                                    ).then((res)=>{
-                                                        const jsonRes=res.data
-                                                       console.log(jsonRes)
-                                                        if(jsonRes.success){
+                                                    ).then((res) => {
+                                                        const jsonRes = res.data
+                                                        console.log(jsonRes)
+                                                        if (jsonRes.success) {
                                                             toast.success('Post published')
                                                             getPost()
                                                         }
@@ -291,23 +308,23 @@ export default function PostDetails() {
                             disabled={changingStatus}
                             onClick={() => {
                                 setChangingStatus(true)
-                                axios.post('https://backend.imergebuddy.com/admin/posts/'+id+'/change-status', {  status: 'Rejected', reason: reason }, {
-                                  headers:{
-                                    Authorization: 'Bearer ' + localStorage.getItem('token')
-                                  }
+                                axios.post('https://backend.imergebuddy.com/admin/posts/' + id + '/change-status', { status: 'Rejected', reason: reason }, {
+                                    headers: {
+                                        Authorization: 'Bearer ' + localStorage.getItem('token')
+                                    }
                                 }
-                                ).then((res)=>{
-                                    const jsonRes=res.data
-                                   console.log(jsonRes)
-                                    if(jsonRes.success){
+                                ).then((res) => {
+                                    const jsonRes = res.data
+                                    console.log(jsonRes)
+                                    if (jsonRes.success) {
                                         toast.success('Post rejected')
                                         setShowRejectModal(false)
                                         getPost()
                                     }
                                 }
-                                ).catch((error)=>{
+                                ).catch((error) => {
                                     toast.error(error.message)
-                                }).finally(()=>{
+                                }).finally(() => {
                                     setChangingStatus(false)
                                 })
 
