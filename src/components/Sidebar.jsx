@@ -24,19 +24,6 @@ export default function Sidebar({ mobile = false, onClose,user }) {
 
             <div className=''>
                 <SidebarLink href={'/dashboard'} title={'Dashboard'} icon={<Grid size={18}></Grid>} />
-                <SidebarLink href={'/shops'} title={'Shops'} icon={<ShoppingBag size={18}></ShoppingBag>} />
-
-                <SidebarLink href={'/vouchers'} title={'Manage Vouchers'} icon={<Percent size={18}></Percent>} />
-
-
-                
-                
-                <SidebarLink title={'Events Management'} icon={<Menu size={18} />}>
-                    <SidebarLink href={'/events'} title={'All Events'}  />
-                    <SidebarLink href={'/events/create'} title={'Event Participations'}  />
-
-                </SidebarLink>
-
 
                 <SidebarLink title={'Contests'} icon={<Box size={18} />}>
                     <SidebarLink href={'/contests'} title={'All Contests'}  />
@@ -53,6 +40,24 @@ export default function Sidebar({ mobile = false, onClose,user }) {
 
 
                 <SidebarLink href={'/posts'} title={'Posts'} icon={<Image size={18}></Image>} />
+
+                <SidebarLink href={'/users'} title={'Users'} icon={<Users size={18}></Users>} />
+
+                <SidebarLink href={'/shops'} title={'Shops'} icon={<ShoppingBag size={18}></ShoppingBag>} />
+
+                <SidebarLink href={'/vouchers'} title={'Manage Vouchers'} icon={<Percent size={18}></Percent>} />
+
+
+                
+                
+                <SidebarLink title={'Events Management'} icon={<Menu size={18} />}>
+                    <SidebarLink href={'/events'} title={'All Events'}  />
+                    <SidebarLink href={'/events/create'} title={'Event Participations'}  />
+
+                </SidebarLink>
+
+
+             
                 <SidebarLink href={'/link-clicks'} title={'Download Link Clicks'} icon={<Download size={18}></Download>} />
                 
 
@@ -68,7 +73,6 @@ export default function Sidebar({ mobile = false, onClose,user }) {
 
 
 
-                <SidebarLink href={'/users'} title={'Users'} icon={<Users size={18}></Users>} />
                 <SidebarLink title={'Gift Cards'} icon={<Percent size={18} />}>
                     <SidebarLink href={'/gift-card-brands'} title={'Manage Brands'}  />
                     <SidebarLink href={'/gift-card-variants'} title={'Manage Gift Card Variants'}  />

@@ -9,7 +9,7 @@ export default function Pagination({ data }) {
     const totalPages=data.totalPages
     return (
        <div className='flex items-center'>
-         <div className='flex items-center flex-1 py-5 text-base gap-5'>
+         <div className='flex items-center flex-1 py-5 text-sm gap-5'>
             <div className='cursor-pointer flex items-center gap-2 hover:text-[#CE0058]' onClick={() => {
                 if (data.prevPage) {
                     setSearchParams({ page: data.prevPage })
@@ -53,7 +53,7 @@ export default function Pagination({ data }) {
             </div>
         </div>
 
-        <div className='text-base'>
+        <div className='text-sm'>
             Total Item: {data.totalDocs}
         </div>
        </div>
