@@ -8,18 +8,13 @@ export default function AdminLayout() {
 
   const { loggedIn } = useAuth()
 
-  const [showMobileSidebar, setShowMobileSidebar] = React.useState(false)
 
   return (
     loggedIn ? <div className='relative'>
       <div className='h-screen fixed top-0 bottom-0 left-0 right-0 bg-neutral-100 -z-10'></div>
-      <Sidebar showMobileSidebar={showMobileSidebar} onClose={()=>{
-        setShowMobileSidebar(false)
-      }} />
+      <Sidebar />
 
-      <Topbar onSidebarToggle={()=>{
-        setShowMobileSidebar(!showMobileSidebar)
-      }} />
+      <Topbar  />
 
       <div className='md:ml-[18%] 2xl:ml-[15%] ml-0 p-4 bg-neutral-100 min-h-screen pt-20'>
         <Outlet></Outlet>

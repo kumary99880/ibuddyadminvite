@@ -28,7 +28,7 @@ export default function ContestIndex() {
 
     return (
 
-        <div className='bg-white'>
+        <div className='bg-white w-full overflow-y-auto'>
             <table className='w-full'>
                 <thead>
                     <TableHead>#</TableHead>

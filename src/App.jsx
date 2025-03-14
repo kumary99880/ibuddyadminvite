@@ -20,6 +20,7 @@ import CreateNotificaiton from './notifications/CreateNotificaiton'
 import EventCategories from './events/EventCategories'
 import EventsIndex from './events/EventsIndex'
 import GiftCardBrandsIndex from './giftCardBrands/GiftCardBrandsIndex'
+import { AppProvider } from './contexts/AppContext'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -30,6 +31,7 @@ function App() {
         hideProgressBar
       />
       <AuthProvider>
+        <AppProvider>
         <BrowserRouter>
           <Routes>
             <Route path='/' element={<Navigate to={'/dashboard'} />}></Route>
@@ -69,6 +71,7 @@ function App() {
             </Route>
           </Routes>
         </BrowserRouter>
+        </AppProvider>
       </AuthProvider>
     </>
   )

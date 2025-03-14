@@ -2,17 +2,20 @@ import { Menu } from 'lucide-react'
 import React from 'react'
 import Dropdown from './Dropdown'
 import useAuth from '../contexts/AuthContext'
+import useApp from '../contexts/AppContext'
 
 export default function Topbar({onSidebarToggle}) {
 
     const {user,logout}=useAuth()
+
+    const {toggleSidebar}=useApp()
     return (
         <div className='h-16 px-4 flex items-center bg-white shadow-sm fixed top-0 left-0 md:left-[18%] 2xl:left-[15%] right-0 z-10 gap-3'>
             <Menu size={17}
                 className='md:hidden'
                 onClick={() => {
                     
-                    onSidebarToggle()
+                    toggleSidebar()
                 }}
             />
             <div className='flex-1 font-semibold overflow-ellipsis line-clamp-1'>

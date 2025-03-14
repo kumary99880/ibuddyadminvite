@@ -3,12 +3,15 @@ import { useEffect } from 'react';
 import { useState } from 'react'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router';
+import useApp from '../contexts/AppContext';
 
 export default function SidebarLink({ title, icon, href, children, badge }) {
 
     const [expand, setExpand] = useState(false);
 
     var active = false;
+
+    const {closeSidebar}=useApp()
 
 
 
@@ -43,7 +46,11 @@ export default function SidebarLink({ title, icon, href, children, badge }) {
                         if (title == 'Posts') {
                             resetCounter()
                         }
+                        if(closeSidebar){
+                            closeSidebar()
+                        }
                     }
+                   
                 }}
                 className={`flex px-3 py-3 hover:text-[#CE0058] gap-3 items-center ${active ? 'text-[#CE0058]' : ''}`}>
                 {icon ? icon :

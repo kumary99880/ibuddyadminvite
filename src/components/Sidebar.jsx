@@ -2,16 +2,19 @@ import React from 'react'
 import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X } from 'lucide-react'
 import SidebarLink from './SidebarLink'
 import { Link } from 'react-router'
+import useApp from '../contexts/AppContext'
 
 export default function Sidebar({ mobile = false, showMobileSidebar=false, user ,onClose }) {
 
+    const {showSidebar,toggleSidebar,closeSidebar}=useApp()
+
     return (
-        <div className={`2xl:w-[15%] md:w-[18%] w-full bg-white shadow  left-0 top-0 bottom-0 overflow-y-auto duration-300  ${showMobileSidebar?'translate-x-0':'-translate-x-[100%]'} md:translate-x-0  fixed isidebar`}>
+        <div className={`2xl:w-[15%] md:w-[18%] w-full bg-white shadow  left-0 top-0 bottom-0 overflow-y-auto duration-300  ${showSidebar?'translate-x-0':'-translate-x-[100%]'} md:translate-x-0  fixed isidebar z-30`}>
             <div className='text-center py-3'>
                 <div className='py-4 px-4  justify-end md:hidden flex'>
                     <X size={18}
                         onClick={() => {
-                            onClose()
+                           closeSidebar()
                         }}
                     />
                 </div>
