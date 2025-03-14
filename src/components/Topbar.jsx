@@ -7,7 +7,7 @@ export default function Topbar() {
 
     const {user,logout}=useAuth()
     return (
-        <div className='h-16 px-4 flex items-center bg-white shadow-sm fixed top-0 left-0 md:left-[18%] 2xl:md-[15%] right-0 z-10 gap-3'>
+        <div className='h-16 px-4 flex items-center bg-white shadow-sm fixed top-0 left-0 md:left-[18%] 2xl:left-[15%] right-0 z-10 gap-3'>
             <Menu size={17}
                 className='md:hidden'
                 onClick={() => {
