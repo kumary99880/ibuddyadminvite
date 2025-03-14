@@ -46,7 +46,6 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
 
                 <SidebarLink href={'/users'} title={'Users'} icon={<Users size={18}></Users>} />
 
-                <SidebarLink href={'/shops'} title={'Shops'} icon={<ShoppingBag size={18}></ShoppingBag>} />
 
                 <SidebarLink href={'/vouchers'} title={'Manage Vouchers'} icon={<Percent size={18}></Percent>} />
 
@@ -61,6 +60,7 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
 
                 </SidebarLink>
 
+                <SidebarLink href={'/shops'} title={'Shops'} icon={<ShoppingBag size={18}></ShoppingBag>} />
 
 
                 <SidebarLink href={'/link-clicks'} title={'Download Link Clicks'} icon={<Download size={18}></Download>} />
