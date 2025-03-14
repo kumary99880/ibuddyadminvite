@@ -6,6 +6,26 @@ body{
 }
 
 
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #33333350;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #F3F4F6;
+  border-radius: 4px;
+}
+
+
+
+
+
 .isidebar::-webkit-scrollbar {
   width: 2px;
 }

@@ -26,7 +26,8 @@ export default function EditContest() {
             what_to_win: '',
             image: null,
             fimage: null,
-            small_description:''
+            small_description:'',
+            color:''
         }
     });
 
@@ -41,6 +42,7 @@ export default function EditContest() {
             formData.append('image', data.image)
             formData.append('fimage', data.fimage)
             formData.append('small_description', data.small_description)
+            formData.append('color', data.color)
 
             const response = await axios.put('https://backend.imergebuddy.com/admin/contests/'+id, formData, {
                 headers: {
@@ -78,6 +80,7 @@ export default function EditContest() {
         setValue('description', jsonRes.data.description)
         setValue('what_to_win', jsonRes.data.what_to_win)
         setValue('small_description', jsonRes.data.small_description)
+        setValue('color', jsonRes.data.color)
 
     }
 
@@ -157,6 +160,13 @@ export default function EditContest() {
 
                         </Editor>
                     </div>
+
+                    <div className="mb-3">
+                        <InputLabel>Color</InputLabel>
+                        <TextBox className={'w-full'} type="color" name="color" placeholder="Color"  {...register('color', { required: 'This field is required' })}></TextBox>
+                        {errors.color && <InputError message={errors.color.message} />}
+                    </div>
+
 {/* 
                     <div className="mb-3">
                         <InputLabel>What to win</InputLabel>

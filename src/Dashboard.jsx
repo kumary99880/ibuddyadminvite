@@ -1,7 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { data, Link, useSearchParams } from 'react-router'
-import { Eye } from 'lucide-react'
+import { Eye, User } from 'lucide-react'
 import TableHead from './components/TableHead'
 import TableCell from './components/TableCell'
 
@@ -16,8 +16,9 @@ import {
   Tooltip,
   Filler,
   Legend,
+  ArcElement,
 } from 'chart.js';
-import { Line } from 'react-chartjs-2';
+import { Line, Pie } from 'react-chartjs-2';
 
 ChartJS.register(
   CategoryScale,
@@ -27,8 +28,11 @@ ChartJS.register(
   Title,
   Tooltip,
   Filler,
-  Legend
+  Legend,
+  ArcElement
 );
+
+
 
 
 
@@ -39,6 +43,8 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false)
 
   const [usersData, setUsersData] = useState(null)
+
+  const [postsData, setPostsData] = useState(null)
 
   const getUsersChart = async () => {
     try {
@@ -57,74 +63,115 @@ export default function Dashboard() {
   }
 
 
-    const getPosts = async (page) => {
-      try {
-        setLoading(true)
-        const res = await axios.get('https://backend.imergebuddy.com/admin/posts?page=' + page, {
-          headers: {
-            Authorization: 'Bearer ' + localStorage.getItem('token')
-          }
-        })
-        const jsonRes = res.data
-        console.log(jsonRes.data)
-        setPosts(jsonRes.data)
-      } catch (error) {
-        alert(error.message)
-      } finally {
-        setLoading(false)
-      }
+  const getPostsPieData = async () => {
+    try {
+      const res = await axios.get('https://backend.imergebuddy.com/admin/posts-pie-data', {
+        headers: {
+          Authorization: 'Bearer ' + localStorage.getItem('token')
+        }
+      })
+      const jsonRes = res.data
+      console.log(jsonRes)
+      setPostsData(jsonRes.data)
+    } catch (error) {
+      alert(error.message)
     }
+  }
 
-    useEffect(() => {
-      getPosts(1)
-      getUsersChart()
-    }, [])
-    return (
-      <div className="">
+  const getPosts = async (page) => {
+    try {
+      setLoading(true)
+      const res = await axios.get('https://backend.imergebuddy.com/admin/posts?limit=5&page=' + page, {
+        headers: {
+          Authorization: 'Bearer ' + localStorage.getItem('token')
+        }
+      })
+      const jsonRes = res.data
+      console.log(jsonRes.data)
+      setPosts(jsonRes.data)
+    } catch (error) {
+      alert(error.message)
+    } finally {
+      setLoading(false)
+    }
+  }
 
-        <div className='bg-white rounded mb-4 px-4 pb-4'>
 
-          <div className='pt-3'>
-            <h3 className='font-semibold'>Users Data:</h3>
-          </div>
 
-          <Line
-            className='w-full h-64'
-            options={{
-              responsive: true,
-              scales: {
-                x: {
-                  grid: {
-                    display: false,
-                  },
-                },
-                y: {
-                  ticks: {
-                    stepSize: 200
-                  },
-                  grid: {
-                    display: false
-                  }
-                }
-              },
-            }}
-            data={{
-              labels: usersData?.map((item) => item.month),
-              datasets: [
-                {
-                  data: usersData?.map((item) => item.count),
-                  tension: 0.4,
-                  label: 'Users',
-                  borderColor: '#CE0058',
-                  backgroundColor: 'rgba(206, 0, 88, 0.1)',
-                  fill: true,
-                },
-              ],
-            }}
-          ></Line>
+  const [users, setUsers] = useState(null)
+
+
+  const getUsers = async (page) => {
+    try {
+      const response = await axios.get('https://backend.imergebuddy.com/admin/users?page=' + page, {
+        headers: {
+          Authorization: 'Bearer ' + localStorage.getItem('token')
+        }
+      })
+      const jsonRes = response.data
+      console.log(jsonRes)
+      setUsers(jsonRes.data)
+
+    } catch (error) {
+
+    } finally {
+    }
+  }
+
+
+  useEffect(() => {
+    getPosts(1)
+    getUsersChart()
+    getPostsPieData()
+    getUsers(1)
+  }, [])
+  return (
+    <div className="">
+
+      <div className='bg-white rounded mb-4 px-4 pb-4'>
+
+        <div className='pt-3'>
+          <h3 className='font-semibold'>Users Data:</h3>
         </div>
 
-        <div className="bg-white shadow-sm sm:rounded-lg mt-3">
+        <Line
+          className='w-full h-64'
+          options={{
+            responsive: true,
+            scales: {
+              x: {
+                grid: {
+                  display: false,
+                },
+              },
+              y: {
+                ticks: {
+                  stepSize: 200
+                },
+                grid: {
+                  display: false
+                }
+              }
+            },
+          }}
+          data={{
+            labels: usersData?.map((item) => item.month),
+            datasets: [
+              {
+                data: usersData?.map((item) => item.count),
+                tension: 0.4,
+                label: 'Users',
+                borderColor: '#CE0058',
+                backgroundColor: 'rgba(206, 0, 88, 0.1)',
+                fill: true,
+              },
+            ],
+          }}
+        ></Line>
+      </div>
+
+      <div className='flex gap-3'>
+        <div className="bg-white w-2/3 shadow-sm sm:rounded-lg mt-3">
 
           <div className='px-4 pt-3'>
             <h3 className='font-semibold'>Recently Addded Posts:</h3>
@@ -135,9 +182,7 @@ export default function Dashboard() {
                 <tr>
                   <TableHead>Post</TableHead>
                   <TableHead>User</TableHead>
-                  <TableHead>Contest</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead>Trending</TableHead>
                   <TableHead>Published At</TableHead>
                   <TableHead>Action</TableHead>
                 </tr>
@@ -153,20 +198,15 @@ export default function Dashboard() {
                             <div className='w-16 h-16 flex items-center justify-center border border-neutral-200 rounded'>
                               <img className='rounded h-16' src={item.image} alt="" />
                             </div>
-                            <div className='flex-1'>{item.desc}</div>
+                            <div className='flex-1'>
+                              <div className='flex-1 line-clamp-2'>{item.desc}</div>
+                              <div className='text-[#CE0058] font-semibold'>{item.contest?.title}</div>
+                            </div>
                           </div>
                         </TableCell>
                         <TableCell>{item.user?.name}</TableCell>
-                        <TableCell>{item.contest?.title}</TableCell>
                         <TableCell>{item.status}</TableCell>
-                        <TableCell>
-                          <span
-                            className={`inline-block py-1 px-2 text-xs rounded-full text-white ${item.trending == 1 ? 'bg-[#CE0058]' : 'bg-slate-700'
-                              }`}
-                          >
-                            {item.trending == 1 ? 'Trending' : 'Not.Trending'}
-                          </span>
-                        </TableCell>
+
                         <TableCell>{item.createdAt}</TableCell>
                         <TableCell>
                           <Link to={'/posts/' + item._id}>
@@ -181,6 +221,112 @@ export default function Dashboard() {
           </div>
 
         </div>
+
+        <div className='bg-white  w-1/3 mt-3 rodunded'>
+          <div className='px-4 pt-3'>
+            <h3 className='font-semibold'>Posts Chart:</h3>
+          </div>
+          <Pie
+            className='w-full mt-5'
+            options={{
+              responsive: true,
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                },
+              },
+            }}
+            data={{
+              labels: postsData?.map((item) => item.contest),
+              datasets: [
+                {
+                  data: postsData?.map((item) => item.count),
+                  backgroundColor: postsData?.map((item) => item.color),
+                  hoverOffset: 4,
+                },
+              ],
+            }}
+          ></Pie>
+        </div>
+
       </div>
-    )
-  }
+
+
+      <div className='bg-white rounded mt-5'>
+        <div className='px-4 pt-3'>
+          <h3 className='font-semibold'>Recently Joined Users:</h3>
+        </div>
+        <div className='w-full overflow-y-auto'>
+        <table className='w-full'>
+          <thead>
+            <tr>
+              <TableHead>Name</TableHead>
+              <TableHead>Username</TableHead>
+
+              <TableHead>Phone</TableHead>
+              <TableHead>Email</TableHead>
+
+
+
+
+              <TableHead className={'w-4'}>Age</TableHead>
+              <TableHead>Gender</TableHead>
+
+
+
+
+
+
+
+              <TableHead className={'min-w-32'}>Joined On</TableHead>
+
+            </tr>
+          </thead>
+          <tbody >
+            {
+              users && users.docs.map((item, index) => {
+                return <tr>
+                  <TableCell>
+                    <div className='flex gap-3'>
+                      <div className='w-12 h-12 border rounded items-center justify-center flex border-neutral-200'>
+                        {item.image != null ? <img src={item.image} className='w-12 h-12  rounded' /> :
+                          <User size={20}></User>
+                        }
+                      </div>
+                      <div className='flex-1'>
+                        <h4 className='font-semibold'>{item.name}</h4>
+                        <div>
+
+                        </div>
+                      </div>
+
+
+                    </div>
+                  </TableCell>
+                  <TableCell>{item.username}</TableCell>
+
+                  <TableCell>{item.phone}</TableCell>
+                  <TableCell>{item.email}</TableCell>
+
+
+
+                  <TableCell>{item.age}</TableCell>
+                  <TableCell>{item.gender}</TableCell>
+
+
+
+
+
+                  <TableCell>{item.createdAt}</TableCell>
+
+
+                </tr>
+              })
+            }
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  )
+}
