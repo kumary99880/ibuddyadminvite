@@ -11,7 +11,6 @@ export default function SidebarLink({ title, icon, href, children, badge }) {
     var active = false;
 
 
-    console.log(children)
 
     const location=useLocation()
 

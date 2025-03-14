@@ -61,11 +61,6 @@ export default function Sidebar({ mobile = false, onClose,user }) {
 
              
                 <SidebarLink href={'/link-clicks'} title={'Download Link Clicks'} icon={<Download size={18}></Download>} />
-                
-
-
-                <SidebarLink href={'/venues'} title={'Venues'} icon={<List size={18}></List>} />
-
 
 
 
@@ -100,7 +95,6 @@ export default function Sidebar({ mobile = false, onClose,user }) {
 
 
                 <SidebarLink title={'Masters'} icon={<Grid size={17} />}>
-                    <SidebarLink href='/categories' title={'Event Categories'} />
 
                     <SidebarLink href='/contest-categories' title={'Contest Categories'} />
 

@@ -14,7 +14,7 @@ export default function AdminLayout() {
 
       <Topbar />
 
-      <div className='ml-[18%] 2xl:ml-[15%] p-4 bg-neutral-100 min-h-screen pt-20'>
+      <div className='md:ml-[18%] 2xl:ml-[15%] ml-0 p-4 bg-neutral-100 min-h-screen pt-20'>
         <Outlet></Outlet>
       </div>
     </div> :
