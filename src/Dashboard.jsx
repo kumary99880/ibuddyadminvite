@@ -170,8 +170,8 @@ export default function Dashboard() {
         ></Line>
       </div>
 
-      <div className='flex gap-3'>
-        <div className="bg-white w-2/3 shadow-sm sm:rounded-lg mt-3">
+      <div className='flex gap-3 md:flex-row flex-col'>
+        <div className="bg-white md:w-2/3 shadow-sm sm:rounded-lg mt-3">
 
           <div className='px-4 pt-3'>
             <h3 className='font-semibold'>Recently Addded Posts:</h3>
@@ -222,7 +222,7 @@ export default function Dashboard() {
 
         </div>
 
-        <div className='bg-white  w-1/3 mt-3 rodunded'>
+        <div className='bg-white  md:w-1/3 mt-3 rodunded'>
           <div className='px-4 pt-3'>
             <h3 className='font-semibold'>Posts Chart:</h3>
           </div>
