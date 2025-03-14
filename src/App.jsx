@@ -19,6 +19,7 @@ import NotificationsIndex from './notifications/NotificationsIndex'
 import CreateNotificaiton from './notifications/CreateNotificaiton'
 import EventCategories from './events/EventCategories'
 import EventsIndex from './events/EventsIndex'
+import GiftCardBrandsIndex from './giftCardBrands/GiftCardBrandsIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -56,6 +57,9 @@ function App() {
               <Route path='/events' element={<EventsIndex />}></Route>
 
               <Route path='/events/categories' element={<EventCategories />}></Route>
+
+              <Route path='/gift-card-brands' element={<GiftCardBrandsIndex />}></Route>
+
 
 
 
