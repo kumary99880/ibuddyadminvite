@@ -3,7 +3,7 @@ import React from 'react'
 import Dropdown from './Dropdown'
 import useAuth from '../contexts/AuthContext'
 
-export default function Topbar() {
+export default function Topbar({onSidebarToggle}) {
 
     const {user,logout}=useAuth()
     return (
@@ -11,7 +11,8 @@ export default function Topbar() {
             <Menu size={17}
                 className='md:hidden'
                 onClick={() => {
-                    setShowSidebar(!showSidebar)
+                    
+                    onSidebarToggle()
                 }}
             />
             <div className='flex-1 font-semibold overflow-ellipsis line-clamp-1'>

@@ -3,10 +3,10 @@ import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, Sh
 import SidebarLink from './SidebarLink'
 import { Link } from 'react-router'
 
-export default function Sidebar({ mobile = false, onClose, user }) {
+export default function Sidebar({ mobile = false, showMobileSidebar=false, user ,onClose }) {
 
     return (
-        <div className={`2xl:w-[15%] w-[18%] bg-white shadow  left-0 top-0 bottom-0 overflow-y-auto  md:block fixed ${mobile ? 'w-full block right-0 z-40' : 'hidden'} isidebar`}>
+        <div className={`2xl:w-[15%] md:w-[18%] w-full bg-white shadow  left-0 top-0 bottom-0 overflow-y-auto duration-300  ${showMobileSidebar?'translate-x-0':'-translate-x-[100%]'} md:translate-x-0  fixed isidebar`}>
             <div className='text-center py-3'>
                 <div className='py-4 px-4  justify-end md:hidden flex'>
                     <X size={18}
