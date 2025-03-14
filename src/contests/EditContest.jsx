@@ -44,7 +44,8 @@ export default function EditContest() {
 
             const response = await axios.put('https://backend.imergebuddy.com/admin/contests/'+id, formData, {
                 headers: {
-                    'Content-Type': 'multipart/form-data'
+                    'Content-Type': 'multipart/form-data',
+                    Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
             })
 
@@ -65,7 +66,11 @@ export default function EditContest() {
 
 
     const getContest = async () => {
-        const response = await axios.get('https://backend.imergebuddy.com/admin/contests/' + id)
+        const response = await axios.get('https://backend.imergebuddy.com/admin/contests/' + id,{
+            headers:{
+                Authorization:'Bearer '+localStorage.getItem('token')
+            }
+        })
         const jsonRes = response.data
         setContest(jsonRes.data)
         setValue('title', jsonRes.data.title)
@@ -91,20 +96,18 @@ export default function EditContest() {
             <form onSubmit={handleSubmit(onSubmit)} >
                 <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-4">
 
-                    <div className='flex gap-5 mb-3'>
-                        <div className="w-full">
+                        <div className="w-full mb-3">
                             <InputLabel>Title  <span className="text-red-500">*</span></InputLabel>
                             <TextBox className={'w-full'} type="text" name="title" placeholder="Title"  {...register('title', { required: 'This field is required' })}></TextBox>
                             {errors.title && <InputError message={errors.title.message} />}
                         </div>
 
-                        <div className="w-full">
+                        <div className="w-full mb-3">
                             <InputLabel>Slug <span className="text-red-500">*</span></InputLabel>
                             <TextBox className={'w-full'} type="text" name="slug" placeholder="Slug"   {...register('slug', { required: 'This field is required' })}></TextBox>
                             {errors.slug && <InputError message={errors.slug.message} />}
 
                         </div>
-                    </div>
 
                     <div className="mb-3">
                         <InputLabel>Small Description</InputLabel>
@@ -154,7 +157,7 @@ export default function EditContest() {
 
                         </Editor>
                     </div>
-
+{/* 
                     <div className="mb-3">
                         <InputLabel>What to win</InputLabel>
                         <Editor
@@ -168,7 +171,7 @@ export default function EditContest() {
                         >
 
                         </Editor>
-                    </div>
+                    </div> */}
 
                 </div>
 
