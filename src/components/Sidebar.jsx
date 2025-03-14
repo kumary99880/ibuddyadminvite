@@ -101,9 +101,6 @@ export default function Sidebar({ mobile = false, onClose,user }) {
                     <SidebarLink href='/slides' title={'App Slides'}  />
 
 
-                    <SidebarLink href='/sports' title={'Sports'} ></SidebarLink>
-                    <SidebarLink href='/amenities' title={'Amenities'} ></SidebarLink>
-                    <SidebarLink href='/ground-types' title={'Ground Type'}  ></SidebarLink>
                 </SidebarLink>
 
                 
