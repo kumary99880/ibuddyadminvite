@@ -8,12 +8,12 @@ body{
 
 
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
   height: 2px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #33333350;
+  background-color: #33333370;
   border-radius: 4px;
 }
 
