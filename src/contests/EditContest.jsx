@@ -12,6 +12,7 @@ import InputError from '../components/InputError';
 import axios from 'axios';
 import { useParams } from 'react-router';
 import { toast } from 'react-toastify';
+import { HexColorInput, HexColorPicker } from 'react-colorful';
 
 export default function EditContest() {
 
@@ -163,7 +164,12 @@ export default function EditContest() {
 
                     <div className="mb-3">
                         <InputLabel>Color</InputLabel>
-                        <TextBox className={'w-full'} type="color" name="color" placeholder="Color"  {...register('color', { required: 'This field is required' })}></TextBox>
+                        <TextBox className={'w-full'} type="text" name="color" placeholder="Color"  {...register('color', { required: 'This field is required' })}></TextBox>
+                        <HexColorPicker color={watch('color')} onChange={(e) => {
+                            setValue('color', e)
+                        }
+                        } />
+                   
                         {errors.color && <InputError message={errors.color.message} />}
                     </div>
 
