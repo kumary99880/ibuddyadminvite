@@ -50,8 +50,6 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                 <SidebarLink href={'/vouchers'} title={'Manage Vouchers'} icon={<Percent size={18}></Percent>} />
 
 
-
-
                 <SidebarLink title={'Events Management'} icon={<Menu size={18} />}>
                     <SidebarLink href={'/events'} title={'All Events'} />
                     <SidebarLink href={'/events/create'} title={'Event Participations'} />

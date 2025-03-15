@@ -21,6 +21,7 @@ import EventCategories from './events/EventCategories'
 import EventsIndex from './events/EventsIndex'
 import GiftCardBrandsIndex from './giftCardBrands/GiftCardBrandsIndex'
 import { AppProvider } from './contexts/AppContext'
+import ContestDetails from './contests/ContestDetails'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -41,6 +42,8 @@ function App() {
               <Route path='/contests' element={<ContestIndex />}></Route>
               <Route path='/contests/create' element={<CreateContest />}></Route>
               <Route path='/contests/:id/edit' element={<EditContest />}></Route>
+              <Route path='/contests/:id' element={<ContestDetails />}></Route>
+
 
 
               <Route path='/posts' element={<PostsIndex />}></Route>

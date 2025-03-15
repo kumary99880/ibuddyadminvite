@@ -33,7 +33,7 @@ export default function ContestIndex() {
                 <thead>
                     <TableHead>#</TableHead>
                     <TableHead>Title</TableHead>
-                    <TableHead>No of posts</TableHead>
+                    <TableHead>No of Contestants</TableHead>
 
                     <TableHead>Status</TableHead>
                     <TableHead>Action</TableHead>
