@@ -25,7 +25,7 @@ export default function Pagination({ data }) {
            {
                 Array.from(Array(totalPages).keys()).map((page)=>{
                      return page<10? <div className={`cursor-pointer hover:text-[#CE0058] ${data.page==(page+1)?'text-[#CE0058]':''}`} onClick={()=>{
-                          setSearchParams({page:page+1})
+                          setSearchParams(page,page+1)
                 navigate('?'+searchParams.toString())
 
                      }}>
@@ -40,7 +40,7 @@ export default function Pagination({ data }) {
 
            {
                 totalPages>10?<div className={`cursor-pointer hover:text-[#CE0058] ${data.page==totalPages?'text-[#CE0058]':''}`} onClick={()=>{
-                    setSearchParams({page:totalPages})
+                    setSearchParams(page,totalPages)
                 navigate('?'+searchParams.toString())
 
                 }}>
