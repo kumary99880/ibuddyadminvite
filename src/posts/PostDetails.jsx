@@ -38,6 +38,20 @@ export default function PostDetails() {
 
 
 
+
+    const getContests = () => {
+        console.log('getting contests',localStorage.getItem('token'))
+        axios.get('https://backend.imergebuddy.com/admin/contests', {
+            headers: {
+                Authorization: 'Bearer ' + localStorage.getItem('token')
+            }
+        }).then(res => {
+            setContests(res.data.data)
+        })
+    }
+
+
+    
     const getPost = async () => {
         try {
             const response = await axios.get('https://backend.imergebuddy.com/admin/posts/' + id, {
@@ -54,6 +68,7 @@ export default function PostDetails() {
 
     useEffect(() => {
         getPost()
+        getContests()
     }, [])
 
 
@@ -252,7 +267,7 @@ export default function PostDetails() {
                                 }>
                                 {
                                     contests.map(contest => {
-                                        return <option value={contest.id} selected={contest.id == post.contest_id}>{contest.title}</option>
+                                        return <option value={contest._id} selected={contest._id == post.contest._id}>{contest.title}</option>
                                     }
                                     )
                                 }
@@ -264,20 +279,25 @@ export default function PostDetails() {
                             disabled={changingContest}
                             onClick={() => {
                                 setChangingContest(true)
-                                router.post('/admin/posts/change-contest', { id: post.id, contest_id: contestId }, {
-                                    onSuccess: () => {
-                                        router.reload()
-                                        setShowChangeContestModal(false)
-                                        toast.success('Contest updated')
-                                    },
-                                    onError: (error) => {
-                                        toast.error(error.message)
-                                    },
-                                    onFinish: () => {
-                                        setChangingContest(false)
+                                axios.post('https://backend.imergebuddy.com/admin/posts/'+post._id+'/change-contest', { contest_id: contestId },{
+                                    headers:{
+                                        Authorization:'Bearer '+localStorage.getItem('token')
                                     }
                                 }
-                                )
+                                ).then((res) => {
+                                    const jsonRes = res.data
+                                    console.log(jsonRes)
+                                    if(jsonRes.success){
+                                        toast.success('Contest changed')
+                                        setShowChangeContestModal(false)
+                                        getPost()
+                                    }
+                                }
+                                ).catch((error) => {
+                                    toast.error(error.message)
+                                }).finally(() => {
+                                    setChangingContest(false)
+                                })
                             }}>Update</PrimaryButton>
                     </div>
                 </div>
