@@ -22,6 +22,7 @@ import EventsIndex from './events/EventsIndex'
 import GiftCardBrandsIndex from './giftCardBrands/GiftCardBrandsIndex'
 import { AppProvider } from './contexts/AppContext'
 import ContestDetails from './contests/ContestDetails'
+import VariantsIndex from './giftCardVariants/VariantsIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -64,6 +65,9 @@ function App() {
               <Route path='/events/categories' element={<EventCategories />}></Route>
 
               <Route path='/gift-card-brands' element={<GiftCardBrandsIndex />}></Route>
+
+              <Route path='/gift-card-variants' element={<VariantsIndex />}></Route>
+
 
 
 
