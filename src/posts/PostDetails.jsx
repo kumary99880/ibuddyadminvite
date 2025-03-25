@@ -10,7 +10,9 @@ import { toast } from 'react-toastify'
 import InputLabel from '../components/InputLabel'
 import Select from '../components/Select'
 import TextArea from '../components/TextArea'
-
+import { Replay } from 'vimond-replay'
+import 'vimond-replay/index.css';
+import HlsjsVideoStreamer from 'vimond-replay/video-streamer/hlsjs';
 export default function PostDetails() {
 
     const { id } = useParams()
@@ -40,7 +42,7 @@ export default function PostDetails() {
 
 
     const getContests = () => {
-        console.log('getting contests',localStorage.getItem('token'))
+        console.log('getting contests', localStorage.getItem('token'))
         axios.get('https://backend.imergebuddy.com/admin/contests', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -51,7 +53,7 @@ export default function PostDetails() {
     }
 
 
-    
+
     const getPost = async () => {
         try {
             const response = await axios.get('https://backend.imergebuddy.com/admin/posts/' + id, {
@@ -77,13 +79,34 @@ export default function PostDetails() {
 
             <div>
                 <div className='rounded flex items-start gap-5'>
-                    <div className='bg-white w-1/3'>
-                        <ReactPlayer
+                    <div className='bg-white w-1/2'>
+                        <Replay
+                        
+                            options={{
+                                
+                                controls: {
+                                    qualitySelectionStrategy:'fix-bitrate',
+                                    includeControls:[
+                                        'qualitySelector',
+                                        'playPauseButton',
+                                        'timeline',
+                                        'timeDisplay',
+                                        'volume',
+                                        'fullscreenButton',
+                                    ]
+                                },
+                            }}
+                            initialPlaybackProps={{ isPaused: true }}
+                            source={post.video_url}>
 
-                            className='w-32' width={'100%'} height={'500px'} controls url={post.video_url}></ReactPlayer>
+                            <HlsjsVideoStreamer />
+
+                        </Replay>
+
+                     
                     </div>
 
-                    <div className='flex-1'>
+                    <div className='w-1/2'>
                         <div className='flex gap-3 items-center mb-3'>
                             {
                                 tabs.map((item) => {
@@ -154,33 +177,40 @@ export default function PostDetails() {
                                                 </TableCell>
                                                 <TableCell>{post.status}</TableCell>
                                             </tr>
+
+                                            <tr>
+                                                <TableCell>
+                                                    <strong>El Status</strong>
+                                                </TableCell>
+                                                <TableCell>{post.el_status}</TableCell>
+                                            </tr>
                                         </table>
 
 
                                         <div className='mt-3 flex items-center gap-3 mb-3 pb-3 px-3'>
                                             <PrimaryButton
-                                            disabled={changingStatus}
-                                            onClick={() => {
-                                                setChangingStatus(true)
-                                                axios.post('https://backend.imergebuddy.com/admin/posts/' + id + '/change-trending', { trending: !post.trending }, {
-                                                    headers: {
-                                                        Authorization: 'Bearer ' + localStorage.getItem('token')
+                                                disabled={changingStatus}
+                                                onClick={() => {
+                                                    setChangingStatus(true)
+                                                    axios.post('https://backend.imergebuddy.com/admin/posts/' + id + '/change-trending', { trending: !post.trending }, {
+                                                        headers: {
+                                                            Authorization: 'Bearer ' + localStorage.getItem('token')
+                                                        }
                                                     }
-                                                }
-                                                ).then((res) => {
-                                                    const jsonRes = res.data
-                                                    console.log(jsonRes)
-                                                    if (jsonRes.success) {
-                                                        toast.success(jsonRes.message)
-                                                        getPost()
+                                                    ).then((res) => {
+                                                        const jsonRes = res.data
+                                                        console.log(jsonRes)
+                                                        if (jsonRes.success) {
+                                                            toast.success(jsonRes.message)
+                                                            getPost()
+                                                        }
                                                     }
-                                                }
-                                                ).catch((error) => {
-                                                    toast.error(error.message)
-                                                }).finally(() => {
-                                                    setChangingStatus(false)
-                                                })
-                                            }}>
+                                                    ).catch((error) => {
+                                                        toast.error(error.message)
+                                                    }).finally(() => {
+                                                        setChangingStatus(false)
+                                                    })
+                                                }}>
                                                 {
                                                     post.trending ? 'Remove from Trending' : 'Add to Trending'
                                                 }
@@ -267,7 +297,7 @@ export default function PostDetails() {
                                 }>
                                 {
                                     contests.map(contest => {
-                                        return <option value={contest._id} selected={contest._id == post.contest._id}>{contest.title}</option>
+                                        return <option value={contest._id} selected={contest._id == post.contest?._id}>{contest.title}</option>
                                     }
                                     )
                                 }
@@ -279,15 +309,15 @@ export default function PostDetails() {
                             disabled={changingContest}
                             onClick={() => {
                                 setChangingContest(true)
-                                axios.post('https://backend.imergebuddy.com/admin/posts/'+post._id+'/change-contest', { contest_id: contestId },{
-                                    headers:{
-                                        Authorization:'Bearer '+localStorage.getItem('token')
+                                axios.post('https://backend.imergebuddy.com/admin/posts/' + post._id + '/change-contest', { contest_id: contestId }, {
+                                    headers: {
+                                        Authorization: 'Bearer ' + localStorage.getItem('token')
                                     }
                                 }
                                 ).then((res) => {
                                     const jsonRes = res.data
                                     console.log(jsonRes)
-                                    if(jsonRes.success){
+                                    if (jsonRes.success) {
                                         toast.success('Contest changed')
                                         setShowChangeContestModal(false)
                                         getPost()

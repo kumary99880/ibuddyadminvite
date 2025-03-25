@@ -55,6 +55,8 @@ export default function PostsIndex() {
                                 <TableHead>Engage</TableHead>
 
                                 <TableHead>Status</TableHead>
+                                <TableHead>EL Status</TableHead>
+
                                 <TableHead>Trending</TableHead>
 
                                 <TableHead>Published At</TableHead>
@@ -101,6 +103,11 @@ export default function PostsIndex() {
 
                                         <TableCell>
                                             {item.status}
+                                        </TableCell>
+
+
+                                        <TableCell>
+                                            {item.el_status}
                                         </TableCell>
 
 
