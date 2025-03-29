@@ -7,16 +7,23 @@ import Modal from '../components/Modal';
 import CreateVariantForm from './components/CreateVariantForm';
 import PrimaryButton from '../components/PrimaryButton';
 import { Plus } from 'lucide-react';
+import { useSearchParams } from 'react-router';
+import { useForm } from 'react-hook-form';
+import Select from '../components/Select';
+import InputLabel from '../components/InputLabel';
 
 export default function VariantsIndex() {
 
   const [variants, setVariants] = React.useState([]);
   const [showCreateModal, setShowCreateModal] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams()
 
 
   const getVariants = async () => {
     try {
-      const response = await axios.get('https://backend.imergebuddy.com/admin/gift-card-variants', {
+var url='https://backend.imergebuddy.com/admin/gift-card-variants'
+      url+='?'+searchParams.toString()
+      const response = await axios.get(url, {
         headers: {
           Authorization: 'Bearer ' + localStorage.getItem('token')
         }
@@ -33,9 +40,53 @@ export default function VariantsIndex() {
   }
 
 
+
+  const [brands, setBrands] = React.useState(null)
+
+
+
+  const getBrands = async (page) => {
+    try {
+      const response = await axios.get('https://backend.imergebuddy.com/admin/gift-card-brands?page=' + page, {
+        headers: {
+          Authorization: 'Bearer ' + localStorage.getItem('token')
+        }
+      })
+      const jsonRes = response.data
+      console.log('brands', jsonRes)
+      if (jsonRes.success) {
+        setBrands(jsonRes.data)
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+
+
+  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
+    defaultValues: {
+      brand_id: searchParams.get('brand_id') || '',
+    }
+  })
+
+
+  const onSubmit = async (data) => {
+    searchParams.set('page', 1)
+    searchParams.set('brand_id', data.brand_id)
+    setSearchParams(searchParams)
+  }
+
+
+
+  React.useEffect(() => {
+    getBrands(1)
+  }
+    , [])
+
   useEffect(() => {
-    getVariants()
-  }, [])
+    getVariants(searchParams.get('page') || 1)
+  }, [searchParams])
   return (
     <div>
 
@@ -45,6 +96,35 @@ export default function VariantsIndex() {
             setShowCreateModal(true)
           }}
           className='flex gap-3 items-center'><Plus width={17} /> Create new variant</PrimaryButton>
+      </div>
+
+      <div className='bg-white mt-4'>
+        <form onSubmit={handleSubmit(onSubmit)} className={'py-8 p-4'}>
+          <div className='flex justify-center gap-8 mb-3'>
+
+
+
+
+            <div className="flex-1">
+              <InputLabel>Gift Card Brand</InputLabel>
+              <Select className={'w-full'} name="brand_id" {...register('brand_id')}>
+                <option value=""> All Brands</option>
+
+                {
+                  brands && brands.map((brand) => (
+                    <option value={brand._id} selected={
+                      searchParams.get('brand_id') == brand._id
+                    }> {brand.title} </option>
+                  ))
+
+                }
+              </Select>
+
+            </div>
+          </div>
+          <PrimaryButton>Filter</PrimaryButton>
+        </form>
+
       </div>
       <div className='bg-white mt-4'>
         <table className='w-full'>

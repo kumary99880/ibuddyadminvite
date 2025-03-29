@@ -122,6 +122,8 @@ export default function UsersIndex() {
 
                 <TableHead>Phone</TableHead>
                 <TableHead>Email</TableHead>
+                <TableHead>Followers</TableHead>
+
 
                 <TableHead>Available Points</TableHead>
 
@@ -167,6 +169,9 @@ export default function UsersIndex() {
 
                     <TableCell>{item.phone}</TableCell>
                     <TableCell>{item.email}</TableCell>
+
+                    <TableCell>{item.followers_count}</TableCell>
+
 
                     <TableCell>{item.points}</TableCell>
 

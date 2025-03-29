@@ -23,7 +23,7 @@ export default function Variant({ variant,onChange }) {
 
 
             <TableCell>
-                {variant.gift_card_brand?.title}
+                <img className='h-8' src={variant.gift_card_brand?.image}></img>
             </TableCell>
 
             <TableCell>
