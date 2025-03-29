@@ -5,9 +5,10 @@ import PrimaryButton from '../components/PrimaryButton'
 import TableHead from '../components/TableHead'
 import Modal from '../components/Modal'
 import UploadBulkCouponForm from './components/UploadBulkCouponForm'
-import { Download } from 'lucide-react'
+import { Download, Upload } from 'lucide-react'
 import TableCell from '../components/TableCell'
 import { toast } from 'react-toastify'
+import UploadCouponForm from './components/UploadCouponForm'
 
 export default function VariantDetail() {
 
@@ -88,15 +89,19 @@ export default function VariantDetail() {
             </div>
 
 
-            <div className='bg-white rounded mt-3 py-8'>
+            <div className='bg-white rounded mt-3 pt-4 pb-8'>
                 <div className='flex items-center justify-between px-4'>
                     <h4>Gift Cards</h4>
-                    <PrimaryButton onClick={() => {
+
+                    <PrimaryButton
+                    onClick={() => {
                         setShowUploadModal(true)
-                    }}>Upload Bulk</PrimaryButton>
+                    }}
+                    >Create new</PrimaryButton>
+                   
                 </div>
 
-                <table className='w-full'>
+                <table className='w-full mt-4'>
                     <thead>
                         <tr>
                             <TableHead>Coupon</TableHead>
@@ -127,31 +132,18 @@ export default function VariantDetail() {
             </div>
 
 
-            <Modal
-                show={showUploadModal}
-                onClose={() => setShowUploadModal(false)}
+<Modal 
+show={showUploadModal}
+onClose={()=>{
+    setShowUploadModal(false)
+}
+}>
+    <div className='px-4 py-4'>
+        <h2 className='mb-2 text-lg font-semibold'>Create New Coupons</h2>
+        <UploadCouponForm gift_card_variant_id={id} />
+        </div>
+        </Modal>
 
-            >
-                <div className='p-4'>
-                    <div className='items-center flex justify-between'>
-                        <h4 className='font-semibold'>Upload Bulk Coupons</h4>
-                        <a
-                            target='_blank'
-                            href='https://backend.imergebuddy.com/csv/sample-bulk.csv'
-                            className=' flex items-center gap-2 text-sm text-blue-600'>
-                            <Download size={17}></Download>
-                            Download CSV Sample
-                        </a>
-                    </div>
-                    <UploadBulkCouponForm 
-                    gift_card_variant_id={id}
-                    onCreate={()=>{
-                        toast.success('Gift Cards Created')
-                        setShowUploadModal(false)
-                    }}
-                    />
-                </div>
-            </Modal>
 
         </div>
     )

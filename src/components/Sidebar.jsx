@@ -74,6 +74,7 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                 <SidebarLink title={'Gift Cards'} icon={<Percent size={18} />}>
                     <SidebarLink href={'/gift-card-brands'} title={'Manage Brands'} />
                     <SidebarLink href={'/gift-card-variants'} title={'Manage Gift Card Variants'} />
+                    <SidebarLink href={'/gift-cards-bulk-upload'} title={'Bulk Upload Gift Cards'} />
 
                 </SidebarLink>
 
@@ -86,7 +87,7 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                 <SidebarLink title={'Advertisements'} icon={<Image size={18} />}>
                     <SidebarLink href={'/advertisements'} title={'Manage Ads'} />
 
-                </SidebarLink>
+            </SidebarLink>
 
                 <SidebarLink title={'Tasks & Missions'} icon={<Percent size={18} />}>
                     <SidebarLink href={'/tasks'} title={'Task List'} />

@@ -7,28 +7,49 @@ import InputError from '../../components/InputError'
 import PrimaryButton from '../../components/PrimaryButton'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
+import { Download } from 'lucide-react'
 
-export default function UploadBulkCouponForm({onCreate,gift_card_variant_id}) {
+export default function UploadBulkCouponForm({}) {
 
-
-
-
-
-
-    const { handleSubmit, register, setValue, formState: { errors,isSubmitting } } = useForm({
+    const { handleSubmit, register, setValue, reset, formState: { errors,isSubmitting } } = useForm({
         defaultValues: {
-            file: ''
+            file: '',
+            gift_card_brand_id:''
         }
     })
 
+
+    const [brands, setBrands] = React.useState([])
+
+
+
+    const getBrands = async (page) => {
+        try {
+            const response=await axios.get('https://backend.imergebuddy.com/admin/gift-card-brands?page='+page,{
+                headers:{
+                    Authorization:'Bearer '+localStorage.getItem('token')
+                }
+            })
+            const jsonRes=response.data
+            console.log('brands',jsonRes)
+            if(jsonRes.success){
+                setBrands(jsonRes.data)
+            }
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+
     useEffect(() => {
+        getBrands(1)
     }, [])
 
     const onSubmit = async (data) => {
         try {
             const formData=new FormData()
             formData.append('file',data.file[0])
-            formData.append('gift_card_variant_id',gift_card_variant_id)
+            formData.append('gift_card_brand_id',gift_card_brand_id)
             console.log('formData',formData)
             const response = await axios.post('https://backend.imergebuddy.com/admin/gift-cards/bulk-store', formData, {
                 headers: {
@@ -39,7 +60,9 @@ export default function UploadBulkCouponForm({onCreate,gift_card_variant_id}) {
             const jsonRes = response.data
             console.log(jsonRes)
             if (jsonRes.success) {
-                onCreate()
+                toast.success('Bulk coupons uploaded successfully')
+                reset()
+
             }
         }
         catch (error) {
@@ -47,9 +70,40 @@ export default function UploadBulkCouponForm({onCreate,gift_card_variant_id}) {
         }
     }
     return (
-        <div>
+        <div className='bg-white rounded px-4 py-8'>
+
+<div className='items-center flex justify-between'>
+                        <h4 className='font-semibold'>Upload Bulk Coupons</h4>
+                        <a
+                            target='_blank'
+                            href='https://backend.imergebuddy.com/csv/sample-bulk.csv'
+                            className=' flex items-center gap-2 text-sm text-blue-600'>
+                            <Download size={17}></Download>
+                            Download CSV Sample
+                        </a>
+                    </div>
             <form onSubmit={handleSubmit(onSubmit)}>
-                <div className='mb-4 mt-4'>
+
+            <div className='mb-4 mt-4'>
+                    <InputLabel>Brand</InputLabel>
+                    <Select
+                        {...register('gift_card_brand_id', { required: 'Brand is required' })}
+                        onChange={(e) => {
+                            setValue('gift_card_brand_id', e.target.value)
+                        }}
+                    >
+                        <option value=''>Select Brand</option>
+                        {
+                            brands && brands.map((brand) => (
+                                <option key={brand.id} value={brand.id}>{brand.title}</option>
+                            ))
+                        }
+                    </Select>
+                    <InputError message={errors.gift_card_brand_id?.message} /> 
+                </div>
+
+
+                <div className='mb-4'>
                     <InputLabel>File (CSV) *</InputLabel>
                     <input
                         type='file'
@@ -63,7 +117,7 @@ export default function UploadBulkCouponForm({onCreate,gift_card_variant_id}) {
 
                 <PrimaryButton
                 disabled={isSubmitting}
-                type='submit'>Create</PrimaryButton>
+                type='submit'>Upload</PrimaryButton>
             </form>
         </div>
     )
