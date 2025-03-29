@@ -1,8 +1,9 @@
 import React from 'react'
 import TableCell from '../../components/TableCell'
-import { Edit } from 'lucide-react'
+import { Edit, Eye } from 'lucide-react'
 import Modal from '../../components/Modal'
 import EditVariantForm from './EditVariantForm'
+import { Link } from 'react-router'
 
 export default function Variant({ variant,onChange }) {
 
@@ -34,12 +35,18 @@ export default function Variant({ variant,onChange }) {
                 {variant.points}
             </TableCell>
             <TableCell>
+                <div className='flex items-center gap-4'>
                 <Edit
                     className='cursor-pointer'
                     onClick={() => {
                         setShowEditForm(true)
                     }}
                     width={17}></Edit>
+
+                    <Link to={`/gift-card-variants/${variant._id}`}>
+                    <Eye size={17}></Eye>
+                    </Link>
+                </div>
             </TableCell>
 
 
