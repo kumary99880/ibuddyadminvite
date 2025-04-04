@@ -4,7 +4,7 @@ import { useParams } from 'react-router'
 import Modal from '../components/Modal'
 import ReactPlayer from 'react-player'
 import TableCell from '../components/TableCell'
-import { Edit } from 'lucide-react'
+import { Download, Edit } from 'lucide-react'
 import PrimaryButton from '../components/PrimaryButton'
 import { toast } from 'react-toastify'
 import InputLabel from '../components/InputLabel'
@@ -104,6 +104,13 @@ export default function PostDetails() {
                         </Replay>
 
                      
+                   <div className='mt-5 px-4 mb-5'>
+                   <a href={post.ovideo_url} 
+                   target='_blank'
+                   className='mt-3 flex items-center gap-3 hover:text-blue-600 duration-300'>
+                    <Download size={17} />
+                    Download Video</a>
+                   </div>
                     </div>
 
                     <div className='w-1/2'>
