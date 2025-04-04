@@ -18,6 +18,8 @@ export default function SlidesIndex() {
 
     const [slides, setSlides] = useState(null);
 
+    const types=['home','offer']
+
 
     const getSlides = async () => {
         const response = await axios.get('https://backend.imergebuddy.com/admin/slides', {
@@ -55,7 +57,8 @@ export default function SlidesIndex() {
     const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
         defaultValues: {
             image: null,
-            contest_id: ''
+            contest_id: '',
+            type:''
         }
     });
 
@@ -154,6 +157,19 @@ export default function SlidesIndex() {
                                 </Select>
                             </div>
 
+                            <div className="mb-3">
+                                <InputLabel>Type</InputLabel>
+                                <Select {...register('type', { required: true })}>
+                                    <option value=''>Select Type</option>
+                                    {
+                                        types.map((item) => {
+                                            return <option value={item}>{item.toUppercase}</option>
+                                        }
+                                        )
+                                    }
+                                </Select>
+                            </div>
+
 
                             <PrimaryButton type="submit">Add</PrimaryButton>
                         </form>
@@ -171,6 +187,8 @@ export default function SlidesIndex() {
                                 <TableHead>#</TableHead>
                                 <TableHead>Image</TableHead>
                                 <TableHead>Contest</TableHead>
+                                <TableHead>Type</TableHead>
+
 
 
                                 <TableHead>Action</TableHead>
@@ -190,6 +208,13 @@ export default function SlidesIndex() {
 
                                         <TableCell>
                                             {item.contest?.title}
+                                        </TableCell>
+
+
+                                        <TableCell>
+                                           <div className='capitalize'>
+                                           {item.type}
+                                           </div>
                                         </TableCell>
 
 
