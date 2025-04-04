@@ -163,7 +163,7 @@ export default function SlidesIndex() {
                                     <option value=''>Select Type</option>
                                     {
                                         types.map((item) => {
-                                            return <option value={item}>{item.toUppercase}</option>
+                                            return <option value={item}>{item.toUpperCase()}</option>
                                         }
                                         )
                                     }
