@@ -71,6 +71,7 @@ export default function SlidesIndex() {
                 formData.append('contest_id', data.contest_id)
 
             }
+            formData.append('type', data.type)
             const response = await axios.post('https://backend.imergebuddy.com/admin/slides', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
