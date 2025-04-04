@@ -67,8 +67,10 @@ export default function SlidesIndex() {
         try {
             const formData = new FormData();
             formData.append('image', data.image)
-            formData.append('contest_id', data.contest_id)
+            if(data.contest_id){
+                formData.append('contest_id', data.contest_id)
 
+            }
             const response = await axios.post('https://backend.imergebuddy.com/admin/slides', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
