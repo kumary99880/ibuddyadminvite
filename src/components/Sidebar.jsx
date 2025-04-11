@@ -90,7 +90,7 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
             </SidebarLink>
 
                 <SidebarLink title={'Tasks & Missions'} icon={<Percent size={18} />}>
-                    <SidebarLink href={'/tasks'} title={'Task List'} />
+                    <SidebarLink href={'/targets'} title={'Targets'} />
                     <SidebarLink href={'/tasks/create'} title={'Create new task'} />
 
                 </SidebarLink>

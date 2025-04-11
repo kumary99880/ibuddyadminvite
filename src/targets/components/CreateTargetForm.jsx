@@ -1,0 +1,67 @@
+import React from 'react'
+import InputLabel from '../../components/InputLabel'
+import Select from '../../components/Select'
+import { useForm } from 'react-hook-form'
+import InputError from '../../components/InputError'
+import TextBox from '../../components/TextBox'
+import PrimaryButton from '../../components/PrimaryButton'
+import { toast } from 'react-toastify'
+import axios from 'axios'
+
+export default function CreateTargetForm({onCreate}) {
+
+    const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
+        defaultValues: {
+            type: '',
+            target: 50,
+            icoins: 10
+        }
+    })
+
+    const onSubmit = async (data) => {
+        try {
+            const response=await axios.post('https://backend.imergebuddy.com/admin/targets', data, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+            const jsonRes=response.data
+            if(jsonRes.success){
+                toast.success('Target created successfully')
+                onCreate()
+            }
+            
+        } catch (error) {
+            toast.error('Something went wrong')
+        }
+    }
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+        <div className='mb-3'>
+            <InputLabel>Type</InputLabel>
+            <Select className={'w-full'}   {...register('type')}>
+                <option value=""> Select </option>
+                <option value="voting">Voting </option>
+                <option value="video_upload">Video Upload</option>
+                </Select>
+
+                <InputError message={errors.type?.message} className="mt-2" />
+        </div>
+
+        <div className='mb-3'>
+            <InputLabel>Target</InputLabel>
+            <TextBox className={'w-full'} type="text"   {...register('target')}  />
+                <InputError message={errors.target?.message} className="mt-2" />
+                </div>
+
+        <div className='mb-5'>
+            <InputLabel>iCoins</InputLabel>
+            <TextBox className={'w-full'} type="text"   {...register('icoins')}  />
+                <InputError message={errors.icoins?.message} className="mt-2" />
+        </div>
+        
+        <PrimaryButton type='submit'>Create</PrimaryButton>
+        </form>
+
+  )
+}

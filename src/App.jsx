@@ -25,6 +25,7 @@ import ContestDetails from './contests/ContestDetails'
 import VariantsIndex from './giftCardVariants/VariantsIndex'
 import VariantDetail from './giftCardVariants/VariantDetail'
 import UploadBulkCouponForm from './giftCardVariants/components/UploadBulkCouponForm'
+import TargetIndex from './targets/TargetIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -73,6 +74,9 @@ function App() {
               <Route path='/gift-card-variants/:id' element={<VariantDetail />}></Route>
 
               <Route path='/gift-cards-bulk-upload' element={<UploadBulkCouponForm />}></Route>
+
+              <Route path='/targets' element={<TargetIndex />}></Route>
+
 
 
 
