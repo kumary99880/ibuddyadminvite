@@ -28,7 +28,8 @@ export default function EditContest() {
             image: null,
             fimage: null,
             small_description:'',
-            color:''
+            color:'',
+            joining_fee: 0,
         }
     });
 
@@ -44,6 +45,7 @@ export default function EditContest() {
             formData.append('fimage', data.fimage)
             formData.append('small_description', data.small_description)
             formData.append('color', data.color)
+            formData.append('joining_fee', data.joining_fee)
 
             const response = await axios.put('https://backend.imergebuddy.com/admin/contests/'+id, formData, {
                 headers: {
@@ -82,6 +84,7 @@ export default function EditContest() {
         setValue('what_to_win', jsonRes.data.what_to_win)
         setValue('small_description', jsonRes.data.small_description)
         setValue('color', jsonRes.data.color)
+        setValue('joining_fee', jsonRes.data.joining_fee)
 
     }
 
@@ -111,6 +114,12 @@ export default function EditContest() {
                             <TextBox className={'w-full'} type="text" name="slug" placeholder="Slug"   {...register('slug', { required: 'This field is required' })}></TextBox>
                             {errors.slug && <InputError message={errors.slug.message} />}
 
+                        </div>
+
+                        <div className="w-full mb-3">
+                            <InputLabel>Joining Fee <span className="text-red-500">*</span></InputLabel>
+                            <TextBox className={'w-full'} type="text" name="joining_fee" placeholder="Joining Fee"  {...register('joining_fee', { required: 'This field is required' })}></TextBox>
+                            {errors.joining_fee && <InputError message={errors.joining_fee.message} />}
                         </div>
 
                     <div className="mb-3">

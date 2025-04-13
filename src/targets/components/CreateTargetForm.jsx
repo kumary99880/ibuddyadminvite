@@ -8,10 +8,11 @@ import PrimaryButton from '../../components/PrimaryButton'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 
-export default function CreateTargetForm({onCreate}) {
+export default function CreateTargetForm({ onCreate }) {
 
     const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
         defaultValues: {
+            title: '',
             type: '',
             target: 50,
             icoins: 10
@@ -20,48 +21,58 @@ export default function CreateTargetForm({onCreate}) {
 
     const onSubmit = async (data) => {
         try {
-            const response=await axios.post('https://backend.imergebuddy.com/admin/targets', data, {
+            const response = await axios.post('https://backend.imergebuddy.com/admin/targets', data, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
             })
-            const jsonRes=response.data
-            if(jsonRes.success){
+            const jsonRes = response.data
+            if (jsonRes.success) {
                 toast.success('Target created successfully')
                 onCreate()
             }
-            
+
         } catch (error) {
             toast.error('Something went wrong')
         }
     }
-  return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-        <div className='mb-3'>
-            <InputLabel>Type</InputLabel>
-            <Select className={'w-full'}   {...register('type')}>
-                <option value=""> Select </option>
-                <option value="voting">Voting </option>
-                <option value="video_upload">Video Upload</option>
+    return (
+        <form onSubmit={handleSubmit(onSubmit)}>
+
+            <div className='mb-3'>
+
+                <InputLabel>Title</InputLabel>
+                <TextBox className={'w-full'} type="text"   {...register('title', { required: 'Title is required' })} />
+                <InputError message={errors.title?.message} className="mt-2" />
+            </div>
+
+            <div className='mb-3'>
+                <InputLabel>Type</InputLabel>
+                <Select className={'w-full'}   {...register('type', { required: 'Type is required' })} >
+                    <option value=""> Select </option>
+                    <option value="voting">Voting </option>
+                    <option value="video_upload">Video Upload</option>
                 </Select>
 
                 <InputError message={errors.type?.message} className="mt-2" />
-        </div>
+            </div>
 
-        <div className='mb-3'>
-            <InputLabel>Target</InputLabel>
-            <TextBox className={'w-full'} type="text"   {...register('target')}  />
+            <div className='mb-3'>
+                <InputLabel>Target</InputLabel>
+                <TextBox className={'w-full'} type="text"   {...register('target', { required: 'Target is required' })} />
                 <InputError message={errors.target?.message} className="mt-2" />
-                </div>
+            </div>
 
-        <div className='mb-5'>
-            <InputLabel>iCoins</InputLabel>
-            <TextBox className={'w-full'} type="text"   {...register('icoins')}  />
+            <div className='mb-5'>
+                <InputLabel>iCoins</InputLabel>
+                <TextBox className={'w-full'} type="text"   {...register('icoins', {
+                    required: 'iCoins is required'
+                })} />
                 <InputError message={errors.icoins?.message} className="mt-2" />
-        </div>
-        
-        <PrimaryButton type='submit'>Create</PrimaryButton>
+            </div>
+
+            <PrimaryButton type='submit'>Create</PrimaryButton>
         </form>
 
-  )
+    )
 }

@@ -22,6 +22,7 @@ export default function CreateContest() {
             what_to_win: '',
             image: null,
             fimage: null,
+            joining_fee: 0,
         }
     });
 
@@ -35,10 +36,13 @@ export default function CreateContest() {
             formData.append('what_to_win', data.what_to_win)
             formData.append('image', data.image)
             formData.append('fimage', data.fimage)
+            formData.append('joining_fee', data.joining_fee)
+            formData.append('small_description', data.small_description)
 
             const response = await axios.post('https://backend.imergebuddy.com/admin/contests', formData, {
                 headers: {
-                    'Content-Type': 'multipart/form-data'
+                    'Content-Type': 'multipart/form-data',
+                    Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
             })
 
@@ -79,8 +83,20 @@ export default function CreateContest() {
                             {errors.slug && <InputError message={errors.slug.message} />}
 
                         </div>
+                        
+                        <div className="w-full mb-3">
+                            <InputLabel>Joining Fee <span className="text-red-500">*</span></InputLabel>
+                            <TextBox className={'w-full'} type="number" name="joining_fee" placeholder="Joining Fee"   {...register('joining_fee', { required: 'This field is required' })}></TextBox>
+                            {errors.joining_fee && <InputError message={errors.joining_fee.message} />}
+                        </div>
 
 
+
+                        <div className="w-full mb-3">
+                            <InputLabel>Small Description <span className="text-red-500">*</span></InputLabel>
+                            <TextBox className={'w-full'} type="text" name="small_description" placeholder="Small Description"   {...register('small_description', { required: 'This field is required' })}></TextBox>
+                            {errors.small_description && <InputError message={errors.small_description.message} />}
+                        </div>
 
 
 

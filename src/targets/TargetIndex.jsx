@@ -51,6 +51,7 @@ export default function TargetIndex() {
                 <table className='w-full'>
                     <thead>
                         <tr>
+                            <TableHead>Title</TableHead>
                             <TableHead>Type</TableHead>
                             <TableHead>Target</TableHead>
                             <TableHead>iCoins</TableHead>
@@ -64,10 +65,12 @@ export default function TargetIndex() {
                             targets && targets.map((target, index) => {
                                 return (
                                     <tr key={index}>
+                                        <TableCell className=''>{target.title}</TableCell>
                                         <TableCell className=''>{target.type}</TableCell>
                                         <TableCell className=''>{target.target}</TableCell>
                                         <TableCell className=''>{target.icoins}</TableCell>
                                         <TableCell className=''>{target.createdAt}</TableCell>
+
                                     </tr>
                                 )
                             })
