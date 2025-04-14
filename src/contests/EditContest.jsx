@@ -4,7 +4,6 @@ import TextBox from '../components/TextBox';
 import Select from '../components/Select';
 import FileUploader from '../components/FileUploader';
 
-import Editor from 'react-simple-wysiwyg';
 import PrimaryButton from '../components/PrimaryButton';
 import { ArrowRight } from 'lucide-react';
 import { useForm } from 'react-hook-form';
@@ -13,10 +12,11 @@ import axios from 'axios';
 import { useParams } from 'react-router';
 import { toast } from 'react-toastify';
 import { HexColorInput, HexColorPicker } from 'react-colorful';
+import { Editor } from '@tinymce/tinymce-react';
 
 export default function EditContest() {
 
-    const {id}=useParams()
+    const { id } = useParams()
 
     const [contest, setContest] = useState(null)
     const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
@@ -27,8 +27,8 @@ export default function EditContest() {
             what_to_win: '',
             image: null,
             fimage: null,
-            small_description:'',
-            color:'',
+            small_description: '',
+            color: '',
             joining_fee: 0,
         }
     });
@@ -47,7 +47,7 @@ export default function EditContest() {
             formData.append('color', data.color)
             formData.append('joining_fee', data.joining_fee)
 
-            const response = await axios.put('https://backend.imergebuddy.com/admin/contests/'+id, formData, {
+            const response = await axios.put('https://backend.imergebuddy.com/admin/contests/' + id, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -56,7 +56,7 @@ export default function EditContest() {
 
             const jsonRes = response.data
             console.log(jsonRes)
-            if(jsonRes.success){
+            if (jsonRes.success) {
                 toast.success('Contest updated successfully')
             }
         } catch (error) {
@@ -71,9 +71,9 @@ export default function EditContest() {
 
 
     const getContest = async () => {
-        const response = await axios.get('https://backend.imergebuddy.com/admin/contests/' + id,{
-            headers:{
-                Authorization:'Bearer '+localStorage.getItem('token')
+        const response = await axios.get('https://backend.imergebuddy.com/admin/contests/' + id, {
+            headers: {
+                Authorization: 'Bearer ' + localStorage.getItem('token')
             }
         })
         const jsonRes = response.data
@@ -97,30 +97,30 @@ export default function EditContest() {
     return (
 
 
-            contest &&
-            <div className="">
+        contest &&
+        <div className="">
 
             <form onSubmit={handleSubmit(onSubmit)} >
                 <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-4">
 
-                        <div className="w-full mb-3">
-                            <InputLabel>Title  <span className="text-red-500">*</span></InputLabel>
-                            <TextBox className={'w-full'} type="text" name="title" placeholder="Title"  {...register('title', { required: 'This field is required' })}></TextBox>
-                            {errors.title && <InputError message={errors.title.message} />}
-                        </div>
+                    <div className="w-full mb-3">
+                        <InputLabel>Title  <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="text" name="title" placeholder="Title"  {...register('title', { required: 'This field is required' })}></TextBox>
+                        {errors.title && <InputError message={errors.title.message} />}
+                    </div>
 
-                        <div className="w-full mb-3">
-                            <InputLabel>Slug <span className="text-red-500">*</span></InputLabel>
-                            <TextBox className={'w-full'} type="text" name="slug" placeholder="Slug"   {...register('slug', { required: 'This field is required' })}></TextBox>
-                            {errors.slug && <InputError message={errors.slug.message} />}
+                    <div className="w-full mb-3">
+                        <InputLabel>Slug <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="text" name="slug" placeholder="Slug"   {...register('slug', { required: 'This field is required' })}></TextBox>
+                        {errors.slug && <InputError message={errors.slug.message} />}
 
-                        </div>
+                    </div>
 
-                        <div className="w-full mb-3">
-                            <InputLabel>Joining Fee <span className="text-red-500">*</span></InputLabel>
-                            <TextBox className={'w-full'} type="text" name="joining_fee" placeholder="Joining Fee"  {...register('joining_fee', { required: 'This field is required' })}></TextBox>
-                            {errors.joining_fee && <InputError message={errors.joining_fee.message} />}
-                        </div>
+                    <div className="w-full mb-3">
+                        <InputLabel>Joining Fee <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="text" name="joining_fee" placeholder="Joining Fee"  {...register('joining_fee', { required: 'This field is required' })}></TextBox>
+                        {errors.joining_fee && <InputError message={errors.joining_fee.message} />}
+                    </div>
 
                     <div className="mb-3">
                         <InputLabel>Small Description</InputLabel>
@@ -136,7 +136,7 @@ export default function EditContest() {
                         <div class="form-group w-full mb-3">
                             <InputLabel >Featured Image (Should be a square image)<span className="text-red-500">*</span> </InputLabel>
                             <FileUploader
-                            defImage={contest?.fimage}
+                                defImage={contest?.fimage}
                                 onChange={(file) => {
                                     setValue('fimage', file)
                                 }
@@ -148,7 +148,7 @@ export default function EditContest() {
                         <div class="form-group w-full mb-3">
                             <InputLabel >Hero Image (16:9 ratio) <span className="text-red-500">*</span> </InputLabel>
                             <FileUploader
-                            defImage={contest?.image}
+                                defImage={contest?.image}
                                 onChange={(file) => {
                                     setValue('image', file)
                                 }
@@ -162,10 +162,21 @@ export default function EditContest() {
                     <div className="mb-3">
                         <InputLabel>Description</InputLabel>
                         <Editor
-                            onChange={(e) => {
-                                setValue('description', e.target.value)
+                            onEditorChange={(a, e) => {
+                                setValue('description', a);
                             }}
                             value={watch('description')}
+                            tinymceScriptSrc={'/vendors/tinymce/tinymce.min.js'}
+                            init={{
+                                branding: false,
+                                menubar: true,
+                                promotion:false,
+                                plugins: 'lists',
+                                toolbar: 'undo redo | formatselect | ' +
+                                    'bold italic | alignleft aligncenter ' +
+                                    'alignright alignjustify | bullist numlist outdent indent | fontsizeinput lineheight styles',
+                                content_style: 'body { font-family:Poppins,Arial,sans-serif; }'
+                            }}
                         >
 
                         </Editor>
@@ -178,25 +189,11 @@ export default function EditContest() {
                             setValue('color', e)
                         }
                         } />
-                   
+
                         {errors.color && <InputError message={errors.color.message} />}
                     </div>
 
-{/* 
-                    <div className="mb-3">
-                        <InputLabel>What to win</InputLabel>
-                        <Editor
-                            onChange={(e) => {
-                                setValue('what_to_win', e.target.value)
-                            }
-                            }
 
-                            value={watch('what_to_win')}
-
-                        >
-
-                        </Editor>
-                    </div> */}
 
                 </div>
 

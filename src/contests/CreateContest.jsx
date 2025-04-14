@@ -4,7 +4,6 @@ import TextBox from '../components/TextBox';
 import Select from '../components/Select';
 import FileUploader from '../components/FileUploader';
 
-import Editor from 'react-simple-wysiwyg';
 import PrimaryButton from '../components/PrimaryButton';
 import { ArrowRight } from 'lucide-react';
 import { useForm } from 'react-hook-form';
@@ -12,7 +11,7 @@ import InputError from '../components/InputError';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router';
-
+import { Editor } from '@tinymce/tinymce-react';
 export default function CreateContest() {
 
 
@@ -135,16 +134,30 @@ export default function CreateContest() {
 
                     <div className="mb-3">
                         <InputLabel>Description</InputLabel>
-                        <Editor
-                        className='h-64'
-                            onChange={(e) => {
-                                setValue('description', e.target.value)
-                            }}
-                            value={watch('description')}
-                        >
+                     
 
-                        </Editor>
+                        <Editor
+                                                   onEditorChange={(a, e) => {
+                                                       setValue('description', a);
+                                                   }}
+                                                   value={watch('description')}
+                                                   tinymceScriptSrc={'/vendors/tinymce/tinymce.min.js'}
+                                                   init={{
+                                                       branding: false,
+                                                       menubar: true,
+                                                       promotion:false,
+                                                       plugins: 'lists',
+                                                       toolbar: 'undo redo | formatselect | ' +
+                                                           'bold italic | alignleft aligncenter ' +
+                                                           'alignright alignjustify | bullist numlist outdent indent | fontsizeinput lineheight styles',
+                                                       content_style: 'body { font-family:Poppins,Arial,sans-serif; }'
+                                                   }}
+                                               >
+                       
+                                               </Editor>
                     </div>
+
+
 
                   
 
