@@ -10,6 +10,8 @@ import { ArrowRight } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import InputError from '../components/InputError';
 import axios from 'axios';
+import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router';
 
 export default function CreateContest() {
 
@@ -26,6 +28,7 @@ export default function CreateContest() {
         }
     });
 
+    const navigate=useNavigate()
 
     const onSubmit = async (data) => {
         try {
@@ -48,6 +51,11 @@ export default function CreateContest() {
 
             const jsonRes = response.data
             console.log(jsonRes)
+            if(jsonRes.success){
+                toast.success('Contest Created SUccessfully')
+                navigate('/contests')
+
+            }
         } catch (error) {
             console.log(error)
         }
