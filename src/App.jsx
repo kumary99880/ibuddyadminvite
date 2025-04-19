@@ -28,6 +28,7 @@ import UploadBulkCouponForm from './giftCardVariants/components/UploadBulkCoupon
 import TargetIndex from './targets/TargetIndex'
 import CouponsIndex from './coupons/CouponsIndex'
 import CreateCoupon from './coupons/CreateCoupon'
+import EditCoupon from './coupons/EditCoupon'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -81,6 +82,8 @@ function App() {
 
               <Route path='/coupons' element={<CouponsIndex />}></Route>
               <Route path='/coupons/create' element={<CreateCoupon />}></Route>
+              <Route path='/coupons/:id/edit' element={<EditCoupon />}></Route>
+
 
 
 

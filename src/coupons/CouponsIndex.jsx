@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import TableHead from '../components/TableHead'
 import TableCell from '../components/TableCell'
 import { Link, useSearchParams } from 'react-router'
-import { Eye } from 'lucide-react'
+import { Edit, Eye } from 'lucide-react'
 import Pagination from '../components/Pagination'
 import { toast } from 'react-toastify'
 
@@ -70,8 +70,8 @@ export default function CouponsIndex() {
                   <TableCell>{new Date(c.expiry_date).toLocaleDateString()}</TableCell>
                   <TableCell>{new Date(c.createdAt).toLocaleDateString()}</TableCell>
                   <TableCell>
-                    <Link to={`/coupons/${c._id}`}>
-                      <Eye size={17} />
+                    <Link to={`/coupons/${c._id}/edit`}>
+                      <Edit size={17} />
                     </Link>
                   </TableCell>
                 </tr>
