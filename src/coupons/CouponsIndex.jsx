@@ -1,0 +1,88 @@
+import axios from 'axios'
+import React, { useEffect, useState } from 'react'
+import TableHead from '../components/TableHead'
+import TableCell from '../components/TableCell'
+import { Link, useSearchParams } from 'react-router'
+import { Eye } from 'lucide-react'
+import Pagination from '../components/Pagination'
+import { toast } from 'react-toastify'
+
+export default function CouponsIndex() {
+  const [coupons, setCoupons] = useState({})
+  const [loading, setLoading] = useState(false)
+  const [searchParams] = useSearchParams()
+
+  const getCoupons = async (page) => {
+    try {
+      setLoading(true)
+      const res = await axios.get(`https://backend.imergebuddy.com/admin/coupons?page=${page}`, {
+        headers: { Authorization: 'Bearer ' + localStorage.getItem('token') }
+      })
+      const jsonRes = res.data
+      console.log('coupons', jsonRes)
+        if (jsonRes.success) {
+            setCoupons(jsonRes.data)
+        } else {
+            toast.error('Failed to fetch coupons')
+        }
+    } catch (error) {
+      toast.error(error.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    getCoupons(searchParams.get('page') || 1)
+  }, [searchParams])
+
+  return (
+    <div>
+      <div className="bg-white shadow-sm sm:rounded-lg mt-3">
+        <div className="w-full overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr>
+                <TableHead>Code</TableHead>
+                <TableHead>Discount</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Min Amount</TableHead>
+                <TableHead>Max Discount</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Expiry</TableHead>
+                <TableHead>Created At</TableHead>
+                <TableHead>Action</TableHead>
+              </tr>
+            </thead>
+            <tbody>
+              {!loading && coupons.docs?.map((c) => (
+                <tr key={c._id}>
+                  <TableCell>{c.coupon_code}</TableCell>
+                  <TableCell>{c.discount}{c.discount_type === 'percentage' ? '%' : ''}</TableCell>
+                  <TableCell>{c.discount_type}</TableCell>
+                  <TableCell>{c.min_amount}</TableCell>
+                  <TableCell>{c.max_discount}</TableCell>
+                  <TableCell>
+                    <span className={`inline-block py-1 px-2 text-xs rounded-full text-white ${c.status === 1 ? 'bg-green-600' : 'bg-gray-600'}`}>
+                      {c.status === 1 ? 'Active' : 'Inactive'}
+                    </span>
+                  </TableCell>
+                  <TableCell>{new Date(c.expiry_date).toLocaleDateString()}</TableCell>
+                  <TableCell>{new Date(c.createdAt).toLocaleDateString()}</TableCell>
+                  <TableCell>
+                    <Link to={`/coupons/${c._id}`}>
+                      <Eye size={17} />
+                    </Link>
+                  </TableCell>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="px-4">
+          {!loading && <Pagination data={coupons} />}
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -96,6 +96,13 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                 </SidebarLink>
 
 
+                <SidebarLink title={'Coupons'} icon={<Percent size={18} />}>
+                    <SidebarLink href={'/coupons'} title={'All Coupons'} />
+                    <SidebarLink href={'/coupons/create'} title={'Create new coupon'} />
+
+                </SidebarLink>
+
+
                 <SidebarLink title={'Masters'} icon={<Grid size={17} />}>
 
                     <SidebarLink href='/contest-categories' title={'Contest Categories'} />
