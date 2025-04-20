@@ -47,6 +47,7 @@ export default function ContestIndex() {
                     <TableHead>Type</TableHead>
 
                     <TableHead>Status</TableHead>
+                    <TableHead>Created At</TableHead>
                     <TableHead>Action</TableHead>
 
 
@@ -79,6 +80,12 @@ export default function ContestIndex() {
                                    </span>
                                 </TableCell>
                                 <TableCell>{item.status == 1 ? 'Enabled' : 'Disabled'}</TableCell>
+
+                                <TableCell>
+                                    {
+                                        item.fcreatedAt
+                                    }
+                                </TableCell>
 
                                 <TableCell>
                                     <div className='flex gap-3'>

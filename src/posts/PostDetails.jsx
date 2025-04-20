@@ -43,12 +43,12 @@ export default function PostDetails() {
 
     const getContests = () => {
         console.log('getting contests', localStorage.getItem('token'))
-        axios.get('https://backend.imergebuddy.com/admin/contests', {
+        axios.get('https://backend.imergebuddy.com/admin/contests?pagination=false', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
         }).then(res => {
-            setContests(res.data.data)
+            setContests(res.data.data.docs)
         })
     }
 
