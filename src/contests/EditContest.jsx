@@ -19,6 +19,9 @@ export default function EditContest() {
     const { id } = useParams()
 
     const [contest, setContest] = useState(null)
+
+
+    const types=['free','premium']
     const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
         defaultValues: {
             title: '',
@@ -30,6 +33,8 @@ export default function EditContest() {
             small_description: '',
             color: '',
             joining_fee: 0,
+            entry_amount: 0,
+            type:''
         }
     });
 
@@ -46,6 +51,9 @@ export default function EditContest() {
             formData.append('small_description', data.small_description)
             formData.append('color', data.color)
             formData.append('joining_fee', data.joining_fee)
+
+            formData.append('entry_amount', data.entry_amount)
+            formData.append('type', data.type)
 
             const response = await axios.put('https://backend.imergebuddy.com/admin/contests/' + id, formData, {
                 headers: {
@@ -85,6 +93,8 @@ export default function EditContest() {
         setValue('small_description', jsonRes.data.small_description)
         setValue('color', jsonRes.data.color)
         setValue('joining_fee', jsonRes.data.joining_fee)
+        setValue('entry_amount', jsonRes.data.entry_amount)
+        setValue('type', jsonRes.data.type)
 
     }
 
@@ -121,7 +131,24 @@ export default function EditContest() {
                         <TextBox className={'w-full'} type="text" name="joining_fee" placeholder="Joining Fee"  {...register('joining_fee', { required: 'This field is required' })}></TextBox>
                         {errors.joining_fee && <InputError message={errors.joining_fee.message} />}
                     </div>
+                    
+                    <div className="w-full mb-3">
+                        <InputLabel>Entry Amount <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="text" name="entry_amount" placeholder="Entry Amount"  {...register('entry_amount', { required: 'This field is required' })}></TextBox>
+                        {errors.entry_amount && <InputError message={errors.entry_amount.message} />}
+                    </div>
 
+
+                    <div className="w-full mb-3">
+                        <InputLabel>Type <span className="text-red-500">*</span></InputLabel>
+                        <Select className={'w-full'} name="type" {...register('type', { required: 'This field is required' })}>
+                            <option value="">Select Type</option>
+                            {types.map((type) => (
+                                <option key={type} value={type}>{type.toUpperCase()}</option>
+                            ))}
+                        </Select>
+                        {errors.type && <InputError message={errors.type.message} />}   
+                    </div>
                     <div className="mb-3">
                         <InputLabel>Small Description</InputLabel>
                         <TextBox className={'w-full'} type="text" name="small_description" placeholder="Small Description"  {...register('small_description', { required: 'This field is required' })}></TextBox>

@@ -2,38 +2,49 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import TableCell from '../components/TableCell'
 import TableHead from '../components/TableHead'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { Edit, Eye } from 'lucide-react'
+import Pagination from '../components/Pagination'
 
 export default function ContestIndex() {
-    const [contests, setContests] = useState([])
+    const [contests, setContests] = useState({})
 
+    const [searchParams,setSearchParams] = useSearchParams()
 
-    const getContests = () => {
+    const [loading, setLoading] = useState(false)
+    const getContests = (page) => {
+       try {
+        setLoading(true)
         console.log('getting contests',localStorage.getItem('token'))
-        axios.get('https://backend.imergebuddy.com/admin/contests', {
+        axios.get('https://backend.imergebuddy.com/admin/contests?page='+page, {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
         }).then(res => {
             setContests(res.data.data)
         })
+       } catch (error) {
+        
+       }finally{
+        setLoading(false)
+       }
     }
 
 
     useEffect(() => {
-        getContests()
+        getContests( searchParams.get('page') || 1)
     }
-        , [])
+        , [searchParams])
 
     return (
 
         <div className='bg-white w-full overflow-y-auto'>
             <table className='w-full'>
                 <thead>
-                    <TableHead>#</TableHead>
                     <TableHead>Title</TableHead>
                     <TableHead>No of Contestants</TableHead>
+
+                    <TableHead>Type</TableHead>
 
                     <TableHead>Status</TableHead>
                     <TableHead>Action</TableHead>
@@ -44,9 +55,8 @@ export default function ContestIndex() {
 
                 <tbody>
                     {
-                        contests.map((item, index) => {
-                            return <tr>
-                                <TableCell>{index + 1}</TableCell>
+                       !loading && contests.docs?.map((item, index) => {
+                            return <tr key={item._id}>
                                 <TableCell>
                                     <div className='flex gap-4'>
                                         <img src={item.fimage} className='w-12 h-12 rounded' />
@@ -61,6 +71,12 @@ export default function ContestIndex() {
 
                                 <TableCell>
                                     {item.no_of_posts}
+                                </TableCell>
+
+                                <TableCell>
+                                   <span className={`px-1 py-1 rounded text-xs uppercase text-white ${item.type=='free'?'bg-green-600':'bg-blue-600'}`}>
+                                   {item.type}
+                                   </span>
                                 </TableCell>
                                 <TableCell>{item.status == 1 ? 'Enabled' : 'Disabled'}</TableCell>
 
@@ -82,6 +98,10 @@ export default function ContestIndex() {
                     }
                 </tbody>
             </table>
+
+              <div className="px-4">
+                      {!loading && <Pagination data={contests} />}
+                    </div>
         </div>
 
     )
