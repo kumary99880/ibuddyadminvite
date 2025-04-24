@@ -99,9 +99,7 @@ export default function TargetIndex() {
                                         <TableCell className=''>{target.fcreatedAt}</TableCell>
                                         <TableCell className=''>
                                             <div className='flex gap-2'>
-                                                <Edit size={18} className='text-blue-600 cursor-pointer' onClick={() => {  
-                                                    window.location.href = '/targets/' + target.id + '/edit'
-                                                }}></Edit>
+                                                
                                               
                                               <Trash size={18} className='text-red-600 cursor-pointer' onClick={() => {  
                                                     deleteTarget(target._id)
