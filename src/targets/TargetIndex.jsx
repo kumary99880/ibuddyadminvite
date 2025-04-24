@@ -96,7 +96,7 @@ export default function TargetIndex() {
                                         <TableCell className=''>{target.type}</TableCell>
                                         <TableCell className=''>{target.target}</TableCell>
                                         <TableCell className=''>{target.icoins}</TableCell>
-                                        <TableCell className=''>{target.createdAt}</TableCell>
+                                        <TableCell className=''>{target.fcreatedAt}</TableCell>
                                         <TableCell className=''>
                                             <div className='flex gap-2'>
                                                 <Edit size={18} className='text-blue-600 cursor-pointer' onClick={() => {  
