@@ -6,6 +6,7 @@ import TableCell from '../components/TableCell'
 import Modal from '../components/Modal'
 import CreateTargetForm from './components/CreateTargetForm'
 import PrimaryButton from '../components/PrimaryButton'
+import { Edit, Edit2, Trash } from 'lucide-react'
 
 export default function TargetIndex() {
 
@@ -34,6 +35,31 @@ export default function TargetIndex() {
         }
     }
 
+
+    const deleteTarget = async (id) => {
+        try {
+            setLoading(true)
+            const response = await axios.delete('https://backend.imergebuddy.com/admin/targets/' + id, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem('token')
+                }
+            }
+            )
+            const jsonRes = response.data
+            if (jsonRes.success) {
+                toast.success(jsonRes.message)
+                getTargets()
+            } else {
+                toast.error(jsonRes.message)
+            }
+        } catch (error) {
+            toast.error('Something went wrong')
+        }
+        finally {
+            setLoading(false)
+        }
+    }
+
     useEffect(() => {
         getTargets()
     }, [])
@@ -56,6 +82,7 @@ export default function TargetIndex() {
                             <TableHead>Target</TableHead>
                             <TableHead>iCoins</TableHead>
                             <TableHead>Created At</TableHead>
+                            <TableHead>Actions</TableHead>
 
                         </tr>
                     </thead>
@@ -70,6 +97,17 @@ export default function TargetIndex() {
                                         <TableCell className=''>{target.target}</TableCell>
                                         <TableCell className=''>{target.icoins}</TableCell>
                                         <TableCell className=''>{target.createdAt}</TableCell>
+                                        <TableCell className=''>
+                                            <div className='flex gap-2'>
+                                                <Edit size={18} className='text-blue-600 cursor-pointer' onClick={() => {  
+                                                    window.location.href = '/targets/' + target.id + '/edit'
+                                                }}></Edit>
+                                              
+                                              <Trash size={18} className='text-red-600 cursor-pointer' onClick={() => {  
+                                                    deleteTarget(target._id)
+                                                }}></Trash>
+                                            </div>
+                                        </TableCell>
 
                                     </tr>
                                 )

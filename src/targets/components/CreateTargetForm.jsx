@@ -52,6 +52,9 @@ export default function CreateTargetForm({ onCreate }) {
                     <option value=""> Select </option>
                     <option value="voting">Voting </option>
                     <option value="video_upload">Video Upload</option>
+
+                    <option value="followers">Followers</option>
+
                 </Select>
 
                 <InputError message={errors.type?.message} className="mt-2" />
