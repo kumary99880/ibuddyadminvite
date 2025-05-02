@@ -55,6 +55,9 @@ export default function CreateTargetForm({ onCreate }) {
 
                     <option value="followers">Followers</option>
 
+                    <option value="quiz">Quiz</option>
+
+
                 </Select>
 
                 <InputError message={errors.type?.message} className="mt-2" />

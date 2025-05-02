@@ -56,8 +56,8 @@ export default function Login() {
                 <TextBox type='password' {...register('password',{
                     required: 'This field is required',
                     minLength:{
-                        value: 8,
-                        message: 'Password must be at least 8 characters'
+                        value: 5,
+                        message: 'Password must be at least 5 characters'
                     }
                 })}></TextBox>
 
