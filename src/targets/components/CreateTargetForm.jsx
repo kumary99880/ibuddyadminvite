@@ -21,7 +21,7 @@ export default function CreateTargetForm({ onCreate }) {
 
     const onSubmit = async (data) => {
         try {
-            const response = await axios.post('https://backend.imergebuddy.com/admin/targets', data, {
+            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/targets', data, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }

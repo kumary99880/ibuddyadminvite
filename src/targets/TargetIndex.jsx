@@ -17,7 +17,7 @@ export default function TargetIndex() {
     const getTargets = async () => {
         try {
             setLoading(true)
-            const response = await axios.get('https://backend.imergebuddy.com/admin/targets', {
+            const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/targets', {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }

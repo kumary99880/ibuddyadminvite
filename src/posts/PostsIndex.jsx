@@ -17,7 +17,7 @@ export default function PostsIndex() {
     const getPosts = async (page) => {
         try {
             setLoading(true)
-            const res = await axios.get('https://backend.imergebuddy.com/admin/posts?page='+page, {
+            const res = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/posts?page='+page, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }

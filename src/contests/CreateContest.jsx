@@ -41,7 +41,7 @@ export default function CreateContest() {
             formData.append('joining_fee', data.joining_fee)
             formData.append('small_description', data.small_description)
 
-            const response = await axios.post('https://backend.imergebuddy.com/admin/contests', formData, {
+            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/contests', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: 'Bearer ' + localStorage.getItem('token')

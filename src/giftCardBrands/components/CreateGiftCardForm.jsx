@@ -26,7 +26,7 @@ const onSubmit = async (data) => {
         formData.append('title',data.title)
         formData.append('logo',data.logo)
         formData.append('image',data.image)
-        const response=await axios.post('https://backend.imergebuddy.com/admin/gift-card-brands',formData,{
+        const response=await axios.post(import.meta.env.VITE_BASE_URL+'/admin/gift-card-brands',formData,{
             headers:{
                 'Content-Type':'multipart/form-data',
                 Authorization:'Bearer '+localStorage.getItem('token')

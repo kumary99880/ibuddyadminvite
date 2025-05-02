@@ -20,7 +20,7 @@ export default function Login() {
     const onSubmit=async(data)=>{
         console.log(data)
         try {
-            const response=await axios.post('https://backend.imergebuddy.com/admin/login',data)
+            const response=await axios.post(import.meta.env.VITE_BASE_URL+'/admin/login',data)
             const jsonRes=response.data
             console.log(jsonRes)
             if(jsonRes.success){

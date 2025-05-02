@@ -32,7 +32,7 @@ export default function UploadCouponForm({ gift_card_variant_id, onCreate }) {
             formData.append('file', data.file[0])
             formData.append('gift_card_brand_id', gift_card_brand_id)
             console.log('formData', formData)
-            const response = await axios.post('https://backend.imergebuddy.com/admin/gift-cards/bulk-store', formData, {
+            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/gift-cards/bulk-store', formData, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token'),
                     'Content-Type': 'multipart/form-data'

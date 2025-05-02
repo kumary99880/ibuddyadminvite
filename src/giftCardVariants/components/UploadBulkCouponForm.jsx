@@ -25,7 +25,7 @@ export default function UploadBulkCouponForm({}) {
 
     const getBrands = async (page) => {
         try {
-            const response=await axios.get('https://backend.imergebuddy.com/admin/gift-card-brands?page='+page,{
+            const response=await axios.get(import.meta.env.VITE_BASE_URL+'/admin/gift-card-brands?page='+page,{
                 headers:{
                     Authorization:'Bearer '+localStorage.getItem('token')
                 }
@@ -51,7 +51,7 @@ export default function UploadBulkCouponForm({}) {
             formData.append('file',data.file[0])
             formData.append('gift_card_brand_id',gift_card_brand_id)
             console.log('formData',formData)
-            const response = await axios.post('https://backend.imergebuddy.com/admin/gift-cards/bulk-store', formData, {
+            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/gift-cards/bulk-store', formData, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token'),
                     'Content-Type': 'multipart/form-data'
@@ -76,7 +76,7 @@ export default function UploadBulkCouponForm({}) {
                         <h4 className='font-semibold'>Upload Bulk Coupons</h4>
                         <a
                             target='_blank'
-                            href='https://backend.imergebuddy.com/csv/sample-bulk.csv'
+                            href='/csv/sample-bulk.csv'
                             className=' flex items-center gap-2 text-sm text-blue-600'>
                             <Download size={17}></Download>
                             Download CSV Sample

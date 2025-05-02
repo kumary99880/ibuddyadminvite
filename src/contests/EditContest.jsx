@@ -55,7 +55,7 @@ export default function EditContest() {
             formData.append('entry_amount', data.entry_amount)
             formData.append('type', data.type)
 
-            const response = await axios.put('https://backend.imergebuddy.com/admin/contests/' + id, formData, {
+            const response = await axios.put(import.meta.env.VITE_BASE_URL+'/admin/contests/' + id, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -79,7 +79,7 @@ export default function EditContest() {
 
 
     const getContest = async () => {
-        const response = await axios.get('https://backend.imergebuddy.com/admin/contests/' + id, {
+        const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/contests/' + id, {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }

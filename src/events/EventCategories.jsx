@@ -21,7 +21,7 @@ export default function EventCategories() {
 
     async function onSubmit(data){
         try {
-            const response = await axios.post('https://backend.imergebuddy.com/admin/event-categories',data,{
+            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/event-categories',data,{
                 headers:{
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
@@ -42,7 +42,7 @@ export default function EventCategories() {
     const getCategories = async () => {
         try {
             setLoading(true)
-            const res = await axios.get('https://backend.imergebuddy.com/admin/event-categories', {
+            const res = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/event-categories', {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }

@@ -17,7 +17,7 @@ export default function CreateVariantForm({onCreate}) {
 
     const getBrands = async (page) => {
         try {
-            const response = await axios.get('https://backend.imergebuddy.com/admin/gift-card-brands?page=' + page, {
+            const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/gift-card-brands?page=' + page, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
@@ -48,7 +48,7 @@ export default function CreateVariantForm({onCreate}) {
 
     const onSubmit = async (data) => {
         try {
-            const response = await axios.post('https://backend.imergebuddy.com/admin/gift-card-variants', data, {
+            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/gift-card-variants', data, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }

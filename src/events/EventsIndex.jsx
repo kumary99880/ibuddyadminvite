@@ -16,7 +16,7 @@ export default function EventsIndex() {
     const getEvents = async (page) => {
         try {
             setLoading(true)
-            const response=await axios.get('https://backend.imergebuddy.com/admin/events?page='+page,{
+            const response=await axios.get(import.meta.env.VITE_BASE_URL+'/admin/events?page='+page,{
                 headers:{
                     Authorization:'Bearer '+localStorage.getItem('token')
                 }

@@ -27,7 +27,7 @@ export default function WinnerRow({ item, index, contest, giftCardBrands }) {
     async function onSubmit(data) {
         try {
             console.log(data)
-            const response = await axios.post('https://backend.imergebuddy.com/admin/gift-cards',data)
+            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/gift-cards',data)
             const jsonRes= response.data
             if(jsonRes.success){
                 toast.success('Gift Card created successfully')

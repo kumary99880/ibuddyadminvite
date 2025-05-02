@@ -24,7 +24,7 @@ export default function VariantDetail() {
     const getVariantDetail = async () => {
         try {
             setLoading(true)
-            const response = await axios.get('https://backend.imergebuddy.com/admin/gift-card-variants/' + id, {
+            const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/gift-card-variants/' + id, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
@@ -44,7 +44,7 @@ export default function VariantDetail() {
 
     const getGiftCards = async (page) => {
         try {
-            const response = await axios.get('https://backend.imergebuddy.com/admin/gift-cards?gift_card_variant_id=' + id + '&page=' + page, {
+            const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/gift-cards?gift_card_variant_id=' + id + '&page=' + page, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }

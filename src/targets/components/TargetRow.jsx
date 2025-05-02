@@ -8,7 +8,7 @@ export default function TargetRow({ target,onChange }) {
 
     const deleteTarget = async (id) => {
             try {
-                const response = await axios.delete('https://backend.imergebuddy.com/admin/targets/' + id, {
+                const response = await axios.delete(import.meta.env.VITE_BASE_URL+'/admin/targets/' + id, {
                     headers: {
                         Authorization: 'Bearer ' + localStorage.getItem('token')
                     }

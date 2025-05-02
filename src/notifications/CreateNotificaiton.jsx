@@ -21,7 +21,7 @@ export default function CreateNotificaiton() {
             formData.append('body',data.body)
             formData.append('image',data.image)
 
-            const response=await axios.post('https://backend.imergebuddy.com/admin/notifications',formData,{
+            const response=await axios.post(import.meta.env.VITE_BASE_URL+'/admin/notifications',formData,{
                 headers:{
                     'Content-Type':'multipart/form-data',
                     Authorization: 'Bearer ' + localStorage.getItem('token')

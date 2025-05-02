@@ -48,7 +48,7 @@ export default function Dashboard() {
 
   const getUsersChart = async () => {
     try {
-      const res = await axios.get('https://backend.imergebuddy.com/admin/users-chart', {
+      const res = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/users-chart', {
         headers: {
           Authorization: 'Bearer ' + localStorage.getItem('token')
         }
@@ -65,7 +65,7 @@ export default function Dashboard() {
 
   const getPostsPieData = async () => {
     try {
-      const res = await axios.get('https://backend.imergebuddy.com/admin/posts-pie-data', {
+      const res = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/posts-pie-data', {
         headers: {
           Authorization: 'Bearer ' + localStorage.getItem('token')
         }
@@ -81,7 +81,7 @@ export default function Dashboard() {
   const getPosts = async (page) => {
     try {
       setLoading(true)
-      const res = await axios.get('https://backend.imergebuddy.com/admin/posts?limit=5&page=' + page, {
+      const res = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/posts?limit=5&page=' + page, {
         headers: {
           Authorization: 'Bearer ' + localStorage.getItem('token')
         }
@@ -103,7 +103,7 @@ export default function Dashboard() {
 
   const getUsers = async (page) => {
     try {
-      const response = await axios.get('https://backend.imergebuddy.com/admin/users?page=' + page, {
+      const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/users?page=' + page, {
         headers: {
           Authorization: 'Bearer ' + localStorage.getItem('token')
         }

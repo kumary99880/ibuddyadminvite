@@ -16,7 +16,7 @@ export default function ContestIndex() {
        try {
         setLoading(true)
         console.log('getting contests',localStorage.getItem('token'))
-        axios.get('https://backend.imergebuddy.com/admin/contests?page='+page, {
+        axios.get(import.meta.env.VITE_BASE_URL+'/admin/contests?page='+page, {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }

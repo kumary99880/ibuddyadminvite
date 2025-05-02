@@ -22,7 +22,7 @@ export default function SlidesIndex() {
 
 
     const getSlides = async () => {
-        const response = await axios.get('https://backend.imergebuddy.com/admin/slides', {
+        const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/slides', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
@@ -37,7 +37,7 @@ export default function SlidesIndex() {
 
     const getContests = () => {
         console.log('getting contests',localStorage.getItem('token'))
-        axios.get('https://backend.imergebuddy.com/admin/contests?pagination=false', {
+        axios.get(import.meta.env.VITE_BASE_URL+'/admin/contests?pagination=false', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
@@ -72,7 +72,7 @@ export default function SlidesIndex() {
 
             }
             formData.append('type', data.type)
-            const response = await axios.post('https://backend.imergebuddy.com/admin/slides', formData, {
+            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/slides', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -93,7 +93,7 @@ export default function SlidesIndex() {
 
     const deleteSlide = async (id) => {
         try {
-            const response = await axios.delete('https://backend.imergebuddy.com/admin/slides/' + id, {
+            const response = await axios.delete(import.meta.env.VITE_BASE_URL+'/admin/slides/' + id, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }

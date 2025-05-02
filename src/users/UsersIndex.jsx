@@ -22,7 +22,7 @@ export default function UsersIndex() {
   const getUsers = async () => {
     try {
       setLoading(true)
-      var url='https://backend.imergebuddy.com/admin/users'
+      var url=import.meta.env.VITE_BASE_URL+'/admin/users'
       url+='?'+searchParams.toString()
       const response = await axios.get(url, {
         headers: {

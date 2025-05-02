@@ -19,7 +19,7 @@ export default function GiftCardBrandsIndex() {
     const getBrands = async (page) => {
         try {
             setLoading(true)
-            const response=await axios.get('https://backend.imergebuddy.com/admin/gift-card-brands?page='+page,{
+            const response=await axios.get(import.meta.env.VITE_BASE_URL+'/admin/gift-card-brands?page='+page,{
                 headers:{
                     Authorization:'Bearer '+localStorage.getItem('token')
                 }

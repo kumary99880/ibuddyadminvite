@@ -43,7 +43,7 @@ export default function PostDetails() {
 
     const getContests = () => {
         console.log('getting contests', localStorage.getItem('token'))
-        axios.get('https://backend.imergebuddy.com/admin/contests?pagination=false', {
+        axios.get(import.meta.env.VITE_BASE_URL+'/admin/contests?pagination=false', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
@@ -56,7 +56,7 @@ export default function PostDetails() {
 
     const getPost = async () => {
         try {
-            const response = await axios.get('https://backend.imergebuddy.com/admin/posts/' + id, {
+            const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
@@ -199,7 +199,7 @@ export default function PostDetails() {
                                                 disabled={changingStatus}
                                                 onClick={() => {
                                                     setChangingStatus(true)
-                                                    axios.post('https://backend.imergebuddy.com/admin/posts/' + id + '/change-trending', { trending: !post.trending }, {
+                                                    axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id + '/change-trending', { trending: !post.trending }, {
                                                         headers: {
                                                             Authorization: 'Bearer ' + localStorage.getItem('token')
                                                         }
@@ -241,7 +241,7 @@ export default function PostDetails() {
 
                                             {post.status != 'Published' &&
                                                 <PrimaryButton onClick={() => {
-                                                    axios.post('https://backend.imergebuddy.com/admin/posts/' + id + '/change-status', { status: 'Published' }, {
+                                                    axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id + '/change-status', { status: 'Published' }, {
                                                         headers: {
                                                             Authorization: 'Bearer ' + localStorage.getItem('token')
                                                         }
@@ -316,7 +316,7 @@ export default function PostDetails() {
                             disabled={changingContest}
                             onClick={() => {
                                 setChangingContest(true)
-                                axios.post('https://backend.imergebuddy.com/admin/posts/' + post._id + '/change-contest', { contest_id: contestId }, {
+                                axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + post._id + '/change-contest', { contest_id: contestId }, {
                                     headers: {
                                         Authorization: 'Bearer ' + localStorage.getItem('token')
                                     }
@@ -365,7 +365,7 @@ export default function PostDetails() {
                             disabled={changingStatus}
                             onClick={() => {
                                 setChangingStatus(true)
-                                axios.post('https://backend.imergebuddy.com/admin/posts/' + id + '/change-status', { status: 'Rejected', reason: reason }, {
+                                axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id + '/change-status', { status: 'Rejected', reason: reason }, {
                                     headers: {
                                         Authorization: 'Bearer ' + localStorage.getItem('token')
                                     }

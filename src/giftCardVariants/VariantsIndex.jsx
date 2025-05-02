@@ -21,7 +21,7 @@ export default function VariantsIndex() {
 
   const getVariants = async () => {
     try {
-var url='https://backend.imergebuddy.com/admin/gift-card-variants'
+var url=import.meta.env.VITE_BASE_URL+'/admin/gift-card-variants'
       url+='?'+searchParams.toString()
       const response = await axios.get(url, {
         headers: {
@@ -47,7 +47,7 @@ var url='https://backend.imergebuddy.com/admin/gift-card-variants'
 
   const getBrands = async (page) => {
     try {
-      const response = await axios.get('https://backend.imergebuddy.com/admin/gift-card-brands?page=' + page, {
+      const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/gift-card-brands?page=' + page, {
         headers: {
           Authorization: 'Bearer ' + localStorage.getItem('token')
         }

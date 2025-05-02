@@ -12,7 +12,7 @@ export default function NotificationsIndex() {
     const [searchParams, setSearchParams] = useSearchParams()
     const getNotifications = (page) => {
         console.log('getting notifications', localStorage.getItem('token'))
-        axios.get('https://backend.imergebuddy.com/admin/notifications', {
+        axios.get(import.meta.env.VITE_BASE_URL+'/admin/notifications', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }

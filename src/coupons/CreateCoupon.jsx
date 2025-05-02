@@ -25,7 +25,7 @@ export default function CreateCoupon() {
   const onSubmit = async (data) => {
     try {
       const response = await axios.post(
-        'https://backend.imergebuddy.com/admin/coupons',
+        import.meta.env.VITE_BASE_URL+'/admin/coupons',
         data,
         { headers: { Authorization: 'Bearer ' + localStorage.getItem('token') } }
       )

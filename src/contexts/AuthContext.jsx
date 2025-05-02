@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
 
     const getUserInfo=async()=>{
         try {
-            const response=await axios.get('https://backend.imergebuddy.com/admin/user-info', {
+            const response=await axios.get(import.meta.env.VITE_BASE_URL+'/admin/user-info', {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
