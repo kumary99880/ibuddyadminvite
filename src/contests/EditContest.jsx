@@ -21,7 +21,7 @@ export default function EditContest() {
     const [contest, setContest] = useState(null)
 
 
-    const types=['free','premium']
+    const types = ['free', 'premium']
     const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
         defaultValues: {
             title: '',
@@ -34,7 +34,12 @@ export default function EditContest() {
             color: '',
             joining_fee: 0,
             entry_amount: 0,
-            type:''
+            type: '',
+            no_of_days: 7,
+            registration_start_date: new Date().toISOString().split('T')[0],
+            registration_end_date: new Date().toISOString().split('T')[0],
+            min_participants: '',
+
         }
     });
 
@@ -54,8 +59,12 @@ export default function EditContest() {
 
             formData.append('entry_amount', data.entry_amount)
             formData.append('type', data.type)
+            formData.append('no_of_days', data.no_of_days)
+            formData.append('registration_start_date', data.registration_start_date)
+            formData.append('registration_end_date', data.registration_end_date)
+            formData.append('min_participants', data.min_participants)
 
-            const response = await axios.put(import.meta.env.VITE_BASE_URL+'/admin/contests/' + id, formData, {
+            const response = await axios.put(import.meta.env.VITE_BASE_URL + '/admin/contests/' + id, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -79,7 +88,7 @@ export default function EditContest() {
 
 
     const getContest = async () => {
-        const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/contests/' + id, {
+        const response = await axios.get(import.meta.env.VITE_BASE_URL + '/admin/contests/' + id, {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
@@ -95,6 +104,10 @@ export default function EditContest() {
         setValue('joining_fee', jsonRes.data.joining_fee)
         setValue('entry_amount', jsonRes.data.entry_amount)
         setValue('type', jsonRes.data.type)
+        setValue('no_of_days', jsonRes.data.no_of_days)
+        setValue('registration_start_date', jsonRes.data.registration_start_date.split('T')[0])
+        setValue('registration_end_date', jsonRes.data.registration_end_date.split('T')[0])
+        setValue('min_participants', jsonRes.data.min_participants)
 
     }
 
@@ -131,7 +144,7 @@ export default function EditContest() {
                         <TextBox className={'w-full'} type="text" name="joining_fee" placeholder="Joining Fee"  {...register('joining_fee', { required: 'This field is required' })}></TextBox>
                         {errors.joining_fee && <InputError message={errors.joining_fee.message} />}
                     </div>
-                    
+
                     <div className="w-full mb-3">
                         <InputLabel>Entry Amount <span className="text-red-500">*</span></InputLabel>
                         <TextBox className={'w-full'} type="text" name="entry_amount" placeholder="Entry Amount"  {...register('entry_amount', { required: 'This field is required' })}></TextBox>
@@ -147,7 +160,7 @@ export default function EditContest() {
                                 <option key={type} value={type}>{type.toUpperCase()}</option>
                             ))}
                         </Select>
-                        {errors.type && <InputError message={errors.type.message} />}   
+                        {errors.type && <InputError message={errors.type.message} />}
                     </div>
                     <div className="mb-3">
                         <InputLabel>Small Description</InputLabel>
@@ -197,7 +210,7 @@ export default function EditContest() {
                             init={{
                                 branding: false,
                                 menubar: true,
-                                promotion:false,
+                                promotion: false,
                                 plugins: 'lists',
                                 toolbar: 'undo redo | formatselect | ' +
                                     'bold italic | alignleft aligncenter ' +
@@ -209,17 +222,47 @@ export default function EditContest() {
                         </Editor>
                     </div>
 
+
+
+
+
+                    <div className="w-full mb-3">
+                        <InputLabel>No of Days</InputLabel>
+                        <TextBox className={'w-full'} type="number" name="no_of_days" placeholder="No of Days"  {...register('no_of_days', { required: 'This field is required' })}></TextBox>
+                        {errors.no_of_days && <InputError message={errors.no_of_days.message} />}
+                    </div>
+
+                    <div className="w-full mb-3">
+                        <InputLabel>Registration Start Date <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="date" name="registration_start_date" placeholder="Registration Start Date" defaultValue={today}  {...register('registration_start_date', { required: 'This field is required' })}></TextBox>
+                        {errors.registration_start_date && <InputError message={errors.registration_start_date.message} />}
+                    </div>
+
+                    <div className="w-full mb-3">
+                        <InputLabel>Registration End Date <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="date" name="registration_end_date" placeholder="Registration End Date" defaultValue={today}  {...register('registration_end_date', { required: 'This field is required' })}></TextBox>
+                        {errors.registration_end_date && <InputError message={errors.registration_end_date.message} />}
+                    </div>
+
+
+                    <div className="w-full mb-3">
+                        <InputLabel>Minimum Participants <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="number" name="min_participants" placeholder="Minimum Participants"  {...register('min_participants', { required: 'This field is required' })}></TextBox>
+                        {errors.min_participants && <InputError message={errors.min_participants.message} />}
+                    </div>
+
+
+
                     <div className="mb-3">
                         <InputLabel>Color</InputLabel>
                         <TextBox className={'w-full'} type="text" name="color" placeholder="Color"  {...register('color', { required: 'This field is required' })}></TextBox>
                         <HexColorPicker color={watch('color')} onChange={(e) => {
                             setValue('color', e)
                         }
-                        } />
+                    } />
 
                         {errors.color && <InputError message={errors.color.message} />}
                     </div>
-
 
 
                 </div>

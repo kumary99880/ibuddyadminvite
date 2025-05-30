@@ -63,6 +63,8 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
 
                 <SidebarLink href={'/link-clicks'} title={'Download Link Clicks'} icon={<Download size={18}></Download>} />
 
+  <SidebarLink href={'/transactions'} title={'Transactions'} icon={<List size={18}></List>} />
+
 
 
                 <SidebarLink href={'/event-orders'} title={'Event Bookings'} icon={<List size={18}></List>} />
@@ -91,6 +93,14 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
 
                 <SidebarLink title={'Tasks & Missions'} icon={<Percent size={18} />}>
                     <SidebarLink href={'/targets'} title={'Targets'} />
+                    <SidebarLink href={'/tasks/create'} title={'Create new task'} />
+
+                </SidebarLink>
+
+
+
+                <SidebarLink title={'Manage Businesses'} icon={<Percent size={18} />}>
+                    <SidebarLink href={'/business/categories'} title={'Business Categories'} />
                     <SidebarLink href={'/tasks/create'} title={'Create new task'} />
 
                 </SidebarLink>

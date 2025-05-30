@@ -15,7 +15,8 @@ export default function CreateTargetForm({ onCreate }) {
             title: '',
             type: '',
             target: 50,
-            icoins: 10
+            icoins: 10,
+            is_brand_ambassador: 0
         }
     })
 
@@ -75,6 +76,18 @@ export default function CreateTargetForm({ onCreate }) {
                     required: 'iCoins is required'
                 })} />
                 <InputError message={errors.icoins?.message} className="mt-2" />
+            </div>
+
+            <div className='mb-5'>
+                <InputLabel>Is Brand Ambassador</InputLabel>
+                <Select className={'w-full'}   {...register('is_brand_ambassador', { required: 'Is Brand Ambassador is required' })} >
+                    <option value=""> Select </option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+
+                </Select>
+
+                <InputError message={errors.is_brand_ambassador?.message} className="mt-2" />
             </div>
 
             <PrimaryButton type='submit'>Create</PrimaryButton>

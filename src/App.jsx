@@ -29,6 +29,8 @@ import TargetIndex from './targets/TargetIndex'
 import CouponsIndex from './coupons/CouponsIndex'
 import CreateCoupon from './coupons/CreateCoupon'
 import EditCoupon from './coupons/EditCoupon'
+import CategoriesIndex from './businessCategories/CategoriesIndex'
+import TransactionsIndex from './transactions/TransactionsIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -58,6 +60,7 @@ function App() {
 
 
               <Route path='/users' element={<UsersIndex />}></Route>
+              <Route path='/transactions' element={<TransactionsIndex />}></Route>
 
 
               <Route path='/slides' element={<SlidesIndex />}></Route>
@@ -83,6 +86,9 @@ function App() {
               <Route path='/coupons' element={<CouponsIndex />}></Route>
               <Route path='/coupons/create' element={<CreateCoupon />}></Route>
               <Route path='/coupons/:id/edit' element={<EditCoupon />}></Route>
+
+
+              <Route path='/business/categories' element={<CategoriesIndex />}></Route>
 
 
 

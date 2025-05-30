@@ -5,6 +5,7 @@ import TableHead from '../components/TableHead'
 import { Link, useSearchParams } from 'react-router'
 import { Edit, Eye } from 'lucide-react'
 import Pagination from '../components/Pagination'
+import ContestRow from './components/ContestRow'
 
 export default function ContestIndex() {
     const [contests, setContests] = useState({})
@@ -47,7 +48,11 @@ export default function ContestIndex() {
                     <TableHead>Type</TableHead>
 
                     <TableHead>Status</TableHead>
+                    <TableHead>Over/Live</TableHead>
+
                     <TableHead>Created At</TableHead>
+                    <TableHead>Voting Enabled</TableHead>
+
                     <TableHead>Action</TableHead>
 
 
@@ -57,50 +62,7 @@ export default function ContestIndex() {
                 <tbody>
                     {
                        !loading && contests.docs?.map((item, index) => {
-                            return <tr key={item._id}>
-                                <TableCell>
-                                    <div className='flex gap-4'>
-                                        <img src={item.fimage} className='w-12 h-12 rounded' />
-                                        <div>
-                                            <h4 className='font-semibold'>{item.title}</h4>
-                                            <div>
-                                                {item.category?.title}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </TableCell>
-
-                                <TableCell>
-                                    {item.no_of_posts}
-                                </TableCell>
-
-                                <TableCell>
-                                   <span className={`px-1 py-1 rounded text-xs uppercase text-white ${item.type=='free'?'bg-green-600':'bg-blue-600'}`}>
-                                   {item.type}
-                                   </span>
-                                </TableCell>
-                                <TableCell>{item.status == 1 ? 'Enabled' : 'Disabled'}</TableCell>
-
-                                <TableCell>
-                                    {
-                                        item.fcreatedAt
-                                    }
-                                </TableCell>
-
-                                <TableCell>
-                                    <div className='flex gap-3'>
-                                        <Link to={'/contests/' + item._id + '/edit'}>
-                                            <Edit size={17}></Edit>
-                                        </Link>
-
-                                        <Link to={'/contests/' + item._id}>
-                                            <Eye size={17}></Eye>
-                                        </Link>
-                                    </div>
-                                </TableCell>
-
-
-                            </tr>
+                            return <ContestRow key={item._id} item={item} index={index} />
                         })
                     }
                 </tbody>
