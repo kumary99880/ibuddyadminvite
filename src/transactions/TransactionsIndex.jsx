@@ -12,7 +12,7 @@ import PrimaryButton from '../components/PrimaryButton'
 
 export default function NotificationsIndex() {
 
-    const statuses=[ 'all', 'pending', 'success', 'failure']
+    const statuses=[ 'all', 'Pending', 'success', 'failure']
 
     const [transactions, setTransactions] = useState(null)
 
