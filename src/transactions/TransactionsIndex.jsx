@@ -37,7 +37,7 @@ export default function NotificationsIndex() {
     }, [searchParams])
 
 
-
+console.log(searchParams.get('q') )
 
     
       const { register, handleSubmit, watch, setValue,  formState: { errors } } = useForm({
@@ -56,7 +56,7 @@ export default function NotificationsIndex() {
         searchParams.set('period',data.period)
         searchParams.set('from',data.from)
         searchParams.set('to',data.to)
-        searchParams.set('q',data.q)
+        searchParams.set('q',data.search)
         searchParams.set('status',data.status)
 
         setSearchParams(searchParams)
@@ -110,7 +110,7 @@ export default function NotificationsIndex() {
                
                            <div className='flex-1'>
                              <InputLabel>Search</InputLabel>
-                             <TextBox className={'w-full'}  name="search" placeholder={'Search with txn id or MIH Pa ID'}  {...register('q')} />
+                             <TextBox className={'w-full'}  name="search" placeholder={'Search with txn id or MIH Pa ID'}  {...register('search')} />
                            </div>
                          </div>
                          <PrimaryButton type={'submit'}>Submit</PrimaryButton>
