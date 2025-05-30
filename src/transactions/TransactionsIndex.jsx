@@ -42,11 +42,11 @@ export default function NotificationsIndex() {
     
       const { register, handleSubmit, watch, setValue,  formState: { errors } } = useForm({
         defaultValues: {
-          period: 'All',
-          from: '',
-          to: '',
-          search: '',
-          status:'all'
+          period:  searchParams.get('period') || 'All',
+          from:  searchParams.get('from') || '',
+          to:  searchParams.get('to') || '',
+          search:  searchParams.get('q') || '',
+          status: searchParams.get('status') || 'all'
         }
       })
     
@@ -153,9 +153,11 @@ export default function NotificationsIndex() {
                                     </TableCell>
 
                                     <TableCell>
-                                        {
+                                        <span className={`text-xs uppercase px-2 py-1 rounded ${item.status == 'Pending' ? 'bg-yellow-500 text-white' : item.status == 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}>
+                                              {
                                             item.status
                                         }
+                                        </span>
                                     </TableCell>
 
                                     <TableCell>{item.fcreatedAt}</TableCell>
