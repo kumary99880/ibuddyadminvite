@@ -90,19 +90,6 @@ function App() {
 
               <Route path='/business/categories' element={<CategoriesIndex />}></Route>
 
-
-
-
-
-
-
-
-
-
-
-              
-
-
             </Route>
           </Routes>
         </BrowserRouter>
