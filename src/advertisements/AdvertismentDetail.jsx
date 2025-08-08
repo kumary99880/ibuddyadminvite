@@ -251,7 +251,7 @@ export default function AdvertismentDetail() {
                   <label className="label">
                     <span className="label-text font-semibold">Duration</span>
                   </label>
-                  <p className="text-lg">{advertisement.duration} days</p>
+                  <p className="text-lg">{advertisement.duration} week</p>
                 </div>
                 <div>
                   <label className="label">
