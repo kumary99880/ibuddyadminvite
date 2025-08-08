@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import TableHead from '../components/TableHead'
-import TableCell from '../components/TableCell'
-import { User } from 'lucide-react'
+import { User, Search, Calendar, Filter, Users, Activity, MapPin, ExternalLink, Eye } from 'lucide-react'
 import axios from 'axios'
 import Pagination from '../components/Pagination'
-import { useSearchParams } from 'react-router'
+import { useSearchParams, Link } from 'react-router'
 import { useForm } from 'react-hook-form'
 import InputLabel from '../components/InputLabel'
 import TextBox from '../components/TextBox'
@@ -64,144 +62,235 @@ export default function UsersIndex() {
     setSearchParams(searchParams)
   }
   return (
-
-    <div className="">
-
-
-      <div className="bg-white overflow-hidden sm:rounded-lg ">
-
-
-        <form onSubmit={handleSubmit(onSubmit)} className={'py-8 p-4'}>
-          <div className='flex justify-center gap-8 mb-3'>
-
-
-
-
-            <div className="flex-1">
-              <InputLabel>Date Period</InputLabel>
-              <Select className={'w-full'}  name="period" {...register('period')}>
-                <option value="All"> All Time </option>
-
-                <option value="Today"> Today </option>
-                <option value="Custom"> Custom </option>
-              </Select>
-
-              {watch('period')=='Custom' && (
-                <div className='flex gap-2 mt-4'>
-                  <div className="w-1/2">
-                    <InputLabel>From</InputLabel>
-                    <TextBox className={'w-full'} type="date"  name="from" {...register('from')}  />
-                  </div>
-                  <div className="w-1/2">
-                    <InputLabel>To</InputLabel>
-                    <TextBox className={'w-full'} type="date" name="to"   {...register('to')}/>
-                  </div>
-                </div>
-              )}
+    <div className="p-6 space-y-6 bg-base-100 min-h-screen">
+      {/* Page Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
+            <Users className="text-primary" size={32} />
+            Users Management
+          </h1>
+          <p className="text-base-content/70 mt-1">Manage and monitor user accounts</p>
+        </div>
+        <div className="stats shadow">
+          <div className="stat">
+            <div className="stat-figure text-primary">
+              <Users size={24} />
             </div>
-
-            <div className='flex-1'>
-              <InputLabel>Search</InputLabel>
-              <TextBox className={'w-full'}  name="search" placeholder={'Search with name or phone number'}  {...register('q')} />
-            </div>
+            <div className="stat-title">Total Users</div>
+            <div className="stat-value text-primary">{users?.totalDocs || 0}</div>
           </div>
-          <PrimaryButton type={'submit'}>Submit</PrimaryButton>
-        </form>
+        </div>
       </div>
 
+      {/* Filters Card */}
+      <div className="card bg-base-200">
+        <div className="card-body">
+          <div className="flex items-center gap-3 mb-4">
+            <Filter className="text-primary" size={20} />
+            <h2 className="card-title">Filter Users</h2>
+          </div>
+          
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Date Period */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium flex items-center gap-2">
+                    <Calendar size={16} />
+                    Date Period
+                  </span>
+                </label>
+                <select className="select select-bordered w-full" {...register('period')}>
+                  <option value="All">All Time</option>
+                  <option value="Today">Today</option>
+                  <option value="Custom">Custom Range</option>
+                </select>
+                
+                {watch('period') === 'Custom' && (
+                  <div className="grid grid-cols-2 gap-2 mt-3">
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text text-sm">From</span>
+                      </label>
+                      <input type="date" className="input input-bordered input-sm" {...register('from')} />
+                    </div>
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text text-sm">To</span>
+                      </label>
+                      <input type="date" className="input input-bordered input-sm" {...register('to')} />
+                    </div>
+                  </div>
+                )}
+              </div>
 
-      <div className="bg-white overflow-hidden sm:rounded-lg mt-3">
-
-        <div className="w-full  overflow-y-auto">
-
-          <table className='w-full'>
-            <thead>
-              <tr>
-                <TableHead>Name</TableHead>
-                <TableHead>Username</TableHead>
-
-                <TableHead>Phone</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Followers</TableHead>
-
-
-                <TableHead>Available Points</TableHead>
-
-
-
-                <TableHead>Age</TableHead>
-                <TableHead>Gender</TableHead>
-
-
-                <TableHead className={'min-w-32'}>Last Login At</TableHead>
-                <TableHead>Last Login IP</TableHead>
-
-
-
-
-
-                <TableHead className={'min-w-32'}>Joined On</TableHead>
-
-              </tr>
-            </thead>
-            <tbody >
-              {
-                loading ? <div></div> : users.docs.map((item, index) => {
-                  return <tr>
-                    <TableCell>
-                      <div className='flex gap-3'>
-                        <div className='w-12 h-12 border rounded items-center justify-center flex border-neutral-200'>
-                          {item.image != null ? <img src={item.image} className='w-12 h-12  rounded' /> :
-                            <User size={20}></User>
-                          }
-                        </div>
-                        <div className='flex-1'>
-                          <h4 className='font-semibold'>{item.name}</h4>
-                          <div>
-
-                          </div>
-                        </div>
-
-
-                      </div>
-                    </TableCell>
-                    <TableCell>{item.username}</TableCell>
-
-                    <TableCell>{item.phone}</TableCell>
-                    <TableCell>{item.email}</TableCell>
-
-                    <TableCell>{item.followers_count}</TableCell>
-
-
-                    <TableCell>{item.points}</TableCell>
-
-
-                    <TableCell>{item.age}</TableCell>
-                    <TableCell>{item.gender}</TableCell>
-
-
-                    <TableCell>{item.login_activity?.createdAt}</TableCell>
-
-                    <TableCell>
-                      <a target='_blank' className='text-blue-600' href={`https://whatismyipaddress.com/ip/${item.login_activity?.ip_address}`}>{item.login_activity?.ip_address}</a>
-                    </TableCell>
-
-
-
-                    <TableCell>{item.createdAt}</TableCell>
-
-
-                  </tr>
-                })
-              }
-            </tbody>
-          </table>
-
-
+              {/* Search */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium flex items-center gap-2">
+                    <Search size={16} />
+                    Search Users
+                  </span>
+                </label>
+                <input 
+                  type="text" 
+                  placeholder="Search with name or phone number" 
+                  className="input input-bordered w-full" 
+                  {...register('q')} 
+                />
+              </div>
+            </div>
+            
+            <div className="flex justify-end">
+              <button type="submit" className="btn btn-primary">
+                <Search size={16} />
+                Apply Filters
+              </button>
+            </div>
+          </form>
         </div>
-        {!loading && <div className='px-4'>
-          <Pagination data={users} />
-        </div>}
+      </div>
+
+      {/* Users Table Card */}
+      <div className="card bg-base-200 shadow-lg">
+        <div className="card-body p-0">
+          {loading ? (
+            <div className="flex items-center justify-center py-12">
+              <span className="loading loading-spinner loading-lg text-primary"></span>
+            </div>
+          ) : (
+            <>
+              <div className="overflow-x-auto">
+                <table className="table table-zebra">
+                  <thead className="bg-primary text-primary-content">
+                    <tr>
+                      <th className="font-semibold">User</th>
+                      <th className="font-semibold">Contact Info</th>
+                      <th className="font-semibold">Stats</th>
+                      <th className="font-semibold">Demographics</th>
+                      <th className="font-semibold">Activity</th>
+                      <th className="font-semibold">Joined</th>
+                      <th className="font-semibold">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {users?.docs?.map((item, index) => (
+                      <tr key={item.id || index} className="hover">
+                        {/* User Info */}
+                        <td>
+                          <div className="flex items-center gap-3">
+                            <div className="avatar">
+                              <div className="mask mask-circle w-12 h-12">
+                                {item.image ? (
+                                  <img src={item.image} alt={item.name} className="object-cover" />
+                                ) : (
+                                  <div className="bg-primary/10 w-full h-full flex items-center justify-center">
+                                    <User size={20} className="text-primary" />
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                            <div>
+                              <div className="font-bold text-base-content">{item.name}</div>
+                              <div className="text-sm text-base-content/70">@{item.username}</div>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Contact Info */}
+                        <td>
+                          <div className="space-y-1">
+                            <div className="text-sm font-medium">{item.phone}</div>
+                            <div className="text-xs text-base-content/70">{item.email}</div>
+                          </div>
+                        </td>
+
+                        {/* Stats */}
+                        <td>
+                          <div className="flex flex-col gap-1">
+                            <div className="badge badge-primary badge-sm">
+                              {item.followers_count} followers
+                            </div>
+                            <div className="badge badge-secondary badge-sm">
+                              {item.points} points
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Demographics */}
+                        <td>
+                          <div className="space-y-1 text-sm">
+                            <div>Age: <span className="font-medium">{item.age || 'N/A'}</span></div>
+                            <div>Gender: <span className="font-medium">{item.gender || 'N/A'}</span></div>
+                          </div>
+                        </td>
+
+                        {/* Activity */}
+                        <td>
+                          <div className="space-y-1 text-xs">
+                            <div className="flex items-center gap-1">
+                              <Activity size={12} className="text-success" />
+                              <span>{new Date(item.login_activity?.createdAt).toLocaleDateString()}</span>
+                            </div>
+                            {item.login_activity?.ip_address && (
+                              <div className="flex items-center gap-1">
+                                <MapPin size={12} className="text-info" />
+                                <a 
+                                  href={`https://whatismyipaddress.com/ip/${item.login_activity.ip_address}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="link link-info text-xs flex items-center gap-1"
+                                >
+                                  {item.login_activity.ip_address}
+                                  <ExternalLink size={10} />
+                                </a>
+                              </div>
+                            )}
+                          </div>
+                        </td>
+
+                        {/* Joined Date */}
+                        <td>
+                          <div className="text-sm">
+                           {item.createdAt}
+                          </div>
+                        </td>
+
+                        {/* Actions */}
+                        <td>
+                          <Link 
+                            to={`/users/${item.id || item._id}`}
+                            className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
+                          >
+                            <Eye size={16} />
+                            View
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Empty State */}
+              {users?.docs?.length === 0 && (
+                <div className="flex flex-col items-center justify-center py-12 text-center">
+                  <Users size={48} className="text-base-content/30 mb-4" />
+                  <h3 className="text-lg font-semibold text-base-content/70">No users found</h3>
+                  <p className="text-base-content/50">Try adjusting your search criteria</p>
+                </div>
+              )}
+
+              {/* Pagination */}
+              {users && users.docs.length > 0 && (
+                <div className="border-t border-base-300 p-4">
+                  <Pagination data={users} />
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   )

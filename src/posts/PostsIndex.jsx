@@ -1,9 +1,19 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import TableHead from '../components/TableHead'
-import TableCell from '../components/TableCell'
 import { Link, useSearchParams } from 'react-router'
-import { Eye } from 'lucide-react'
+import { 
+  Eye, 
+  Image, 
+  Heart, 
+  ThumbsDown, 
+  User, 
+  Trophy, 
+  TrendingUp, 
+  Calendar,
+  ExternalLink,
+  Activity,
+  MessageCircle
+} from 'lucide-react'
 import Pagination from '../components/Pagination'
 
 export default function PostsIndex() {
@@ -35,111 +45,200 @@ export default function PostsIndex() {
     useEffect(() => {
         getPosts(searchParams.get('page') || 1)
     }, [searchParams])
+
     return (
-        <div className="">
-
-
-            <div className="bg-white  shadow-sm sm:rounded-lg mt-3">
-                <div className='w-full overflow-y-auto'>
-                    <table className='w-full '>
-                        <thead>
-                            <tr>
-                                <TableHead>Post</TableHead>
-                                <TableHead>User</TableHead>
-                                <TableHead>Contest</TableHead>
-
-                                <TableHead>Likes</TableHead>
-                                <TableHead>Dislikes</TableHead>
-
-
-                                <TableHead>Engage</TableHead>
-
-                                <TableHead>Status</TableHead>
-                                <TableHead>EL Status</TableHead>
-
-                                <TableHead>Trending</TableHead>
-
-                                <TableHead>Published At</TableHead>
-
-
-                                <TableHead>Action</TableHead>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {
-                                loading ? null : posts.docs?.map((item, index) => {
-                                    return <tr>
-                                        <TableCell>
-                                            <div className='flex items-start gap-3'>
-                                                <div className='w-16 h-16 flex items-center justify-center border border-neutral-200 rounded'>
-                                                    <img className=' rounded h-16 object-contain' src={item.image} alt="" />
-                                                </div>
-                                                <div className='flex-1'>
-                                                    {item.desc}
-                                                </div>
-                                            </div>
-                                        </TableCell>
-                                        <TableCell>
-                                            {item.user?.name}
-                                        </TableCell>
-
-                                        <TableCell>
-                                            {item.contest?.title}
-                                        </TableCell>
-                                        <TableCell>
-                                            {item.likes_count}
-                                        </TableCell>
-
-                                        <TableCell>
-                                            {item.dislikes_count}
-                                        </TableCell>
-
-
-
-                                        <TableCell>
-                                            <Link to={'/admin/posts/likes/' + item._id}>
-                                                {item.engagement}</Link>
-                                        </TableCell>
-
-                                        <TableCell>
-                                            {item.status}
-                                        </TableCell>
-
-
-                                        <TableCell>
-                                            {item.el_status}
-                                        </TableCell>
-
-
-                                        <TableCell>
-
-                                            <span className={`inline-block  py-1 px-2 text-xs rounded-full text-white ${item.trending == 1 ? 'bg-[#CE0058]' : 'bg-slate-700'}`}>
-                                                {item.trending == 1 ? 'Trending' : 'Not.Trending'}
-                                            </span>
-                                        </TableCell>
-
-
-                                        <TableCell>
-                                            {item.createdAt}
-                                        </TableCell>
-
-                                        <TableCell>
-                                            <Link to={'/posts/' + item._id}>
-                                                <Eye size={17}></Eye></Link>
-                                        </TableCell>
-                                    </tr>
-                                })
-                            }
-                        </tbody>
-                    </table>
-
-                 
+        <div className="p-6 space-y-6 bg-base-100 min-h-screen">
+            {/* Page Header */}
+            <div className="flex items-center justify-between">
+                <div>
+                    <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
+                        <Image className="text-primary" size={32} />
+                        Posts Management
+                    </h1>
+                    <p className="text-base-content/70 mt-1">Monitor and manage all user posts</p>
                 </div>
-                { !loading && <div className='px-4'>
-                    <Pagination data={posts} />
-                    </div>}
+                <div className="stats shadow">
+                    <div className="stat">
+                        <div className="stat-figure text-primary">
+                            <Image size={24} />
+                        </div>
+                        <div className="stat-title">Total Posts</div>
+                        <div className="stat-value text-primary">{posts?.totalDocs || 0}</div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Posts Table Card */}
+            <div className="card bg-base-200 shadow-lg">
+                <div className="card-body p-0">
+                    {loading ? (
+                        <div className="flex items-center justify-center py-12">
+                            <span className="loading loading-spinner loading-lg text-primary"></span>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="overflow-x-auto">
+                                <table className="table table-zebra">
+                                    <thead className="bg-primary text-primary-content">
+                                        <tr>
+                                            <th className="font-semibold">Post Content</th>
+                                            <th className="font-semibold">Author</th>
+                                            <th className="font-semibold">Contest</th>
+                                            <th className="font-semibold">Engagement</th>
+                                            <th className="font-semibold">Status</th>
+                                            <th className="font-semibold">Trending</th>
+                                            <th className="font-semibold">Published</th>
+                                            <th className="font-semibold">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {posts?.docs?.map((item, index) => (
+                                            <tr key={item._id || index} className="hover">
+                                                {/* Post Content */}
+                                                <td>
+                                                    <div className="flex items-start gap-4">
+                                                        <div className="avatar">
+                                                            <div className="mask mask-squircle w-16 h-16">
+                                                                {item.image && (
+                                                                    <img src={item.image} alt="Post" className="object-cover" />
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                        <div className="flex-1">
+                                                            <p className="text-sm line-clamp-3 max-w-xs">
+                                                                {item.desc}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                {/* Author */}
+                                                <td>
+                                                    <div className="flex items-center gap-2">
+                                                        <User size={16} className="text-info" />
+                                                        <div>
+                                                            <div className="font-medium">{item.user?.name}</div>
+                                                            <div className="text-xs text-base-content/70">@{item.user?.username}</div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                {/* Contest */}
+                                                <td>
+                                                    {item.contest ? (
+                                                        <div className="flex items-center gap-2">
+                                                            <Trophy size={16} className="text-warning" />
+                                                            <Link 
+                                                                to={`/contests/${item.contest._id}`}
+                                                                className="link link-warning text-sm flex items-center gap-1"
+                                                            >
+                                                                {item.contest.title}
+                                                                <ExternalLink size={10} />
+                                                            </Link>
+                                                        </div>
+                                                    ) : (
+                                                        <span className="text-sm text-base-content/50">No contest</span>
+                                                    )}
+                                                </td>
+
+                                                {/* Engagement */}
+                                                <td>
+                                                    <div className="space-y-1">
+                                                        <div className="flex items-center gap-4">
+                                                            <div className="flex items-center gap-1">
+                                                                <Heart size={12} className="text-red-500" />
+                                                                <span className="text-xs">{item.likes_count || 0}</span>
+                                                            </div>
+                                                            <div className="flex items-center gap-1">
+                                                                <ThumbsDown size={12} className="text-gray-500" />
+                                                                <span className="text-xs">{item.dislikes_count || 0}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div className="flex items-center gap-2">
+                                                            <Activity size={12} className="text-blue-500" />
+                                                            <Link 
+                                                                to={`/admin/posts/likes/${item._id}`}
+                                                                className="link link-info text-xs"
+                                                            >
+                                                                {item.engagement || 0} views
+                                                            </Link>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                {/* Status */}
+                                                <td>
+                                                    <div className="space-y-1">
+                                                        <div className="badge badge-outline badge-sm">
+                                                            {item.status}
+                                                        </div>
+                                                        {item.el_status && (
+                                                            <div className="badge badge-secondary badge-sm">
+                                                                {item.el_status}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </td>
+
+                                                {/* Trending */}
+                                                <td>
+                                                    <div className={`badge ${item.trending === 1 ? 'badge-error' : 'badge-ghost'}`}>
+                                                        {item.trending === 1 ? (
+                                                            <>
+                                                                <TrendingUp size={10} className="mr-1" />
+                                                                Trending
+                                                            </>
+                                                        ) : (
+                                                            'Not Trending'
+                                                        )}
+                                                    </div>
+                                                </td>
+
+                                                {/* Published Date */}
+                                                <td>
+                                                    <div className="flex items-center gap-2">
+                                                        <Calendar size={12} className="text-gray-500" />
+                                                        <span className="text-sm">
+                                                            {new Date(item.createdAt).toLocaleDateString()}
+                                                        </span>
+                                                    </div>
+                                                </td>
+
+                                                {/* Actions */}
+                                                <td>
+                                                    <Link 
+                                                        to={`/posts/${item._id}`}
+                                                        className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
+                                                    >
+                                                        <Eye size={14} />
+                                                        View
+                                                    </Link>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {/* Empty State */}
+                            {posts?.docs?.length === 0 && (
+                                <div className="flex flex-col items-center justify-center py-12 text-center">
+                                    <Image size={48} className="text-base-content/30 mb-4" />
+                                    <h3 className="text-lg font-semibold text-base-content/70">No posts found</h3>
+                                    <p className="text-base-content/50">Posts will appear here when users create them</p>
+                                </div>
+                            )}
+
+                            {/* Pagination */}
+                            {posts && posts.docs && posts.docs.length > 0 && (
+                                <div className="border-t border-base-300 p-4">
+                                    <Pagination data={posts} />
+                                </div>
+                            )}
+                        </>
+                    )}
+                </div>
             </div>
         </div>
-
     )
 }

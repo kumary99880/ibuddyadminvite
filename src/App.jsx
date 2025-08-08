@@ -31,6 +31,9 @@ import CreateCoupon from './coupons/CreateCoupon'
 import EditCoupon from './coupons/EditCoupon'
 import CategoriesIndex from './businessCategories/CategoriesIndex'
 import TransactionsIndex from './transactions/TransactionsIndex'
+import UserDetail from './users/UserDetail'
+import AdvertisementIndex from './advertisements/AdvertisementIndex'
+import AdvertismentDetail from './advertisements/AdvertismentDetail'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -60,6 +63,7 @@ function App() {
 
 
               <Route path='/users' element={<UsersIndex />}></Route>
+              <Route path='/users/:id' element={<UserDetail />}></Route>
               <Route path='/transactions' element={<TransactionsIndex />}></Route>
 
 
@@ -82,6 +86,10 @@ function App() {
               <Route path='/gift-cards-bulk-upload' element={<UploadBulkCouponForm />}></Route>
 
               <Route path='/targets' element={<TargetIndex />}></Route>
+
+              <Route path='/advertisements' element={<AdvertisementIndex />}></Route>
+              <Route path='/advertisements/:id' element={<AdvertismentDetail />}></Route>
+
 
               <Route path='/coupons' element={<CouponsIndex />}></Route>
               <Route path='/coupons/create' element={<CreateCoupon />}></Route>

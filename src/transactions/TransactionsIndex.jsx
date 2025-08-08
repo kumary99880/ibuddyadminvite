@@ -2,23 +2,38 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import TableHead from '../components/TableHead'
 import TableCell from '../components/TableCell'
-import { useSearchParams } from 'react-router'
+import { useSearchParams, Link } from 'react-router'
 import Pagination from '../components/Pagination'
 import { useForm } from 'react-hook-form'
 import InputLabel from '../components/InputLabel'
 import Select from '../components/Select'
 import TextBox from '../components/TextBox'
 import PrimaryButton from '../components/PrimaryButton'
+import { 
+  CreditCard, 
+  Search, 
+  Calendar, 
+  Filter, 
+  User, 
+  DollarSign, 
+  Eye, 
+  Trophy,
+  FileText,
+  Phone,
+  ExternalLink
+} from 'lucide-react'
 
-export default function NotificationsIndex() {
+export default function TransactionsIndex() {
 
     const statuses=[ 'all', 'Pending', 'success', 'failure']
 
     const [transactions, setTransactions] = useState(null)
+    const [loading, setLoading] = useState(true)
 
     const [searchParams, setSearchParams] = useSearchParams()
     const getTransactions = (page) => {
-        console.log('getting notifications', localStorage.getItem('token'))
+        console.log('getting transactions', localStorage.getItem('token'))
+        setLoading(true)
         var url = import.meta.env.VITE_BASE_URL + '/admin/transactions'
         url += '?' + searchParams.toString()
 
@@ -28,8 +43,11 @@ export default function NotificationsIndex() {
             }
         }).then(res => {
             setTransactions(res.data.data)
-        }
-        )
+        }).catch(error => {
+            console.error('Error fetching transactions:', error)
+        }).finally(() => {
+            setLoading(false)
+        })
     }
 
     useEffect(() => {
@@ -64,119 +82,251 @@ console.log(searchParams.get('q') )
 
 
     return (
-        <>
-            <div className='rounded bg-white px-4 py-2'>
-                <h3>Filter Data</h3>
-                <form onSubmit={handleSubmit(onSubmit)} className={'py-8 p-4'}>
-                         <div className='flex justify-center gap-8 mb-3'>
-               
-               
-               
-               
-                           <div className="flex-1">
-                             <InputLabel>Date Period</InputLabel>
-                             <Select className={'w-full'}  name="period" {...register('period')}>
-                               <option value="All"> All Time </option>
-               
-                               <option value="Today"> Today </option>
-                               <option value="Custom"> Custom </option>
-                             </Select>
-               
-                             {watch('period')=='Custom' && (
-                               <div className='flex gap-2 mt-4'>
-                                 <div className="w-1/2">
-                                   <InputLabel>From</InputLabel>
-                                   <TextBox className={'w-full'} type="date"  name="from" {...register('from')}  />
-                                 </div>
-                                 <div className="w-1/2">
-                                   <InputLabel>To</InputLabel>
-                                   <TextBox className={'w-full'} type="date" name="to"   {...register('to')}/>
-                                 </div>
-                               </div>
-                             )}
-                           </div>
-
-                           <div className='flex-1'>
-                                <InputLabel>Status</InputLabel>
-                                <Select className={'w-full'}  name="status" {...register('status')}>
-                                    {
-                                        statuses.map((item, index) => {
-                                            return <option key={index} value={item}>{item.charAt(0).toUpperCase() + item.slice(1)}</option>
-                                        }
-                                        )
-                                    }
-                                </Select>
-                            </div>
-               
-                           <div className='flex-1'>
-                             <InputLabel>Search</InputLabel>
-                             <TextBox className={'w-full'}  name="search" placeholder={'Search with txn id or MIH Pa ID'}  {...register('search')} />
-                           </div>
-                         </div>
-                         <PrimaryButton type={'submit'}>Submit</PrimaryButton>
-                       </form>
-            </div>
-            <div className='rounded bg-white mt-3'>
-                <table className='w-full'>
-                    <thead>
-                        <tr>
-                            <TableHead>Txn ID</TableHead>
-                            <TableHead>User</TableHead>
-                            <TableHead>User Phone No</TableHead>
-
-                            <TableHead>Amount</TableHead>
-                            <TableHead>Contest</TableHead>
-                            <TableHead>MIH Pay #</TableHead>
-
-                            <TableHead>Status</TableHead>
-
-
-                            <TableHead>Date & Time</TableHead>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {
-                            transactions && transactions.docs.map((item, index) => {
-                                return <tr key={index}>
-                                    <TableCell>
-                                        {item.txn_id}
-                                    </TableCell>
-                                    <TableCell>{item.user?.name}</TableCell>
-                                             <TableCell>{item.user?.phone}</TableCell>
-                                    <TableCell>Rs.{item.amount}</TableCell>
-                                    <TableCell>
-                                        {item.contest?.title}
-                                    </TableCell>
-
-                                    <TableCell>
-                                        {item.mihpayid}
-                                    </TableCell>
-
-                                    <TableCell>
-                                        <span className={`text-xs uppercase px-2 py-1 rounded ${item.status == 'Pending' ? 'bg-yellow-500 text-white' : item.status == 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}>
-                                              {
-                                            item.status
-                                        }
-                                        </span>
-                                    </TableCell>
-
-                                    <TableCell>{item.fcreatedAt}</TableCell>
-                                </tr>
-                            })
-                        }
-                    </tbody>
-                </table>
-
-                {
-                    transactions && transactions.docs.length == 0 ? <div className='text-center my-4 text-sm'>No transactions found</div> : null
-
-                }
-                {
-                    transactions && <div className='px-4'>
-                        <Pagination data={transactions} />
+        <div className="p-6 space-y-6 bg-base-100 min-h-screen">
+            {/* Page Header */}
+            <div className="flex items-center justify-between">
+                <div>
+                    <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
+                        <CreditCard className="text-primary" size={32} />
+                        Transactions Management
+                    </h1>
+                    <p className="text-base-content/70 mt-1">Monitor and manage all transactions</p>
+                </div>
+                <div className="stats shadow">
+                    <div className="stat">
+                        <div className="stat-figure text-primary">
+                            <CreditCard size={24} />
+                        </div>
+                        <div className="stat-title">Total Transactions</div>
+                        <div className="stat-value text-primary">{transactions?.totalDocs || 0}</div>
                     </div>
-                }
+                </div>
             </div>
-        </>
+
+            {/* Filters Card */}
+            <div className="card bg-base-200 shadow-lg">
+                <div className="card-body">
+                    <div className="flex items-center gap-3 mb-4">
+                        <Filter className="text-primary" size={20} />
+                        <h2 className="card-title">Filter Transactions</h2>
+                    </div>
+                    
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {/* Date Period */}
+                            <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Calendar size={16} />
+                                        Date Period
+                                    </span>
+                                </label>
+                                <select className="select select-bordered w-full" {...register('period')}>
+                                    <option value="All">All Time</option>
+                                    <option value="Today">Today</option>
+                                    <option value="Custom">Custom Range</option>
+                                </select>
+                                
+                                {watch('period') === 'Custom' && (
+                                    <div className="grid grid-cols-2 gap-2 mt-3">
+                                        <div className="form-control">
+                                            <label className="label">
+                                                <span className="label-text text-sm">From</span>
+                                            </label>
+                                            <input type="date" className="input input-bordered input-sm" {...register('from')} />
+                                        </div>
+                                        <div className="form-control">
+                                            <label className="label">
+                                                <span className="label-text text-sm">To</span>
+                                            </label>
+                                            <input type="date" className="input input-bordered input-sm" {...register('to')} />
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Status */}
+                            <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium">Status</span>
+                                </label>
+                                <select className="select select-bordered w-full" {...register('status')}>
+                                    {statuses.map((status, index) => (
+                                        <option key={index} value={status}>
+                                            {status.charAt(0).toUpperCase() + status.slice(1)}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+
+                            {/* Search */}
+                            <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Search size={16} />
+                                        Search
+                                    </span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    placeholder="Search with txn id or MIH Pay ID" 
+                                    className="input input-bordered w-full" 
+                                    {...register('search')} 
+                                />
+                            </div>
+                        </div>
+                        
+                        <div className="flex justify-end">
+                            <button type="submit" className="btn btn-primary">
+                                <Search size={16} />
+                                Apply Filters
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {/* Transactions Table Card */}
+            <div className="card bg-base-200 shadow-lg">
+                <div className="card-body p-0">
+                    {loading ? (
+                        <div className="flex items-center justify-center py-12">
+                            <span className="loading loading-spinner loading-lg text-primary"></span>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="overflow-x-auto">
+                                <table className="table table-zebra">
+                                    <thead className="bg-primary text-primary-content">
+                                        <tr>
+                                            <th className="font-semibold">Transaction</th>
+                                            <th className="font-semibold">User Info</th>
+                                            <th className="font-semibold">Amount</th>
+                                            <th className="font-semibold">Related Content</th>
+                                            <th className="font-semibold">Payment Info</th>
+                                            <th className="font-semibold">Status</th>
+                                            <th className="font-semibold">Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {transactions?.docs?.map((item, index) => (
+                                            <tr key={index} className="hover">
+                                                {/* Transaction ID */}
+                                                <td>
+                                                    <div className="flex items-center gap-2">
+                                                        <CreditCard size={16} className="text-primary" />
+                                                        <code className="bg-base-300 px-2 py-1 rounded text-sm">
+                                                            {item.txn_id}
+                                                        </code>
+                                                    </div>
+                                                </td>
+
+                                                {/* User Info */}
+                                                <td>
+                                                    <div className="space-y-1">
+                                                        <div className="flex items-center gap-2">
+                                                            <User size={14} className="text-info" />
+                                                            <span className="font-medium">{item.user?.name}</span>
+                                                        </div>
+                                                        <div className="flex items-center gap-2">
+                                                            <Phone size={14} className="text-gray-500" />
+                                                            <span className="text-sm text-base-content/70">{item.user?.phone}</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                {/* Amount */}
+                                                <td>
+                                                    <div className="flex items-center gap-2">
+                                                        <DollarSign size={16} className="text-success" />
+                                                        <span className="font-bold text-success">Rs.{item.amount}</span>
+                                                    </div>
+                                                </td>
+
+                                                {/* Related Content */}
+                                                <td>
+                                                    <div className="space-y-1">
+                                                        {item.contest && (
+                                                            <div className="flex items-center gap-2">
+                                                                <Trophy size={14} className="text-warning" />
+                                                                <Link 
+                                                                    to={`/contests/${item.contest._id}`}
+                                                                    className="link link-warning text-sm flex items-center gap-1"
+                                                                >
+                                                                    {item.contest.title}
+                                                                    <ExternalLink size={10} />
+                                                                </Link>
+                                                            </div>
+                                                        )}
+                                                        {item.post && (
+                                                            <div className="flex items-center gap-2">
+                                                                <FileText size={14} className="text-info" />
+                                                                <Link 
+                                                                    to={`/posts/${item.post._id}`}
+                                                                    className="link link-info text-sm flex items-center gap-1"
+                                                                >
+                                                                    {item.post.desc?.substring(0, 30)}...
+                                                                    <ExternalLink size={10} />
+                                                                </Link>
+                                                            </div>
+                                                        )}
+                                                        {!item.contest && !item.post && (
+                                                            <span className="text-sm text-base-content/50">No related content</span>
+                                                        )}
+                                                    </div>
+                                                </td>
+
+                                                {/* Payment Info */}
+                                                <td>
+                                                    <div className="text-sm">
+                                                        <div className="text-base-content/70">MIH Pay ID:</div>
+                                                        <code className="bg-base-300 px-1 py-0.5 rounded text-xs">
+                                                            {item.mihpayid || 'N/A'}
+                                                        </code>
+                                                    </div>
+                                                </td>
+
+                                                {/* Status */}
+                                                <td>
+                                                    <div className={`badge ${
+                                                        item.status === 'Pending' ? 'badge-warning' :
+                                                        item.status === 'success' ? 'badge-success' :
+                                                        'badge-error'
+                                                    }`}>
+                                                        {item.status}
+                                                    </div>
+                                                </td>
+
+                                                {/* Date */}
+                                                <td>
+                                                    <div className="text-sm">
+                                                        {item.fcreatedAt || new Date(item.createdAt).toLocaleDateString()}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {/* Empty State */}
+                            {transactions?.docs?.length === 0 && (
+                                <div className="flex flex-col items-center justify-center py-12 text-center">
+                                    <CreditCard size={48} className="text-base-content/30 mb-4" />
+                                    <h3 className="text-lg font-semibold text-base-content/70">No transactions found</h3>
+                                    <p className="text-base-content/50">Try adjusting your search criteria</p>
+                                </div>
+                            )}
+
+                            {/* Pagination */}
+                            {transactions && transactions.docs.length > 0 && (
+                                <div className="border-t border-base-300 p-4">
+                                    <Pagination data={transactions} />
+                                </div>
+                            )}
+                        </>
+                    )}
+                </div>
+            </div>
+        </div>
     )
 }

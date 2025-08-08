@@ -1,131 +1,239 @@
 import React from 'react'
-import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X } from 'lucide-react'
+import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X, ChevronRight } from 'lucide-react'
 import SidebarLink from './SidebarLink'
 import { Link } from 'react-router'
 import useApp from '../contexts/AppContext'
 
 export default function Sidebar({ mobile = false, showMobileSidebar=false, user ,onClose }) {
-
     const {showSidebar,toggleSidebar,closeSidebar}=useApp()
 
     return (
-        <div className={`2xl:w-[15%] md:w-[18%] w-full bg-white shadow  left-0 top-0 bottom-0 overflow-y-auto duration-300  ${showSidebar?'translate-x-0':'-translate-x-[100%]'} md:translate-x-0  fixed isidebar z-30`}>
-            <div className='text-center py-3'>
-                <div className='py-4 px-4  justify-end md:hidden flex'>
-                    <X size={18}
-                        onClick={() => {
-                           closeSidebar()
-                        }}
-                    />
+        <div className={`left-0 top-0 bottom-0 h-screen fixed w-[18%] 2xl:w-[15%] z-40 block md:block`}>
+            <aside className="h-full bg-base-200 shadow-xl flex flex-col">
+                {/* Header */}
+                <div className="flex items-center justify-between p-4 border-b border-base-300">
+                    <Link to="/dashboard" className="flex items-center space-x-2">
+                        <img src='/images/logo.png' alt="Logo" className='h-8 w-auto' />
+                    </Link>
+                    <button 
+                        className="btn btn-ghost btn-sm md:hidden"
+                        onClick={closeSidebar}
+                    >
+                        <X size={18} />
+                    </button>
                 </div>
-                <Link href="/backend" className=''>
-                    <img src='/images/logo.png' className='m-auto' width={200}></img>
-                </Link>
 
+                {/* Navigation Menu */}
+                <div className="p-4 px-2 overflow-y-auto flex-1">
+                    <ul className="menu w-full">
+                        {/* Dashboard */}
+                        <li>
+                            <Link to="/dashboard" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <Grid size={18} />
+                                <span>Dashboard</span>
+                            </Link>
+                        </li>
 
-            </div>
+                        {/* Contests */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Box size={18} />
+                                    <span className='flex-1'>Contests</span>
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/contests" className="block p-2 rounded hover:bg-base-300 transition-colors">All Contests</Link></li>
+                                    <li><Link to="/contests/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Create Contest</Link></li>
+                                </ul>
+                            </details>
+                        </li>
 
-            <div className=''>
-                <SidebarLink href={'/dashboard'} title={'Dashboard'} icon={<Grid size={18}></Grid>} />
+                        {/* Notifications */}
+                        <li>
+                            <details className="group">
+                                <summary className="w-full flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Speaker size={18} />
+                                    <span className='flex-1'>Notifications</span>
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/notifications" className="block p-2 rounded hover:bg-base-300 transition-colors">All Notifications</Link></li>
+                                    <li><Link to="/notifications/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Send Notifications</Link></li>
+                                </ul>
+                            </details>
+                        </li>
 
-                <SidebarLink title={'Contests'} icon={<Box size={18} />}>
-                    <SidebarLink href={'/contests'} title={'All Contests'} />
-                    <SidebarLink href={'/contests/create'} title={'Create Contest'} />
+                        {/* Posts */}
+                        <li>
+                            <Link to="/posts" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <Image size={18} />
+                                <span>Posts</span>
+                            </Link>
+                        </li>
 
-                </SidebarLink>
+                        {/* Users */}
+                        <li>
+                            <Link to="/users" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <Users size={18} />
+                                <span>Users</span>
+                            </Link>
+                        </li>
 
+                        {/* Vouchers */}
+                        <li>
+                            <Link to="/vouchers" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <Percent size={18} />
+                                <span>Manage Vouchers</span>
+                            </Link>
+                        </li>
 
-                <SidebarLink title={'Notifications'} icon={<Speaker size={18} />}>
-                    <SidebarLink href={'/notifications'} title={'All Notifications'} />
-                    <SidebarLink href={'/notifications/create'} title={'Send Notifications'} />
+                        {/* Events Management */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Menu size={18} />
+                                    <span className='flex-1'>Events Management</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/events" className="block p-2 rounded hover:bg-base-300 transition-colors">All Events</Link></li>
+                                    <li><Link to="/events/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Event Participations</Link></li>
+                                    <li><Link to="/events/categories" className="block p-2 rounded hover:bg-base-300 transition-colors">Event Categories</Link></li>
+                                </ul>
+                            </details>
+                        </li>
 
-                </SidebarLink>
+                        {/* Shops */}
+                        <li>
+                            <Link to="/shops" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <ShoppingBag size={18} />
+                                <span>Shops</span>
+                            </Link>
+                        </li>
 
+                        {/* Download Link Clicks */}
+                        <li>
+                            <Link to="/link-clicks" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <Download size={18} />
+                                <span>Download Link Clicks</span>
+                            </Link>
+                        </li>
 
-                <SidebarLink href={'/posts'} title={'Posts'} icon={<Image size={18}></Image>} />
+                        {/* Transactions */}
+                        <li>
+                            <Link to="/transactions" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <List size={18} />
+                                <span>Transactions</span>
+                            </Link>
+                        </li>
 
-                <SidebarLink href={'/users'} title={'Users'} icon={<Users size={18}></Users>} />
+                        {/* Event Bookings */}
+                        <li>
+                            <Link to="/event-orders" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <List size={18} />
+                                <span>Event Bookings</span>
+                            </Link>
+                        </li>
 
+                        {/* Gift Cards */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Percent size={18} />
+                                    <span className='flex-1'>Gift Cards</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/gift-card-brands" className="block p-2 rounded hover:bg-base-300 transition-colors">Manage Brands</Link></li>
+                                    <li><Link to="/gift-card-variants" className="block p-2 rounded hover:bg-base-300 transition-colors">Manage Gift Card Variants</Link></li>
+                                    <li><Link to="/gift-cards-bulk-upload" className="block p-2 rounded hover:bg-base-300 transition-colors">Bulk Upload Gift Cards</Link></li>
+                                </ul>
+                            </details>
+                        </li>
 
-                <SidebarLink href={'/vouchers'} title={'Manage Vouchers'} icon={<Percent size={18}></Percent>} />
+                        {/* Spin & Win */}
+                        <li>
+                            <Link to="/spinners" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
+                                <Circle size={18} />
+                                <span>Manage Spin & Win</span>
+                            </Link>
+                        </li>
 
+                        {/* Advertisements */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Image size={18} />
+                                    <span className='flex-1'>Advertisements</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/advertisements" className="block p-2 rounded hover:bg-base-300 transition-colors">Manage Ads</Link></li>
+                                </ul>
+                            </details>
+                        </li>
 
-                <SidebarLink title={'Events Management'} icon={<Menu size={18} />}>
-                    <SidebarLink href={'/events'} title={'All Events'} />
-                    <SidebarLink href={'/events/create'} title={'Event Participations'} />
-                    <SidebarLink href={'/events/categories'} title={'Event Categories'} />
+                        {/* Tasks & Missions */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Percent size={18} />
+                                    <span className='flex-1'>Tasks & Missions</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/targets" className="block p-2 rounded hover:bg-base-300 transition-colors">Targets</Link></li>
+                                    <li><Link to="/tasks/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Create new task</Link></li>
+                                </ul>
+                            </details>
+                        </li>
 
+                        {/* Manage Businesses */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Percent size={18} />
+                                    <span className='flex-1'>Manage Businesses</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/business/categories" className="block p-2 rounded hover:bg-base-300 transition-colors">Business Categories</Link></li>
+                                    <li><Link to="/tasks/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Create new task</Link></li>
+                                </ul>
+                            </details>
+                        </li>
 
-                </SidebarLink>
+                        {/* Coupons */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Percent size={18} />
+                                    <span className='flex-1'>Coupons</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/coupons" className="block p-2 rounded hover:bg-base-300 transition-colors">All Coupons</Link></li>
+                                    <li><Link to="/coupons/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Create new coupon</Link></li>
+                                </ul>
+                            </details>
+                        </li>
 
-                <SidebarLink href={'/shops'} title={'Shops'} icon={<ShoppingBag size={18}></ShoppingBag>} />
-
-
-                <SidebarLink href={'/link-clicks'} title={'Download Link Clicks'} icon={<Download size={18}></Download>} />
-
-  <SidebarLink href={'/transactions'} title={'Transactions'} icon={<List size={18}></List>} />
-
-
-
-                <SidebarLink href={'/event-orders'} title={'Event Bookings'} icon={<List size={18}></List>} />
-
-
-
-
-
-                <SidebarLink title={'Gift Cards'} icon={<Percent size={18} />}>
-                    <SidebarLink href={'/gift-card-brands'} title={'Manage Brands'} />
-                    <SidebarLink href={'/gift-card-variants'} title={'Manage Gift Card Variants'} />
-                    <SidebarLink href={'/gift-cards-bulk-upload'} title={'Bulk Upload Gift Cards'} />
-
-                </SidebarLink>
-
-                <SidebarLink href={'/spinners'} title={'Manage Spin & Win'} icon={<Circle size={18} />}>
-
-
-                </SidebarLink>
-
-
-                <SidebarLink title={'Advertisements'} icon={<Image size={18} />}>
-                    <SidebarLink href={'/advertisements'} title={'Manage Ads'} />
-
-            </SidebarLink>
-
-                <SidebarLink title={'Tasks & Missions'} icon={<Percent size={18} />}>
-                    <SidebarLink href={'/targets'} title={'Targets'} />
-                    <SidebarLink href={'/tasks/create'} title={'Create new task'} />
-
-                </SidebarLink>
-
-
-
-                <SidebarLink title={'Manage Businesses'} icon={<Percent size={18} />}>
-                    <SidebarLink href={'/business/categories'} title={'Business Categories'} />
-                    <SidebarLink href={'/tasks/create'} title={'Create new task'} />
-
-                </SidebarLink>
-
-
-                <SidebarLink title={'Coupons'} icon={<Percent size={18} />}>
-                    <SidebarLink href={'/coupons'} title={'All Coupons'} />
-                    <SidebarLink href={'/coupons/create'} title={'Create new coupon'} />
-
-                </SidebarLink>
-
-
-                <SidebarLink title={'Masters'} icon={<Grid size={17} />}>
-
-                    <SidebarLink href='/contest-categories' title={'Contest Categories'} />
-
-                    <SidebarLink href='/slides' title={'App Slides'} />
-
-
-                </SidebarLink>
-
-
-
-
-            </div>
+                        {/* Masters */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Grid size={17} />
+                                    <span className='flex-1'>Masters</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/contest-categories" className="block p-2 rounded hover:bg-base-300 transition-colors">Contest Categories</Link></li>
+                                    <li><Link to="/slides" className="block p-2 rounded hover:bg-base-300 transition-colors">App Slides</Link></li>
+                                </ul>
+                            </details>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
         </div>
     )
 }
