@@ -27,7 +27,9 @@ export default function PostsIndex() {
     const getPosts = async (page) => {
         try {
             setLoading(true)
-            const res = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/posts?page='+page, {
+            var url= `${import.meta.env.VITE_BASE_URL}/admin/posts?page=${page}`
+            url+='&'+searchParams.toString()
+            const res = await axios.get(url, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
@@ -118,7 +120,9 @@ export default function PostsIndex() {
                                                         <User size={16} className="text-info" />
                                                         <div>
                                                             <div className="font-medium">{item.user?.name}</div>
-                                                            <div className="text-xs text-base-content/70">@{item.user?.username}</div>
+                                                            <Link 
+                                                            to={`/users/${item.user?._id}`}
+                                                            className="text-xs text-base-content/70">@{item.user?.username}</Link>
                                                         </div>
                                                     </div>
                                                 </td>
@@ -160,7 +164,7 @@ export default function PostsIndex() {
                                                                 to={`/admin/posts/likes/${item._id}`}
                                                                 className="link link-info text-xs"
                                                             >
-                                                                {item.engagement || 0} views
+                                                                {item.viewsCount || 0} views
                                                             </Link>
                                                         </div>
                                                     </div>
