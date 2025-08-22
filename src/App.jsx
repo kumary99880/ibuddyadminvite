@@ -34,6 +34,7 @@ import TransactionsIndex from './transactions/TransactionsIndex'
 import UserDetail from './users/UserDetail'
 import AdvertisementIndex from './advertisements/AdvertisementIndex'
 import AdvertismentDetail from './advertisements/AdvertismentDetail'
+import BusinessIndex from './businesses/BusinessIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -98,6 +99,7 @@ function App() {
 
               <Route path='/business/categories' element={<CategoriesIndex />}></Route>
 
+<Route path='/businesses' element={<BusinessIndex />}></Route>
             </Route>
           </Routes>
         </BrowserRouter>
