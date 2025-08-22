@@ -34,6 +34,7 @@ import TransactionsIndex from './transactions/TransactionsIndex'
 import UserDetail from './users/UserDetail'
 import AdvertisementIndex from './advertisements/AdvertisementIndex'
 import AdvertismentDetail from './advertisements/AdvertismentDetail'
+import { EventView } from './events/EventView'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -74,6 +75,7 @@ function App() {
 
 
               <Route path='/events' element={<EventsIndex />}></Route>
+              <Route path='/events/:id' element={<EventView />}></Route>
 
               <Route path='/events/categories' element={<EventCategories />}></Route>
 

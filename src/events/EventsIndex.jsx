@@ -1,6 +1,6 @@
 import React from 'react'
 import TableHead from '../components/TableHead'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import axios from 'axios'
 import { Eye } from 'lucide-react'
 import TableCell from '../components/TableCell'
@@ -11,6 +11,7 @@ export default function EventsIndex() {
 
 
     const [loading, setLoading] = React.useState(false)
+    const navigate = useNavigate()
 
     const [searchParmas, setSearchParmas] = useSearchParams()
     const getEvents = async (page) => {
@@ -105,8 +106,9 @@ export default function EventsIndex() {
                                 <TableCell>
                                   <div className='flex items-center gap-4'>
               
-              
-                                    <Link href={'/events/' + item._id}>
+                                    <Link
+                                     to={`/events/${item._id}` }
+                                     >
                                       <Eye size={15}></Eye>
                                     </Link>
               
