@@ -97,7 +97,7 @@ export default function BusinessIndex() {
                                             <th className="font-semibold">GST</th>
                                             <th className="font-semibold">Status</th>
                                             <th className="font-semibold">Registered</th>
-                                            <th className="font-semibold">Actions</th>
+                                            {/* <th className="font-semibold">Actions</th> */}
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -201,7 +201,7 @@ export default function BusinessIndex() {
                                                 </td>
 
                                                 {/* Actions */}
-                                                <td>
+                                                {/* <td>
                                                     <div className="flex items-center gap-2">
                                                         <Link 
                                                             to={`/businesses/${business.id}`}
@@ -216,7 +216,7 @@ export default function BusinessIndex() {
                                                             <Edit size={14} />
                                                         </Link>
                                                     </div>
-                                                </td>
+                                                </td> */}
                                             </tr>
                                         ))}
                                     </tbody>
