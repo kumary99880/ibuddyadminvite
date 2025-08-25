@@ -35,6 +35,11 @@ import UserDetail from './users/UserDetail'
 import AdvertisementIndex from './advertisements/AdvertisementIndex'
 import AdvertismentDetail from './advertisements/AdvertismentDetail'
 import { EventView } from './events/EventView'
+import CreateEvent from './events/CreateEvent'
+import VoucherIndex from './Vouchers/VoucherIndex'
+import CreateVoucher from './Vouchers/CreateVoucher'
+import { ViewVoucher } from './Vouchers/ViewVoucher'
+import EditVoucher from './Vouchers/EditVoucher'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -73,8 +78,14 @@ function App() {
               <Route path='/notifications' element={<NotificationsIndex />}></Route>
               <Route path='/notifications/create' element={<CreateNotificaiton />}></Route>
 
+               <Route path='/vouchers' element={<VoucherIndex />}></Route>
+               <Route path='/vouchers/create' element={<CreateVoucher />}></Route>
+                   <Route path='/vouchers/:id/edit' element={<EditVoucher />}></Route>
+                <Route path='/vouchers/:id' element={<ViewVoucher />}></Route>
 
               <Route path='/events' element={<EventsIndex />}></Route>
+              <Route path='/events/create' element={<CreateEvent/>}></Route>
+              <Route path='/events/:id/edit' element={<CreateEvent/>}></Route>
               <Route path='/events/:id' element={<EventView />}></Route>
 
               <Route path='/events/categories' element={<EventCategories />}></Route>

@@ -8,6 +8,7 @@ import InputLabel from "../components/InputLabel";
 import Select from "../components/Select";
 import { Edit, DollarSign, Users, Calendar, IndianRupee } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { Switch } from "@headlessui/react";
 
 export function EventView() {
   const { id } = useParams();
@@ -16,6 +17,7 @@ export function EventView() {
   const [ticketVisible, setTicketVisible] = useState(false);
   const [bookingTricket, setBookingTricket] = useState(false);
   const [status, setStatus] = useState("");
+  const [enable, setEnable] = useState("");
   const [showChangeEventModal, setShowChangeEventModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editingTicket, setEditingTicket] = useState(null);
@@ -38,44 +40,44 @@ export function EventView() {
 
 
   const onSubmit = async (data) => {
-  try {
-    let res;
+    try {
+      let res;
 
-    if (editingTicket) {
-      // UPDATE
-      res = await axios.put(
-        `${import.meta.env.VITE_BASE_URL}/admin/events-tricket/${editingTicket._id}`,
-        data,   // ✅ no { data }
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + localStorage.getItem("token"),
-          },
-        }
-      );
-      toast.success(res.data.message || "Ticket Variant updated!");
-      setBookingTricket(false);
+      if (editingTicket) {
+        // UPDATE
+        res = await axios.put(
+          `${import.meta.env.VITE_BASE_URL}/admin/events-tricket/${editingTicket._id}`,
+          data,   // ✅ no { data }
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + localStorage.getItem("token"),
+            },
+          }
+        );
+        toast.success(res.data.message || "Ticket Variant updated!");
+        setBookingTricket(false);
 
-    } else {
-      // CREATE
-      res = await axios.post(
-        `${import.meta.env.VITE_BASE_URL}/admin/events-tricket`,
-        data,   // ✅ no { data }
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + localStorage.getItem("token"),
-          },
-        }
-      );
-      toast.success(res.data.message || "Event Ticket Variant created!");
-      reset();
+      } else {
+        // CREATE
+        res = await axios.post(
+          `${import.meta.env.VITE_BASE_URL}/admin/events-tricket`,
+          data,   // ✅ no { data }
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + localStorage.getItem("token"),
+            },
+          }
+        );
+        toast.success(res.data.message || "Event Ticket Variant created!");
+        reset();
+      }
+
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Something went wrong");
     }
-
-  } catch (err) {
-    toast.error(err.response?.data?.message || "Something went wrong");
-  }
-};
+  };
 
 
   useEffect(() => {
@@ -130,6 +132,7 @@ export function EventView() {
       const jsonRes = response.data;
       if (jsonRes.success) {
         setEvent(jsonRes.data);
+        setEnable(jsonRes.data.enable)
         setStatus(jsonRes.data.status);
       } else {
         toast.error("Failed to fetch event details.");
@@ -146,7 +149,7 @@ export function EventView() {
 
     try {
       setLoading(true);
-      const response = await axios.post(
+      const response = await axios.put(
         `${import.meta.env.VITE_BASE_URL}/admin/events-status/${event._id}`,
         { status },
         {
@@ -180,6 +183,46 @@ export function EventView() {
       setLoading(false);
     }
   };
+
+
+  const handleEnabledChange = async () => {
+    if (!event) return;
+
+    try {
+      setLoading(true);
+
+      const response = await axios.put(
+        `${import.meta.env.VITE_BASE_URL}/admin/events-enable/${event._id}`,
+        { enable: enable === 1 ? 0 : 1 },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
+      );
+
+      if (response.data.success) {
+        toast.success(response.data.message);
+
+        const updateEnable = response.data.data?.enable ?? enable;
+
+        setEvent((prev) => ({
+          ...prev,
+          enable: updateEnable,
+        }));
+
+        setEnable(updateEnable);
+        getViewEvent()
+
+      }
+    } catch (error) {
+      console.error("Error updating enable:", error);
+      toast.error("Error updating enable");
+    } finally {
+      setLoading(false);
+    }
+  };
+
 
   const HandleTricketDelete = async (id) => {
     const confirmDelete = window.confirm("Are you sure you want to delete this ticket?");
@@ -254,6 +297,33 @@ export function EventView() {
                       className="text-blue-600 cursor-pointer"
                       onClick={() => setShowChangeEventModal(true)}
                     />
+                  </div>
+                </TableCell>
+              </tr>
+
+              <tr>
+                <TableCell className="font-semibold">Enable</TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <Switch
+                      checked={enable === 1}    
+                      onChange={() => {
+                        if (status !== "Approved") {  
+                          toast.error("Cannot enable event unless it is Approved.");
+                          return;
+                        }
+                        handleEnabledChange();
+                      }}
+                      className={`group inline-flex h-6 w-11 items-center rounded-full transition 
+    ${enable === 1 ? "bg-[#CE0058]" : "bg-gray-200"}`}
+                    >
+                      <span
+                        className={`${enable === 1 ? "translate-x-6" : "translate-x-1"
+                          } inline-block h-4 w-4 transform rounded-full bg-white transition`}
+                      />
+                    </Switch>
+
+
                   </div>
                 </TableCell>
               </tr>
