@@ -6,7 +6,7 @@ import TableCell from "../components/TableCell";
 import Modal from "../components/Modal";
 import InputLabel from "../components/InputLabel";
 import Select from "../components/Select";
-import { Edit, DollarSign, Users, Calendar, IndianRupee } from "lucide-react";
+import { Edit, DollarSign, Users, Calendar, IndianRupee, Eye, Edit2, SquarePen, Delete } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Switch } from "@headlessui/react";
 
@@ -373,8 +373,10 @@ export function EventView() {
 
 
                     className=" bg-[#CE0058] cursor-pointer text-white px-4 py-2 rounded transition"
-                  >
-                    View Event Tickets
+                  >{
+                    ticketVisible ? 'Hide Tickets' :'View Event Tickets'
+                  }
+                    
                   </button>
                 </TableCell>
               </tr>
@@ -384,21 +386,21 @@ export function EventView() {
       )}
 
       {ticketVisible && (
-        <div className="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {tickets.map((ticket, index) => (
             <div
               key={ticket._id}
               className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
             >
-              <div className="p-5">
-                <div className="flex justify-between items-center">
+              <div className="p-2">
+                <div className="flex justify-between items-center ">
                   <h3 className="text-xl font-semibold text-gray-800">
                     {ticket.title}
                   </h3>
                   <button
                     onClick={() => setBookingTricket(!bookingTricket)}
-                    className="text-sm px-3 py-1 bg-[#CE0058] text-white cursor-pointer rounded">
-                    Add Booking Tricket
+                    className="text-sm   px-3 py-1 bg-[#CE0058] text-white cursor-pointer rounded">
+                    Add Tricket
                   </button>
                 </div>
 
@@ -439,13 +441,13 @@ export function EventView() {
                       });
                       setBookingTricket(true);
                     }}
-                    className="px-4 py-2 bg-yellow-100 text-yellow-700 text-sm rounded-lg hover:bg-yellow-200">
-                    Edit
+                    className="px-4 py-2  text-blue-700 text-sm cursor-pointer rounded-lg hover:bg-blue-700 hover:text-white">
+                    <SquarePen size={18}/>
                   </button>
                   <button
                     onClick={() => HandleTricketDelete(ticket._id)}
-                    className="px-4 py-2 bg-red-100 text-red-600 text-sm rounded-lg hover:bg-red-200">
-                    Delete
+                    className="px-4 py-2  text-red-600 text-sm rounded-lg hover:bg-red-500 hover:text-white">
+                    <Delete />
                   </button>
                 </div>
               </div>

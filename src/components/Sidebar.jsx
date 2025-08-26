@@ -127,12 +127,12 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                         </li>
 
                         {/* Event Bookings */}
-                        <li>
+                        {/* <li>
                             <Link to="/event-orders" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
                                 <List size={18} />
                                 <span>Event Bookings</span>
                             </Link>
-                        </li>
+                        </li> */}
 
                         {/* Gift Cards */}
                         <li>

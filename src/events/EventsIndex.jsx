@@ -117,10 +117,11 @@ export default function EventsIndex() {
 
 
                 <TableCell>
-                  <div className='flex items-center gap-4 hover:text-[#CE0058]'>
+                  <div className='flex items-center gap-4'>
 
                     <Link
                       to={`/events/${item._id}`}
+                      className=' hover:text-[#CE0058]'
                     >
                       <Eye size={15}></Eye>
                     </Link>
