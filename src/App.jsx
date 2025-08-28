@@ -41,7 +41,6 @@ import CreateVoucher from './Vouchers/CreateVoucher'
 import { ViewVoucher } from './Vouchers/ViewVoucher'
 import EditVoucher from './Vouchers/EditVoucher'
 import BusinessIndex from './businesses/BusinessIndex'
-import BusinessIndex from './businesses/BusinessIndex'
 
 function App() {
   const [count, setCount] = useState(0)
