@@ -9,6 +9,8 @@ import Select from "../components/Select";
 import { Edit, DollarSign, Users, Calendar, IndianRupee, Eye, Edit2, SquarePen, Delete } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Switch } from "@headlessui/react";
+import ImageVarinatUpload from "./ImageVarinatUpload";
+import ImageGallery from "./ImageGallery";
 
 export function EventView() {
   const { id } = useParams();
@@ -21,6 +23,8 @@ export function EventView() {
   const [showChangeEventModal, setShowChangeEventModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editingTicket, setEditingTicket] = useState(null);
+  const [selectEvent, setSelectEvent] = useState(null);
+  const [images, setImages] = useState([]);
 
 
   const statuses = ["Approved", "Rejected", "Under Review"];
@@ -34,7 +38,14 @@ export function EventView() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      event: id,
+      title: "",
+      capacity: "",
+      price: ""
+    }
+  });
 
 
 
@@ -57,6 +68,7 @@ export function EventView() {
         );
         toast.success(res.data.message || "Ticket Variant updated!");
         setBookingTricket(false);
+        fetchTickets();
 
       } else {
         // CREATE
@@ -71,6 +83,7 @@ export function EventView() {
           }
         );
         toast.success(res.data.message || "Event Ticket Variant created!");
+        fetchTickets();
         reset();
       }
 
@@ -79,25 +92,31 @@ export function EventView() {
     }
   };
 
+  const fetchImages = async () => {
+    try {
+      const res = await axios.get(
+        `${import.meta.env.VITE_BASE_URL}/admin/images/${id}`,
+        {
+          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+        }
+      );
+      setImages(res.data.data || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   useEffect(() => {
 
     getViewEvent();
-    approvedEvent()
+    fetchImages();
+
+
   }, []);
 
-  const approvedEvent = async () => {
-    axios
-      .get(import.meta.env.VITE_BASE_URL + '/admin/approved',
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem('token')}`
-          }
-        }
-      )
-      .then((res) => setEvents(res.data.data || []))
-      .catch((err) => console.error("Event fetch error:", err));
-  }
+
+
+
 
   const fetchTickets = async () => {
     try {
@@ -246,6 +265,8 @@ export function EventView() {
     <>
       {event && (
         <div className="bg-white rounded">
+
+
           <table className="w-full">
             <tbody>
               <tr>
@@ -306,9 +327,9 @@ export function EventView() {
                 <TableCell>
                   <div className="flex items-center gap-2">
                     <Switch
-                      checked={enable === 1}    
+                      checked={enable === 1}
                       onChange={() => {
-                        if (status !== "Approved") {  
+                        if (status !== "Approved") {
                           toast.error("Cannot enable event unless it is Approved.");
                           return;
                         }
@@ -348,7 +369,11 @@ export function EventView() {
                 <TableCell>
                   <button
                     onClick={() => {
-
+                      reset({
+                        title: "",
+                        capacity: "",
+                        price: ""
+                      });
                       setBookingTricket(!bookingTricket)
 
                     }}
@@ -360,6 +385,8 @@ export function EventView() {
                   </button>
                 </TableCell>
               </tr>
+
+
 
               <tr>
                 <TableCell className="font-semibold">Event Tickets</TableCell>
@@ -374,87 +401,102 @@ export function EventView() {
 
                     className=" bg-[#CE0058] cursor-pointer text-white px-4 py-2 rounded transition"
                   >{
-                    ticketVisible ? 'Hide Tickets' :'View Event Tickets'
-                  }
-                    
+                      ticketVisible ? 'Hide Tickets' : 'View Event Tickets'
+                    }
+
                   </button>
                 </TableCell>
               </tr>
             </tbody>
           </table>
-        </div>
-      )}
+        </div >
+      )
+      }
 
-      {ticketVisible && (
-        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tickets.map((ticket, index) => (
-            <div
-              key={ticket._id}
-              className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
-            >
-              <div className="p-2">
-                <div className="flex justify-between items-center ">
-                  <h3 className="text-xl font-semibold text-gray-800">
-                    {ticket.title}
-                  </h3>
-                  <button
-                    onClick={() => setBookingTricket(!bookingTricket)}
-                    className="text-sm   px-3 py-1 bg-[#CE0058] text-white cursor-pointer rounded">
-                    Add Tricket
-                  </button>
-                </div>
+      <ImageVarinatUpload variantId={id} fetchImages={fetchImages} />
+      <ImageGallery setImages={setImages} images={images} fetchImages={fetchImages} />
 
-                <p className="mt-2 text-gray-600 text-sm">
-                  Event:{" "}
-                  <span className="font-medium">
-                    {ticket?.event?.title}
-                  </span>
-                </p>
 
-                <div className="mt-4 space-y-2">
-                  <div className="flex items-center gap-2 text-gray-700">
 
-                    <IndianRupee className="w-5 h-5 text-green-500" />
-                    <span className="font-medium">{ticket.price}</span>
+      {
+        ticketVisible && (
+          <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tickets.map((ticket, index) => (
+              <div
+                key={ticket._id}
+                className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
+              >
+                <div className="p-2">
+                  <div className="flex justify-between items-center ">
+                    <h3 className="text-xl font-semibold text-gray-800">
+                      {ticket.title}
+                    </h3>
+                    <button
+                      onClick={() => {
+                        reset({
+                          title: "",
+                          capacity: "",
+                          price: ""
+                        });
+                        setBookingTricket(!bookingTricket);
+                      }}
+                      className="text-sm   px-3 py-1 bg-[#CE0058] text-white cursor-pointer rounded">
+                      Add Tricket
+                    </button>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-700">
-                    <Users className="w-5 h-5 text-blue-500" />
-                    <span>{ticket.capacity} Seats</span>
+
+                  <p className="mt-2 text-gray-600 text-sm">
+                    Event:{" "}
+                    <span className="font-medium">
+                      {ticket?.event?.title}
+                    </span>
+                  </p>
+
+                  <div className="mt-4 space-y-2">
+                    <div className="flex items-center gap-2 text-gray-700">
+
+                      <IndianRupee className="w-5 h-5 text-green-500" />
+                      <span className="font-medium">{ticket.price}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-700">
+                      <Users className="w-5 h-5 text-blue-500" />
+                      <span>{ticket.capacity} Seats</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-700">
+                      <Calendar className="w-5 h-5 text-purple-500" />
+                      <span>{ticket.createdAt}</span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-700">
-                    <Calendar className="w-5 h-5 text-purple-500" />
-                    <span>{ticket.createdAt}</span>
+
+                  <div className="mt-5 flex justify-end gap-3">
+                    <button
+                      onClick={() => {
+
+                        setEditingTicket(ticket);
+
+                        reset({
+                          title: ticket.title,
+                          event: event._id,
+                          price: ticket.price,
+                          capacity: ticket.capacity
+                        });
+                        setBookingTricket(true);
+                      }}
+                      className="px-4 py-2  text-blue-700 text-sm cursor-pointer rounded-lg hover:bg-blue-700 hover:text-white">
+                      <SquarePen size={18} />
+                    </button>
+                    <button
+                      onClick={() => HandleTricketDelete(ticket._id)}
+                      className="px-4 py-2  text-red-600 text-sm rounded-lg cursor-pointer hover:bg-red-500 hover:text-white">
+                      <Delete />
+                    </button>
                   </div>
-                </div>
-
-                <div className="mt-5 flex justify-end gap-3">
-                  <button
-                    onClick={() => {
-
-                      setEditingTicket(ticket);
-
-                      reset({
-                        title: ticket.title,
-                        event: ticket.event._id,   // event id
-                        price: ticket.price,
-                        capacity: ticket.capacity
-                      });
-                      setBookingTricket(true);
-                    }}
-                    className="px-4 py-2  text-blue-700 text-sm cursor-pointer rounded-lg hover:bg-blue-700 hover:text-white">
-                    <SquarePen size={18}/>
-                  </button>
-                  <button
-                    onClick={() => HandleTricketDelete(ticket._id)}
-                    className="px-4 py-2  text-red-600 text-sm rounded-lg hover:bg-red-500 hover:text-white">
-                    <Delete />
-                  </button>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )
+      }
 
 
       {/* Booking Tricket form */}
@@ -482,24 +524,7 @@ export function EventView() {
               )}
             </div>
 
-            {/* Event Select */}
-            <div>
-              <label className="block text-gray-600 font-medium mb-2">Event</label>
-              <select
-                {...register("event", { required: "Event is required" })}
-                className="w-full p-3 border rounded-xl"
-              >
-                <option value="">-- Select Event --</option>
-                {events.map((event) => (
-                  <option key={event._id} value={event._id}>
-                    {event.title}
-                  </option>
-                ))}
-              </select>
-              {errors.event && (
-                <p className="text-red-500 text-sm">{errors.event.message}</p>
-              )}
-            </div>
+
 
             {/* Price */}
             <div>
