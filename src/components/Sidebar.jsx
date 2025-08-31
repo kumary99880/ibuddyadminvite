@@ -102,6 +102,22 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                             </details>
                         </li>
 
+
+
+                          <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Menu size={18} />
+                                    <span className='flex-1'>Reports</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/users-report" className="block p-2 rounded hover:bg-base-300 transition-colors">Users Report</Link></li>
+                                   
+                                </ul>
+                            </details>
+                        </li>
+
                         {/* Shops */}
                         <li>
                             <Link to="/shops" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">

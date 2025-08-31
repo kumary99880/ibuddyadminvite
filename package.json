@@ -15,7 +15,7 @@
     "@tailwindcss/vite": "^4.0.12",
     "@tinymce/tinymce-react": "^6.1.0",
     "axios": "^1.8.2",
-    "chart.js": "^4.4.8",
+    "chart.js": "^4.5.0",
     "lucide-react": "^0.479.0",
     "react": "^19.0.0",
     "react-chartjs-2": "^5.3.0",

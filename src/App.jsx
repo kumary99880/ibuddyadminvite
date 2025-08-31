@@ -41,6 +41,7 @@ import CreateVoucher from './Vouchers/CreateVoucher'
 import { ViewVoucher } from './Vouchers/ViewVoucher'
 import EditVoucher from './Vouchers/EditVoucher'
 import BusinessIndex from './businesses/BusinessIndex'
+import UserReport from './reports/UserReport'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -113,6 +114,8 @@ function App() {
                 <Route path='/business/categories' element={<CategoriesIndex />}></Route>
 
                 <Route path='/businesses' element={<BusinessIndex />}></Route>
+
+                <Route path='/users-report' element={<UserReport />}></Route>
                 
               </Route>
             </Routes>

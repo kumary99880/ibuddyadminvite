@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { User, Search, Calendar, Filter, Users, Activity, MapPin, ExternalLink, Eye } from 'lucide-react'
+import { User, Search, Calendar, Filter, Users, Activity, MapPin, ExternalLink, Eye, ArrowUpDown } from 'lucide-react'
 import axios from 'axios'
 import Pagination from '../components/Pagination'
 import { useSearchParams, Link } from 'react-router'
@@ -48,7 +48,8 @@ export default function UsersIndex() {
       period: 'All',
       from: '',
       to: '',
-      search: ''
+      search: '',
+      sortBy: ''
     }
   })
 
@@ -59,6 +60,15 @@ export default function UsersIndex() {
     searchParams.set('from',data.from)
     searchParams.set('to',data.to)
     searchParams.set('q',data.q)
+    
+    if (data.sortBy) {
+      const [field, order] = data.sortBy.split('-')
+      searchParams.set('sortBy', field)
+      searchParams.set('sortOrder', order)
+    } else {
+      searchParams.delete('sortBy')
+      searchParams.delete('sortOrder')
+    }
     setSearchParams(searchParams)
   }
   return (
@@ -92,7 +102,7 @@ export default function UsersIndex() {
           </div>
           
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Date Period */}
               <div className="form-control">
                 <label className="label">
@@ -139,6 +149,27 @@ export default function UsersIndex() {
                   className="input input-bordered w-full" 
                   {...register('q')} 
                 />
+              </div>
+
+              {/* Sort By */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium flex items-center gap-2">
+                    <ArrowUpDown size={16} />
+                    Sort By
+                  </span>
+                </label>
+                <select className="select select-bordered w-full" {...register('sortBy')}>
+                  <option value="">Default</option>
+                  <option value="points-desc">Points (High to Low)</option>
+                  <option value="points-asc">Points (Low to High)</option>
+                  <option value="age-desc">Age (High to Low)</option>
+                  <option value="age-asc">Age (Low to High)</option>
+                  <option value="followers_count-desc">Followers (High to Low)</option>
+                  <option value="followers_count-asc">Followers (Low to High)</option>
+                  <option value="followings_count-desc">Followings (High to Low)</option>
+                  <option value="followings_count-asc">Followings (Low to High)</option>
+                </select>
               </div>
             </div>
             
