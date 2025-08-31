@@ -52,70 +52,71 @@ function App() {
       />
       <AuthProvider>
         <AppProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path='/' element={<Navigate to={'/dashboard'} />}></Route>
-            <Route path={'/login'} element={<Login />}></Route>
-            <Route element={<AdminLayout />}>
-              <Route path='/dashboard' element={<Dashboard />}></Route>
-              <Route path='/contests' element={<ContestIndex />}></Route>
-              <Route path='/contests/create' element={<CreateContest />}></Route>
-              <Route path='/contests/:id/edit' element={<EditContest />}></Route>
-              <Route path='/contests/:id' element={<ContestDetails />}></Route>
+          <BrowserRouter>
+            <Routes>
+              <Route path='/' element={<Navigate to={'/dashboard'} />}></Route>
+              <Route path={'/login'} element={<Login />}></Route>
+              <Route element={<AdminLayout />}>
+                <Route path='/dashboard' element={<Dashboard />}></Route>
+                <Route path='/contests' element={<ContestIndex />}></Route>
+                <Route path='/contests/create' element={<CreateContest />}></Route>
+                <Route path='/contests/:id/edit' element={<EditContest />}></Route>
+                <Route path='/contests/:id' element={<ContestDetails />}></Route>
 
 
 
-              <Route path='/posts' element={<PostsIndex />}></Route>
-              <Route path='/posts/:id' element={<PostDetails />}></Route>
+                <Route path='/posts' element={<PostsIndex />}></Route>
+                <Route path='/posts/:id' element={<PostDetails />}></Route>
 
 
-              <Route path='/users' element={<UsersIndex />}></Route>
-              <Route path='/users/:id' element={<UserDetail />}></Route>
-              <Route path='/transactions' element={<TransactionsIndex />}></Route>
+                <Route path='/users' element={<UsersIndex />}></Route>
+                <Route path='/users/:id' element={<UserDetail />}></Route>
+                <Route path='/transactions' element={<TransactionsIndex />}></Route>
 
 
-              <Route path='/slides' element={<SlidesIndex />}></Route>
+                <Route path='/slides' element={<SlidesIndex />}></Route>
 
-              <Route path='/notifications' element={<NotificationsIndex />}></Route>
-              <Route path='/notifications/create' element={<CreateNotificaiton />}></Route>
+                <Route path='/notifications' element={<NotificationsIndex />}></Route>
+                <Route path='/notifications/create' element={<CreateNotificaiton />}></Route>
 
-               <Route path='/vouchers' element={<VoucherIndex />}></Route>
-               <Route path='/vouchers/create' element={<CreateVoucher />}></Route>
-                   <Route path='/vouchers/:id/edit' element={<EditVoucher />}></Route>
+                <Route path='/vouchers' element={<VoucherIndex />}></Route>
+                <Route path='/vouchers/create' element={<CreateVoucher />}></Route>
+                <Route path='/vouchers/:id/edit' element={<EditVoucher />}></Route>
                 <Route path='/vouchers/:id' element={<ViewVoucher />}></Route>
 
-              <Route path='/events' element={<EventsIndex />}></Route>
-              <Route path='/events/create' element={<CreateEvent/>}></Route>
-              <Route path='/events/:id/edit' element={<CreateEvent/>}></Route>
-              <Route path='/events/:id' element={<EventView />}></Route>
+                <Route path='/events' element={<EventsIndex />}></Route>
+                <Route path='/events/create' element={<CreateEvent />}></Route>
+                <Route path='/events/:id/edit' element={<CreateEvent />}></Route>
+                <Route path='/events/:id' element={<EventView />}></Route>
 
-              <Route path='/events/categories' element={<EventCategories />}></Route>
+                <Route path='/events/categories' element={<EventCategories />}></Route>
 
-              <Route path='/gift-card-brands' element={<GiftCardBrandsIndex />}></Route>
+                <Route path='/gift-card-brands' element={<GiftCardBrandsIndex />}></Route>
 
-              <Route path='/gift-card-variants' element={<VariantsIndex />}></Route>
+                <Route path='/gift-card-variants' element={<VariantsIndex />}></Route>
 
-              <Route path='/gift-card-variants/:id' element={<VariantDetail />}></Route>
+                <Route path='/gift-card-variants/:id' element={<VariantDetail />}></Route>
 
-              <Route path='/gift-cards-bulk-upload' element={<UploadBulkCouponForm />}></Route>
+                <Route path='/gift-cards-bulk-upload' element={<UploadBulkCouponForm />}></Route>
 
-              <Route path='/targets' element={<TargetIndex />}></Route>
+                <Route path='/targets' element={<TargetIndex />}></Route>
 
-              <Route path='/advertisements' element={<AdvertisementIndex />}></Route>
-              <Route path='/advertisements/:id' element={<AdvertismentDetail />}></Route>
-
-
-              <Route path='/coupons' element={<CouponsIndex />}></Route>
-              <Route path='/coupons/create' element={<CreateCoupon />}></Route>
-              <Route path='/coupons/:id/edit' element={<EditCoupon />}></Route>
+                <Route path='/advertisements' element={<AdvertisementIndex />}></Route>
+                <Route path='/advertisements/:id' element={<AdvertismentDetail />}></Route>
 
 
-              <Route path='/business/categories' element={<CategoriesIndex />}></Route>
+                <Route path='/coupons' element={<CouponsIndex />}></Route>
+                <Route path='/coupons/create' element={<CreateCoupon />}></Route>
+                <Route path='/coupons/:id/edit' element={<EditCoupon />}></Route>
 
-<Route path='/businesses' element={<BusinessIndex />}></Route>
-            </Route>
-          </Routes>
-        </BrowserRouter>
+
+                <Route path='/business/categories' element={<CategoriesIndex />}></Route>
+
+                <Route path='/businesses' element={<BusinessIndex />}></Route>
+                
+              </Route>
+            </Routes>
+          </BrowserRouter>
         </AppProvider>
       </AuthProvider>
     </>
