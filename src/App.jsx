@@ -42,6 +42,8 @@ import { ViewVoucher } from './Vouchers/ViewVoucher'
 import EditVoucher from './Vouchers/EditVoucher'
 import BusinessIndex from './businesses/BusinessIndex'
 import UserReport from './reports/UserReport'
+import SpinnerIndex from './Spinner/SpinnerIndex'
+import CreateSpinner from './Spinner/CreateSpinner'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -93,6 +95,10 @@ function App() {
                 <Route path='/events/categories' element={<EventCategories />}></Route>
 
                 <Route path='/gift-card-brands' element={<GiftCardBrandsIndex />}></Route>
+
+                {/* spinner */}
+                 <Route path='/spinners' element={<SpinnerIndex />}></Route>
+                 <Route path='/spinners/create' element={<CreateSpinner />}></Route>
 
                 <Route path='/gift-card-variants' element={<VariantsIndex />}></Route>
 

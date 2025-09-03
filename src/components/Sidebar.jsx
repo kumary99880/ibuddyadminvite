@@ -119,20 +119,22 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                         </li>
 
                         {/* Shops */}
-                        <li>
+
+                        {/* <li>
                             <Link to="/shops" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
                                 <ShoppingBag size={18} />
                                 <span>Shops</span>
                             </Link>
-                        </li>
+                        </li> */}
 
                         {/* Download Link Clicks */}
-                        <li>
+                        
+                        {/* <li>
                             <Link to="/link-clicks" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
                                 <Download size={18} />
                                 <span>Download Link Clicks</span>
                             </Link>
-                        </li>
+                        </li> */}
 
                         {/* Transactions */}
                         <li>
