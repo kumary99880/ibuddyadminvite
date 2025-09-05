@@ -2,95 +2,53 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router";
-import TableCell from "../components/TableCell";
 import Modal from "../components/Modal";
 import InputLabel from "../components/InputLabel";
 import Select from "../components/Select";
-import { Edit, DollarSign, Users, Calendar, IndianRupee, Eye, Edit2, SquarePen, Delete } from "lucide-react";
+import { 
+  Edit, 
+  DollarSign, 
+  Users, 
+  Calendar, 
+  IndianRupee, 
+  Eye, 
+  Edit2, 
+  SquarePen, 
+  Delete, 
+  MapPin, 
+  Phone, 
+  Clock, 
+  Image as ImageIcon, 
+  Plus, 
+  Ticket,
+  ExternalLink,
+  Globe,
+  CheckCircle,
+  XCircle,
+  AlertCircle
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Switch } from "@headlessui/react";
 import ImageVarinatUpload from "./ImageVarinatUpload";
 import ImageGallery from "./ImageGallery";
+import EventTicketVariant from "./components/EventTicketVariant";
+import CreateTicketEventVariant from "./components/CreateTicketEventVariant";
 
 export function EventView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [event, setEvent] = useState(null);
   const [ticketVisible, setTicketVisible] = useState(false);
-  const [bookingTricket, setBookingTricket] = useState(false);
+  const [bookingTicket, setBookingTicket] = useState(false);
   const [status, setStatus] = useState("");
   const [enable, setEnable] = useState("");
   const [showChangeEventModal, setShowChangeEventModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editingTicket, setEditingTicket] = useState(null);
-  const [selectEvent, setSelectEvent] = useState(null);
   const [images, setImages] = useState([]);
-
-
-  const statuses = ["Approved", "Rejected", "Under Review"];
   const [tickets, setTickets] = useState([]);
 
-
-  const [events, setEvents] = useState([]);
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    defaultValues: {
-      event: id,
-      title: "",
-      capacity: "",
-      price: ""
-    }
-  });
-
-
-
-
-  const onSubmit = async (data) => {
-    try {
-      let res;
-
-      if (editingTicket) {
-        // UPDATE
-        res = await axios.put(
-          `${import.meta.env.VITE_BASE_URL}/admin/events-tricket/${editingTicket._id}`,
-          data,   // ✅ no { data }
-          {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: "Bearer " + localStorage.getItem("token"),
-            },
-          }
-        );
-        toast.success(res.data.message || "Ticket Variant updated!");
-        setBookingTricket(false);
-        fetchTickets();
-
-      } else {
-        // CREATE
-        res = await axios.post(
-          `${import.meta.env.VITE_BASE_URL}/admin/events-tricket`,
-          data,   // ✅ no { data }
-          {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: "Bearer " + localStorage.getItem("token"),
-            },
-          }
-        );
-        toast.success(res.data.message || "Event Ticket Variant created!");
-        fetchTickets();
-        reset();
-      }
-
-    } catch (err) {
-      toast.error(err.response?.data?.message || "Something went wrong");
-    }
-  };
+  const statuses = ["Approved", "Rejected", "Under Review"];
 
   const fetchImages = async () => {
     try {
@@ -106,18 +64,6 @@ export function EventView() {
     }
   };
 
-  useEffect(() => {
-
-    getViewEvent();
-    fetchImages();
-
-
-  }, []);
-
-
-
-
-
   const fetchTickets = async () => {
     try {
       const res = await axios.get(
@@ -129,12 +75,12 @@ export function EventView() {
           },
         }
       );
-
       setTickets(res.data.data);
     } catch (err) {
       console.error("Error fetching tickets", err);
     }
   };
+  
   const getViewEvent = async () => {
     try {
       const response = await axios.get(
@@ -147,12 +93,15 @@ export function EventView() {
         }
       );
 
-
       const jsonRes = response.data;
       if (jsonRes.success) {
         setEvent(jsonRes.data);
-        setEnable(jsonRes.data.enable)
+        setEnable(jsonRes.data.enable);
         setStatus(jsonRes.data.status);
+        // Set tickets from API response if available
+        if (jsonRes.data.eventTicketVariants) {
+          setTickets(jsonRes.data.eventTicketVariants);
+        }
       } else {
         toast.error("Failed to fetch event details.");
       }
@@ -162,6 +111,11 @@ export function EventView() {
       toast.error(data?.message || "Something went wrong");
     }
   };
+
+  useEffect(() => {
+    getViewEvent();
+    fetchImages();
+  }, []);
 
   const handleStatusChange = async () => {
     if (!event) return;
@@ -180,16 +134,8 @@ export function EventView() {
 
       if (response.data.success) {
         toast.success(response.data.message);
-
-        const updatedStatus =
-          response.data.data?.status || response.data.status || status;
-
-        // Update event immediately in UI
-        setEvent((prev) => ({
-          ...prev,
-          status: updatedStatus,
-        }));
-
+        const updatedStatus = response.data.data?.status || response.data.status || status;
+        setEvent((prev) => ({ ...prev, status: updatedStatus }));
         setStatus(updatedStatus);
         setShowChangeEventModal(false);
       } else {
@@ -203,13 +149,11 @@ export function EventView() {
     }
   };
 
-
   const handleEnabledChange = async () => {
     if (!event) return;
 
     try {
       setLoading(true);
-
       const response = await axios.put(
         `${import.meta.env.VITE_BASE_URL}/admin/events-enable/${event._id}`,
         { enable: enable === 1 ? 0 : 1 },
@@ -222,17 +166,10 @@ export function EventView() {
 
       if (response.data.success) {
         toast.success(response.data.message);
-
         const updateEnable = response.data.data?.enable ?? enable;
-
-        setEvent((prev) => ({
-          ...prev,
-          enable: updateEnable,
-        }));
-
+        setEvent((prev) => ({ ...prev, enable: updateEnable }));
         setEnable(updateEnable);
-        getViewEvent()
-
+        getViewEvent();
       }
     } catch (error) {
       console.error("Error updating enable:", error);
@@ -242,90 +179,112 @@ export function EventView() {
     }
   };
 
-
-  const HandleTricketDelete = async (id) => {
+  const handleTicketDelete = async (ticketId) => {
     const confirmDelete = window.confirm("Are you sure you want to delete this ticket?");
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(`${import.meta.env.VITE_BASE_URL}/admin/events-tricket/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_BASE_URL}/admin/events-ticket-variants/${ticketId}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }
       });
       toast.success("Ticket deleted successfully!");
       fetchTickets();
-
+      getViewEvent(); // Refresh to get updated ticket list
     } catch (error) {
       console.error("Error deleting ticket:", error);
-      alert("Failed to delete ticket. Please try again.");
+      toast.error("Failed to delete ticket. Please try again.");
     }
   };
+
+  const getStatusIcon = (status) => {
+    switch (status) {
+      case "Approved":
+        return <CheckCircle className="w-5 h-5" />;
+      case "Rejected":
+        return <XCircle className="w-5 h-5" />;
+      default:
+        return <AlertCircle className="w-5 h-5" />;
+    }
+  };
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "Approved":
+        return "bg-green-500 text-white";
+      case "Rejected":
+        return "bg-red-500 text-white";
+      default:
+        return "bg-yellow-500 text-black";
+    }
+  };
+
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+
+  const formatTime = (timeString) => {
+    return new Date(`2000-01-01T${timeString}`).toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+  };
+
+  if (!event) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#CE0058]"></div>
+      </div>
+    );
+  }
+
   return (
     <>
-      {event && (
-        <div className="bg-white rounded">
-
-
-          <table className="w-full">
-            <tbody>
-              <tr>
-                <TableCell className="font-semibold">Image</TableCell>
-                <TableCell>
+      <div className="min-h-screen bg-gray-50">
+        <div className="max-w-7xl mx-auto p-6 space-y-8">
+          {/* Enhanced Header Section */}
+          <div className="bg-gradient-to-br from-[#CE0058] via-pink-600 to-purple-700 rounded-3xl p-8 text-white shadow-2xl">
+            <div className="flex flex-col xl:flex-row gap-8">
+              <div className="flex-shrink-0">
+                <div className="relative group">
                   <img
-                    className="w-40 h-28 rounded"
+                    className="w-96 h-72 rounded-2xl object-cover shadow-2xl transition-transform group-hover:scale-105"
                     src={event.image}
                     alt={event.title}
                   />
-                </TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold">Title</TableCell>
-                <TableCell>{event.title}</TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold">Phone</TableCell>
-                <TableCell>{event.phone}</TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold">Description</TableCell>
-                <TableCell>
-                  <div
-                    dangerouslySetInnerHTML={{ __html: event.description }}
-                  ></div>
-                </TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold">Status</TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`px-3 py-1 rounded-full text-white text-sm font-medium ${status === "Approved"
-                        ? "bg-green-500"
-                        : status === "Under Review"
-                          ? "bg-yellow-500"
-                          : "bg-red-500"
-                        }`}
-                    >
-                      {status}
-                    </span>
-                    <Edit
-                      size={18}
-                      className="text-blue-600 cursor-pointer"
-                      onClick={() => setShowChangeEventModal(true)}
-                    />
+                  <div className="absolute inset-0 bg-black/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+              </div>
+              
+              <div className="flex-1 space-y-6">
+                <div>
+                  <h1 className="text-5xl font-bold mb-4 leading-tight">{event.title}</h1>
+                  <p className="text-xl text-pink-100 font-medium">{event.slug}</p>
+                </div>
+                
+                <div className="flex flex-wrap items-center gap-4">
+                  <div className={`px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 ${getStatusColor(status)}`}>
+                    {getStatusIcon(status)}
+                    {status}
                   </div>
-                </TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold">Enable</TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setShowChangeEventModal(true)}
+                    className="bg-white/20 hover:bg-white/30 backdrop-blur-sm px-6 py-3 rounded-full transition-all duration-300 flex items-center gap-2 font-medium hover:scale-105"
+                  >
+                    <Edit size={18} />
+                    Change Status
+                  </button>
+                </div>
+                
+                <div className="flex items-center gap-6">
+                  <span className="text-xl font-semibold">Event Status:</span>
+                  <div className="flex items-center gap-4">
                     <Switch
                       checked={enable === 1}
                       onChange={() => {
@@ -335,270 +294,276 @@ export function EventView() {
                         }
                         handleEnabledChange();
                       }}
-                      className={`group inline-flex h-6 w-11 items-center rounded-full transition 
-    ${enable === 1 ? "bg-[#CE0058]" : "bg-gray-200"}`}
+                      className={`group inline-flex h-10 w-20 items-center rounded-full transition-all duration-300 ${
+                        enable === 1 ? "bg-green-400" : "bg-gray-400"
+                      }`}
                     >
                       <span
-                        className={`${enable === 1 ? "translate-x-6" : "translate-x-1"
-                          } inline-block h-4 w-4 transform rounded-full bg-white transition`}
+                        className={`${
+                          enable === 1 ? "translate-x-11" : "translate-x-1"
+                        } inline-block h-8 w-8 transform rounded-full bg-white transition-all duration-300 shadow-lg`}
                       />
                     </Switch>
-
-
+                    <span className="text-xl font-medium">{enable === 1 ? "Enabled" : "Disabled"}</span>
                   </div>
-                </TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold">Latitude</TableCell>
-                <TableCell>{event.lat}</TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold">Longitude</TableCell>
-                <TableCell>{event.lng}</TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold">Created At</TableCell>
-                <TableCell>{event.createdAt}</TableCell>
-              </tr>
-
-              <tr>
-                <TableCell className="font-semibold"> Add Tickets Event</TableCell>
-                <TableCell>
-                  <button
-                    onClick={() => {
-                      reset({
-                        title: "",
-                        capacity: "",
-                        price: ""
-                      });
-                      setBookingTricket(!bookingTricket)
-
-                    }}
-
-
-                    className=" bg-[#CE0058] cursor-pointer text-white px-4 py-2 rounded transition"
-                  >
-                    Add Tickets Variant
-                  </button>
-                </TableCell>
-              </tr>
-
-
-
-              <tr>
-                <TableCell className="font-semibold">Event Tickets</TableCell>
-                <TableCell>
-                  <button
-                    onClick={() => {
-                      fetchTickets();
-                      setTicketVisible(!ticketVisible)
-
-                    }}
-
-
-                    className=" bg-[#CE0058] cursor-pointer text-white px-4 py-2 rounded transition"
-                  >{
-                      ticketVisible ? 'Hide Tickets' : 'View Event Tickets'
-                    }
-
-                  </button>
-                </TableCell>
-              </tr>
-            </tbody>
-          </table>
-        </div >
-      )
-      }
-
-      <ImageVarinatUpload variantId={id} fetchImages={fetchImages} />
-      <ImageGallery setImages={setImages} images={images} fetchImages={fetchImages} />
-
-
-
-      {
-        ticketVisible && (
-          <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tickets.map((ticket, index) => (
-              <div
-                key={ticket._id}
-                className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
-              >
-                <div className="p-2">
-                  <div className="flex justify-between items-center ">
-                    <h3 className="text-xl font-semibold text-gray-800">
-                      {ticket.title}
-                    </h3>
-                    <button
-                      onClick={() => {
-                        reset({
-                          title: "",
-                          capacity: "",
-                          price: ""
-                        });
-                        setBookingTricket(!bookingTricket);
-                      }}
-                      className="text-sm   px-3 py-1 bg-[#CE0058] text-white cursor-pointer rounded">
-                      Add Tricket
-                    </button>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                  <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                    <div className="flex items-center gap-3 text-pink-100">
+                      <Calendar className="w-5 h-5" />
+                      <span className="font-medium">Event Duration</span>
+                    </div>
+                    <p className="text-white font-semibold mt-1">
+                      {formatDate(event.date_from)} - {formatDate(event.date_to)}
+                    </p>
+                    <p className="text-pink-100 text-sm">
+                      {formatTime(event.time_from)} - {formatTime(event.time_to)}
+                    </p>
                   </div>
-
-                  <p className="mt-2 text-gray-600 text-sm">
-                    Event:{" "}
-                    <span className="font-medium">
-                      {ticket?.event?.title}
-                    </span>
-                  </p>
-
-                  <div className="mt-4 space-y-2">
-                    <div className="flex items-center gap-2 text-gray-700">
-
-                      <IndianRupee className="w-5 h-5 text-green-500" />
-                      <span className="font-medium">{ticket.price}</span>
+                  
+                  <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                    <div className="flex items-center gap-3 text-pink-100">
+                      <Phone className="w-5 h-5" />
+                      <span className="font-medium">Contact</span>
                     </div>
-                    <div className="flex items-center gap-2 text-gray-700">
-                      <Users className="w-5 h-5 text-blue-500" />
-                      <span>{ticket.capacity} Seats</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-700">
-                      <Calendar className="w-5 h-5 text-purple-500" />
-                      <span>{ticket.createdAt}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex justify-end gap-3">
-                    <button
-                      onClick={() => {
-
-                        setEditingTicket(ticket);
-
-                        reset({
-                          title: ticket.title,
-                          event: event._id,
-                          price: ticket.price,
-                          capacity: ticket.capacity
-                        });
-                        setBookingTricket(true);
-                      }}
-                      className="px-4 py-2  text-blue-700 text-sm cursor-pointer rounded-lg hover:bg-blue-700 hover:text-white">
-                      <SquarePen size={18} />
-                    </button>
-                    <button
-                      onClick={() => HandleTricketDelete(ticket._id)}
-                      className="px-4 py-2  text-red-600 text-sm rounded-lg cursor-pointer hover:bg-red-500 hover:text-white">
-                      <Delete />
-                    </button>
+                    <p className="text-white font-semibold mt-1">{event.phone}</p>
                   </div>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
-        )
-      }
 
-
-      {/* Booking Tricket form */}
-
-      <Modal
-        show={bookingTricket}
-        onClose={() => setBookingTricket(false)}
-      >
-        <div className="max-w-lg mx-auto bg-white  rounded-2xl p-6">
-          <h2 className="text-2xl font-bold mb-6 text-center text-[#CE0058]">
-            Create Event Ticket Variant
-          </h2>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            {/* Title */}
-            <div>
-              <label className="block text-gray-600 font-medium mb-2">Title</label>
-              <input
-                type="text"
-                {...register("title", { required: "Title is required" })}
-                className="w-full border rounded-lg px-4 py-2 focus:ring focus:ring-blue-400 outline-none"
-                placeholder="Enter ticket title"
-              />
-              {errors.title && (
-                <p className="text-red-500 text-sm">{errors.title.message}</p>
-              )}
+          {/* Enhanced Event Details Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Location & Details */}
+            <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100">
+              <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <MapPin className="text-[#CE0058]" size={28} />
+                Location & Details
+              </h2>
+              <div className="space-y-6">
+                <div className="p-4 bg-gray-50 rounded-xl">
+                  <p className="font-semibold text-gray-700 mb-2">Coordinates</p>
+                  <p className="text-gray-600">Lat: {event.lat}</p>
+                  <p className="text-gray-600">Lng: {event.lng}</p>
+                  {event.google_link && (
+                    <a 
+                      href={event.google_link} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 mt-3 text-[#CE0058] hover:text-pink-700 font-medium"
+                    >
+                      <Globe size={16} />
+                      View on Map
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
+                </div>
+                
+                <div className="p-4 bg-gray-50 rounded-xl">
+                  <p className="font-semibold text-gray-700 mb-2">Event Settings</p>
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Booking Enabled:</span>
+                      <span className={`font-medium ${
+                        event.booking_enabled ? 'text-green-600' : 'text-red-600'
+                      }`}>
+                        {event.booking_enabled ? 'Yes' : 'No'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Participation Enabled:</span>
+                      <span className={`font-medium ${
+                        event.participation_enabled ? 'text-green-600' : 'text-red-600'
+                      }`}>
+                        {event.participation_enabled ? 'Yes' : 'No'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="p-4 bg-gray-50 rounded-xl">
+                  <p className="font-semibold text-gray-700 mb-2">Created</p>
+                  <p className="text-gray-600">{formatDate(event.createdAt)}</p>
+                  <p className="text-sm text-gray-500">Last updated: {formatDate(event.updatedAt)}</p>
+                </div>
+              </div>
             </div>
 
-
-
-            {/* Price */}
-            <div>
-              <label className="block text-gray-600 font-medium mb-2">Price</label>
-              <input
-                type="number"
-                {...register("price", {
-                  required: "Price is required",
-                  valueAsNumber: true,
-                })}
-                className="w-full border rounded-lg px-4 py-2 focus:ring focus:ring-blue-400 outline-none"
-                placeholder="Enter price"
-              />
-              {errors.price && (
-                <p className="text-red-500 text-sm">{errors.price.message}</p>
-              )}
+            {/* Description */}
+            <div className="lg:col-span-2 bg-white rounded-3xl shadow-xl p-8 border border-gray-100">
+              <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                <ImageIcon className="text-[#CE0058]" size={28} />
+                Event Description
+              </h2>
+              <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                <div 
+                  dangerouslySetInnerHTML={{ __html: event.description }}
+                  className="[&>h1]:text-3xl [&>h1]:font-bold [&>h1]:text-gray-800 [&>h1]:mb-4
+                           [&>h2]:text-2xl [&>h2]:font-semibold [&>h2]:text-gray-800 [&>h2]:mb-3 [&>h2]:mt-6
+                           [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-gray-700 [&>h3]:mb-2 [&>h3]:mt-4
+                           [&>p]:mb-4 [&>p]:leading-relaxed
+                           [&>ul]:mb-4 [&>ul]:pl-6 [&>li]:mb-2
+                           [&>strong]:font-semibold [&>strong]:text-gray-800"
+                />
+              </div>
             </div>
+          </div>
 
-            {/* Capacity */}
-            <div>
-              <label className="block text-gray-600 font-medium mb-2">Capacity</label>
-              <input
-                type="number"
-                {...register("capacity", {
-                  required: "Capacity is required",
-                  valueAsNumber: true,
-                })}
-                className="w-full border rounded-lg px-4 py-2 focus:ring focus:ring-blue-400 outline-none"
-                placeholder="Enter capacity"
-              />
-              {errors.capacity && (
-                <p className="text-red-500 text-sm">{errors.capacity.message}</p>
-              )}
+          {/* Enhanced Ticket Management */}
+          <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
+              <h2 className="text-3xl font-bold text-gray-800 flex items-center gap-3 mb-4 sm:mb-0">
+                <Ticket className="text-[#CE0058]" size={32} />
+                Ticket Management
+              </h2>
+              <div className="flex flex-wrap gap-4">
+                <button
+                  onClick={() => {
+                    setEditingTicket(null);
+                    setBookingTicket(true);
+                  }}
+                  className="bg-gradient-to-r from-[#CE0058] to-pink-600 hover:from-pink-600 hover:to-purple-600 text-white px-8 py-4 rounded-2xl transition-all duration-300 flex items-center gap-3 font-semibold shadow-lg hover:shadow-xl hover:scale-105"
+                >
+                  <Plus size={20} />
+                  Add Ticket Variant
+                </button>
+                <button
+                  onClick={() => {
+                    fetchTickets();
+                    setTicketVisible(!ticketVisible);
+                  }}
+                  className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-8 py-4 rounded-2xl transition-all duration-300 flex items-center gap-3 font-semibold shadow-lg hover:shadow-xl hover:scale-105"
+                >
+                  <Eye size={20} />
+                  {ticketVisible ? 'Hide Tickets' : 'View Event Tickets'}
+                </button>
+              </div>
             </div>
+            
+            {tickets.length === 0 ? (
+                <div className="bg-white rounded-3xl shadow-xl p-16 text-center">
+                  <div className="bg-gray-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <Ticket className="text-gray-400" size={48} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-600 mb-4">No Tickets Available</h3>
+                  <p className="text-gray-500 text-lg mb-8">Create your first ticket variant to get started with event bookings.</p>
+                  <button
+                    onClick={() => {
+                      setEditingTicket(null);
+                      setBookingTicket(true);
+                    }}
+                    className="bg-gradient-to-r from-[#CE0058] to-pink-600 hover:from-pink-600 hover:to-purple-600 text-white px-8 py-4 rounded-2xl transition-all duration-300 flex items-center gap-3 font-semibold shadow-lg hover:shadow-xl mx-auto"
+                  >
+                    <Plus size={20} />
+                    Create First Ticket
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {tickets.map((ticket) => (
+                    <EventTicketVariant
+                      key={ticket._id}
+                      ticket={ticket}
+                      event={event}
+                      onEdit={(ticket) => {
+                        setEditingTicket(ticket);
+                        setBookingTicket(true);
+                      }}
+                      onDelete={handleTicketDelete}
+                    />
+                  ))}
+                </div>
+              )}
+          </div>
 
-            {/* Submit */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-[#CE0058] text-white font-medium py-2 px-4 rounded-lg cursor-pointer transition duration-200 "
-            >
-              {editingTicket ? "Ticket Variant updated" : "Create Ticket Variant"}
-            </button>
-          </form>
+          {/* Image Management */}
+          <div className="space-y-8">
+            <ImageVarinatUpload variantId={id} fetchImages={fetchImages} />
+            <ImageGallery setImages={setImages} images={images} fetchImages={fetchImages} />
+          </div>
+        </div>
+
+       
+      </div>
+
+      {/* Enhanced Ticket Creation/Edit Modal */}
+      <Modal show={bookingTicket} onClose={() => setBookingTicket(false)}>
+        <div className="max-w-2xl mx-auto bg-white rounded-3xl p-10 shadow-2xl">
+          <div className="text-center mb-10">
+            <div className="bg-gradient-to-r from-[#CE0058] to-pink-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <Ticket className="text-white" size={36} />
+            </div>
+            <h2 className="text-4xl font-bold text-gray-800 mb-3">
+              {editingTicket ? 'Edit Ticket Variant' : 'Create Ticket Variant'}
+            </h2>
+            <p className="text-gray-600 text-lg">Configure your event ticket details and pricing</p>
+          </div>
+
+          <CreateTicketEventVariant 
+            event={event} 
+            editingTicket={editingTicket}
+            onCreate={() => {
+              setBookingTicket(false);
+              setEditingTicket(null);
+              fetchTickets();
+              getViewEvent();
+            }}
+          />  
         </div>
       </Modal>
 
-
-      {/* Status Change Modal */}
-      <Modal
-        show={showChangeEventModal}
-        onClose={() => setShowChangeEventModal(false)}
-      >
-        <div className="p-4">
-          <h3 className="font-semibold mb-4">Update Event Status</h3>
-
-          <div className="mb-4">
-            <InputLabel>Status</InputLabel>
-            <Select value={status} onChange={(e) => setStatus(e.target.value)}>
-              {statuses.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </Select>
+      {/* Enhanced Status Change Modal */}
+      <Modal show={showChangeEventModal} onClose={() => setShowChangeEventModal(false)}>
+        <div className="max-w-lg mx-auto bg-white rounded-3xl p-10 shadow-2xl">
+          <div className="text-center mb-8">
+            <div className="bg-gradient-to-r from-blue-500 to-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <Edit className="text-white" size={36} />
+            </div>
+            <h3 className="text-3xl font-bold text-gray-800 mb-3">Update Event Status</h3>
+            <p className="text-gray-600 text-lg">Change the approval status of this event</p>
           </div>
 
-          <button
-            className="bg-[#CE0058] text-white px-4 py-2 rounded cursor-pointer disabled:opacity-50"
-            disabled={loading}
-            onClick={handleStatusChange}
-          >
-            {loading ? "Updating..." : "Update Status"}
-          </button>
+          <div className="space-y-6">
+            <div>
+              <InputLabel className="text-gray-700 font-semibold text-lg mb-3">Status</InputLabel>
+              <Select 
+                value={status} 
+                onChange={(e) => setStatus(e.target.value)}
+                className="w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-lg focus:border-blue-500 focus:outline-none transition-all duration-300 bg-gray-50 hover:bg-white"
+              >
+                {statuses.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </Select>
+            </div>
+
+            <div className="flex gap-4 pt-6">
+              <button
+                className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-4 px-6 rounded-2xl transition-all duration-300 text-lg"
+                onClick={() => setShowChangeEventModal(false)}
+              >
+                Cancel
+              </button>
+              <button
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-4 px-6 rounded-2xl transition-all duration-300 disabled:opacity-50 text-lg shadow-lg hover:shadow-xl"
+                disabled={loading}
+                onClick={handleStatusChange}
+              >
+                {loading ? (
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    Updating...
+                  </div>
+                ) : (
+                  "Update Status"
+                )}
+              </button>
+            </div>
+          </div>
         </div>
       </Modal>
     </>
