@@ -4,21 +4,20 @@ import React, { createContext, useState, useEffect, useContext } from 'react';
 // Create the AuthContext
 const AuthContext = createContext();
 
-
 export const AuthProvider = ({ children }) => {
 
-
-
     const [loggedIn, setLoggedIn] = useState(localStorage.getItem('loggedIn'));
+
     const [user, setUser] = useState(null);
 
+
     useEffect(() => {
-        if( loggedIn){
+        if(loggedIn){
             getUserInfo()
         }
     }, []);
 
-
+    
     const getUserInfo=async()=>{
         try {
             const response=await axios.get(import.meta.env.VITE_BASE_URL+'/admin/user-info', {
@@ -34,7 +33,6 @@ export const AuthProvider = ({ children }) => {
             console.log(error)
         }
     }
-
 
     const login=(token,uid)=>{
         setLoggedIn(true)
