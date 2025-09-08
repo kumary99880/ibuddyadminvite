@@ -201,7 +201,9 @@ console.log(searchParams.get('q') )
                                             <th className="font-semibold">Transaction</th>
                                             <th className="font-semibold">User Info</th>
                                             <th className="font-semibold">Amount</th>
-                                            <th className="font-semibold">Related Content</th>
+                                            <th className="font-semibold">Event Ticket</th>
+
+                                            <th className="font-semibold">Related Contest</th>
                                             <th className="font-semibold">Payment Info</th>
                                             <th className="font-semibold">Status</th>
                                             <th className="font-semibold">Date</th>
@@ -239,6 +241,25 @@ console.log(searchParams.get('q') )
                                                     <div className="flex items-center gap-2">
                                                         <DollarSign size={16} className="text-success" />
                                                         <span className="font-bold text-success">Rs.{item.amount}</span>
+                                                    </div>
+                                                </td>
+
+                                                
+                                                {/* event ticket */}
+                                                <td>
+                                                    <div className="space-y-1">
+                                                        {item.eventTicket && (
+                                                            <div className="flex items-center gap-2">
+                                                                <Trophy size={14} className="text-warning" />
+                                                                <Link 
+                                                                    to={`/contests/${item.eventTicket._id}`}
+                                                                    className="link link-warning text-sm flex items-center gap-1"
+                                                                >
+                                                                    {item.eventTicket._id}
+                                                                    <ExternalLink size={10} />
+                                                                </Link>
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 </td>
 
