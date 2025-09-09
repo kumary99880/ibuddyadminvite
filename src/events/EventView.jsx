@@ -5,21 +5,21 @@ import { useNavigate, useParams } from "react-router";
 import Modal from "../components/Modal";
 import InputLabel from "../components/InputLabel";
 import Select from "../components/Select";
-import { 
-  Edit, 
-  DollarSign, 
-  Users, 
-  Calendar, 
-  IndianRupee, 
-  Eye, 
-  Edit2, 
-  SquarePen, 
-  Delete, 
-  MapPin, 
-  Phone, 
-  Clock, 
-  Image as ImageIcon, 
-  Plus, 
+import {
+  Edit,
+  DollarSign,
+  Users,
+  Calendar,
+  IndianRupee,
+  Eye,
+  Edit2,
+  SquarePen,
+  Delete,
+  MapPin,
+  Phone,
+  Clock,
+  Image as ImageIcon,
+  Plus,
   Ticket,
   ExternalLink,
   Globe,
@@ -33,6 +33,7 @@ import ImageVarinatUpload from "./ImageVarinatUpload";
 import ImageGallery from "./ImageGallery";
 import EventTicketVariant from "./components/EventTicketVariant";
 import CreateTicketEventVariant from "./components/CreateTicketEventVariant";
+import CreateEventTricket from "./components/CreateEventTricket";
 
 export function EventView() {
   const { id } = useParams();
@@ -40,29 +41,20 @@ export function EventView() {
   const [event, setEvent] = useState(null);
   const [ticketVisible, setTicketVisible] = useState(false);
   const [bookingTicket, setBookingTicket] = useState(false);
+  const [eventBookingTicket, setEventBookingTicket] = useState(false);
   const [status, setStatus] = useState("");
   const [enable, setEnable] = useState("");
   const [showChangeEventModal, setShowChangeEventModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editingTicket, setEditingTicket] = useState(null);
+  const [eventEditingTicket, setEventEditingTicket] = useState(null);
   const [images, setImages] = useState([]);
   const [tickets, setTickets] = useState([]);
+  const [eventTricket, setEventTricket] = useState([]);
 
   const statuses = ["Approved", "Rejected", "Under Review"];
 
-  const fetchImages = async () => {
-    try {
-      const res = await axios.get(
-        `${import.meta.env.VITE_BASE_URL}/admin/images/${id}`,
-        {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
-        }
-      );
-      setImages(res.data.data || []);
-    } catch (err) {
-      console.error(err);
-    }
-  };
+
 
   const fetchTickets = async () => {
     try {
@@ -80,7 +72,7 @@ export function EventView() {
       console.error("Error fetching tickets", err);
     }
   };
-  
+
   const getViewEvent = async () => {
     try {
       const response = await axios.get(
@@ -98,7 +90,14 @@ export function EventView() {
         setEvent(jsonRes.data);
         setEnable(jsonRes.data.enable);
         setStatus(jsonRes.data.status);
+        setEventTricket(jsonRes.data.eventTickets);
         // Set tickets from API response if available
+
+
+        if (jsonRes.data.eventImage) {
+          setImages(jsonRes.data.eventImage);
+        }
+
         if (jsonRes.data.eventTicketVariants) {
           setTickets(jsonRes.data.eventTicketVariants);
         }
@@ -112,10 +111,14 @@ export function EventView() {
     }
   };
 
+
+
   useEffect(() => {
     getViewEvent();
-    fetchImages();
+
   }, []);
+
+
 
   const handleStatusChange = async () => {
     if (!event) return;
@@ -198,6 +201,35 @@ export function EventView() {
     }
   };
 
+
+  // const handleEventTicketDelete = async (ticketId) => {
+  //   const confirmDelete = window.confirm("Are you sure you want to delete this ticket?");
+  //   if (!confirmDelete) return;
+
+  //   try {
+  //     await axios.delete(`${import.meta.env.VITE_BASE_URL}/admin/event-tickets/${ticketId}`, {
+  //       headers: {
+  //         Authorization: `Bearer ${localStorage.getItem('token')}`
+  //       }
+  //     });
+  //     toast.success("Event Ticket deleted successfully!");
+  //     fetchTickets();
+  //     getViewEvent();
+  //   } catch (error) {
+  //     console.error("Error deleting ticket:", error);
+  //     toast.error("Failed to delete ticket. Please try again.");
+  //   }
+  // };
+
+  // const handleEventTicketEdit = (id) => {
+  //   const ticketToEdit = eventTricket.find((t) => t._id === id);
+
+  //   if (ticketToEdit) {
+  //     setEventEditingTicket(ticketToEdit);
+  //     setEventBookingTicket(true); // 
+  //   }
+  // };
+
   const getStatusIcon = (status) => {
     switch (status) {
       case "Approved":
@@ -261,13 +293,13 @@ export function EventView() {
                   <div className="absolute inset-0 bg-black/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 </div>
               </div>
-              
+
               <div className="flex-1 space-y-6">
                 <div>
                   <h1 className="text-5xl font-bold mb-4 leading-tight">{event.title}</h1>
                   <p className="text-xl text-pink-100 font-medium">{event.slug}</p>
                 </div>
-                
+
                 <div className="flex flex-wrap items-center gap-4">
                   <div className={`px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 ${getStatusColor(status)}`}>
                     {getStatusIcon(status)}
@@ -281,7 +313,8 @@ export function EventView() {
                     Change Status
                   </button>
                 </div>
-                
+
+                {/* Hello */}
                 <div className="flex items-center gap-6">
                   <span className="text-xl font-semibold">Event Status:</span>
                   <div className="flex items-center gap-4">
@@ -294,20 +327,18 @@ export function EventView() {
                         }
                         handleEnabledChange();
                       }}
-                      className={`group inline-flex h-10 w-20 items-center rounded-full transition-all duration-300 ${
-                        enable === 1 ? "bg-green-400" : "bg-gray-400"
-                      }`}
+                      className={`group inline-flex h-10 w-20 items-center rounded-full transition-all duration-300 ${enable === 1 ? "bg-green-400" : "bg-gray-400"
+                        }`}
                     >
                       <span
-                        className={`${
-                          enable === 1 ? "translate-x-11" : "translate-x-1"
-                        } inline-block h-8 w-8 transform rounded-full bg-white transition-all duration-300 shadow-lg`}
+                        className={`${enable === 1 ? "translate-x-11" : "translate-x-1"
+                          } inline-block h-8 w-8 transform rounded-full bg-white transition-all duration-300 shadow-lg`}
                       />
                     </Switch>
                     <span className="text-xl font-medium">{enable === 1 ? "Enabled" : "Disabled"}</span>
                   </div>
                 </div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
                   <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
                     <div className="flex items-center gap-3 text-pink-100">
@@ -321,7 +352,7 @@ export function EventView() {
                       {formatTime(event.time_from)} - {formatTime(event.time_to)}
                     </p>
                   </div>
-                  
+
                   <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
                     <div className="flex items-center gap-3 text-pink-100">
                       <Phone className="w-5 h-5" />
@@ -348,9 +379,9 @@ export function EventView() {
                   <p className="text-gray-600">Lat: {event.lat}</p>
                   <p className="text-gray-600">Lng: {event.lng}</p>
                   {event.google_link && (
-                    <a 
-                      href={event.google_link} 
-                      target="_blank" 
+                    <a
+                      href={event.google_link}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 mt-3 text-[#CE0058] hover:text-pink-700 font-medium"
                     >
@@ -360,29 +391,27 @@ export function EventView() {
                     </a>
                   )}
                 </div>
-                
+
                 <div className="p-4 bg-gray-50 rounded-xl">
                   <p className="font-semibold text-gray-700 mb-2">Event Settings</p>
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span className="text-gray-600">Booking Enabled:</span>
-                      <span className={`font-medium ${
-                        event.booking_enabled ? 'text-green-600' : 'text-red-600'
-                      }`}>
+                      <span className={`font-medium ${event.booking_enabled ? 'text-green-600' : 'text-red-600'
+                        }`}>
                         {event.booking_enabled ? 'Yes' : 'No'}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Participation Enabled:</span>
-                      <span className={`font-medium ${
-                        event.participation_enabled ? 'text-green-600' : 'text-red-600'
-                      }`}>
+                      <span className={`font-medium ${event.participation_enabled ? 'text-green-600' : 'text-red-600'
+                        }`}>
                         {event.participation_enabled ? 'Yes' : 'No'}
                       </span>
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="p-4 bg-gray-50 rounded-xl">
                   <p className="font-semibold text-gray-700 mb-2">Created</p>
                   <p className="text-gray-600">{formatDate(event.createdAt)}</p>
@@ -398,7 +427,7 @@ export function EventView() {
                 Event Description
               </h2>
               <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed">
-                <div 
+                <div
                   dangerouslySetInnerHTML={{ __html: event.description }}
                   className="[&>h1]:text-3xl [&>h1]:font-bold [&>h1]:text-gray-800 [&>h1]:mb-4
                            [&>h2]:text-2xl [&>h2]:font-semibold [&>h2]:text-gray-800 [&>h2]:mb-3 [&>h2]:mt-6
@@ -441,51 +470,60 @@ export function EventView() {
                 </button>
               </div>
             </div>
-            
+
             {tickets.length === 0 ? (
-                <div className="bg-white rounded-3xl shadow-xl p-16 text-center">
-                  <div className="bg-gray-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Ticket className="text-gray-400" size={48} />
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-600 mb-4">No Tickets Available</h3>
-                  <p className="text-gray-500 text-lg mb-8">Create your first ticket variant to get started with event bookings.</p>
-                  <button
-                    onClick={() => {
-                      setEditingTicket(null);
+              <div className="bg-white rounded-3xl shadow-xl p-16 text-center">
+                <div className="bg-gray-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Ticket className="text-gray-400" size={48} />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-600 mb-4">No Tickets Available</h3>
+                <p className="text-gray-500 text-lg mb-8">Create your first ticket variant to get started with event bookings.</p>
+                <button
+                  onClick={() => {
+                    setEditingTicket(null);
+                    setBookingTicket(true);
+                  }}
+                  className="bg-gradient-to-r from-[#CE0058] to-pink-600 hover:from-pink-600 hover:to-purple-600 text-white px-8 py-4 rounded-2xl transition-all duration-300 flex items-center gap-3 font-semibold shadow-lg hover:shadow-xl mx-auto"
+                >
+                  <Plus size={20} />
+                  Create First Ticket
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {tickets.map((ticket) => (
+                  <EventTicketVariant
+                    key={ticket._id}
+                    ticket={ticket}
+                    event={event}
+                    onEdit={(ticket) => {
+                      setEditingTicket(ticket);
                       setBookingTicket(true);
                     }}
-                    className="bg-gradient-to-r from-[#CE0058] to-pink-600 hover:from-pink-600 hover:to-purple-600 text-white px-8 py-4 rounded-2xl transition-all duration-300 flex items-center gap-3 font-semibold shadow-lg hover:shadow-xl mx-auto"
-                  >
-                    <Plus size={20} />
-                    Create First Ticket
-                  </button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {tickets.map((ticket) => (
-                    <EventTicketVariant
-                      key={ticket._id}
-                      ticket={ticket}
-                      event={event}
-                      onEdit={(ticket) => {
-                        setEditingTicket(ticket);
-                        setBookingTicket(true);
-                      }}
-                      onDelete={handleTicketDelete}
-                    />
-                  ))}
-                </div>
-              )}
+                    onDelete={handleTicketDelete}
+                  />
+                ))}
+              </div>
+            )}
+
+
+
+
           </div>
+
+
+
+
+
 
           {/* Image Management */}
           <div className="space-y-8">
-            <ImageVarinatUpload variantId={id} fetchImages={fetchImages} />
-            <ImageGallery setImages={setImages} images={images} fetchImages={fetchImages} />
+            <ImageVarinatUpload variantId={id} getViewEvent={getViewEvent} />
+            <ImageGallery setImages={setImages} images={images} getViewEvent={getViewEvent} />
           </div>
         </div>
 
-       
+
       </div>
 
       {/* Enhanced Ticket Creation/Edit Modal */}
@@ -501,8 +539,8 @@ export function EventView() {
             <p className="text-gray-600 text-lg">Configure your event ticket details and pricing</p>
           </div>
 
-          <CreateTicketEventVariant 
-            event={event} 
+          <CreateTicketEventVariant
+            event={event}
             editingTicket={editingTicket}
             onCreate={() => {
               setBookingTicket(false);
@@ -510,13 +548,42 @@ export function EventView() {
               fetchTickets();
               getViewEvent();
             }}
-          />  
+          />
         </div>
       </Modal>
 
+      {/*Event Ticket Creation/Edit Modal */}
+      {/* <Modal show={eventBookingTicket} onClose={() => setEventBookingTicket(false)}>
+        <div className="max-w-2xl mx-auto bg-white rounded-3xl p-10 shadow-2xl">
+          <div className="text-center mb-10">
+            <div className="bg-gradient-to-r from-[#CE0058] to-pink-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <Ticket className="text-white" size={36} />
+            </div>
+            <h2 className="text-4xl font-bold text-gray-800 mb-3">
+              {editingTicket ? 'Edit Event Tricket' : 'Create Event Tricket'}
+            </h2>
+            <p className="text-gray-600 text-lg">Configure your event ticket details and pricing</p>
+          </div>
+
+          <CreateEventTricket
+            event={event}
+            eventEditingTicket={eventEditingTicket}
+         
+            onCreate={() => {
+              setEventBookingTicket(false);
+              setEditingTicket(null);
+              fetchTickets();
+              getViewEvent();
+            }}
+
+
+          />
+        </div>
+      </Modal> */}
+
       {/* Enhanced Status Change Modal */}
       <Modal show={showChangeEventModal} onClose={() => setShowChangeEventModal(false)}>
-        <div className="max-w-lg mx-auto bg-white rounded-3xl p-10 shadow-2xl">
+        <div className="max-w-lg mx-auto bg-white rounded-3xl p-10 ">
           <div className="text-center mb-8">
             <div className="bg-gradient-to-r from-blue-500 to-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
               <Edit className="text-white" size={36} />
@@ -527,14 +594,16 @@ export function EventView() {
 
           <div className="space-y-6">
             <div>
-              <InputLabel className="text-gray-700 font-semibold text-lg mb-3">Status</InputLabel>
-              <Select 
-                value={status} 
+              <InputLabel className="text-gray-700 font-semibold text-lg mb-3 ">Status</InputLabel>
+              <Select
+                value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-lg focus:border-blue-500 focus:outline-none transition-all duration-300 bg-gray-50 hover:bg-white"
+                className="w-full border-2 border-gray-200 rounded-2xl px-4 text-lg focus:border-blue-500 focus:outline-none transition-all duration-300 bg-gray-50 hover:bg-white"
               >
                 {statuses.map((s) => (
-                  <option key={s} value={s}>
+                  <option key={s} value={s}
+
+                  >
                     {s}
                   </option>
                 ))}

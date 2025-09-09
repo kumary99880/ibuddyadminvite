@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X, ChevronRight } from 'lucide-react'
+import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X, ChevronRight, Ticket } from 'lucide-react'
 import SidebarLink from './SidebarLink'
 import { Link } from 'react-router'
 import useApp from '../contexts/AppContext'
@@ -98,6 +98,21 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                                     <li><Link to="/events" className="block p-2 rounded hover:bg-base-300 transition-colors">All Events</Link></li>
                                     <li><Link to="/events/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Event Participations</Link></li>
                                     <li><Link to="/events/categories" className="block p-2 rounded hover:bg-base-300 transition-colors">Event Categories</Link></li>
+                                </ul>
+                            </details>
+                        </li>
+
+                          {/* Events Ticket */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Ticket size={18} />
+                                    <span className='flex-1'>Events Tickets</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/tickets" className="block p-2 rounded hover:bg-base-300 transition-colors">All Tickets</Link></li>
+
                                 </ul>
                             </details>
                         </li>
