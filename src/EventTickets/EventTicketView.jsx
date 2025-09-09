@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { CalendarDays, Clock, MapPin, Phone, User, Mail, Tag } from "lucide-react";
+import { CalendarDays, Clock, MapPin, Phone, User, Mail, Tag, Download } from "lucide-react";
 import { useParams } from "react-router";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -34,6 +34,43 @@ export default function EventTicketView() {
         }
     };
 
+
+    const handleDownload = async () => {
+  const downloadTickets = window.confirm("Are you sure you want to download Tickets?");
+  if (!downloadTickets) return;
+
+  try {
+    const response = await axios.get(
+      `${import.meta.env.VITE_BASE_URL}/admin/tickets-download`,
+      {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("token"),
+        },
+        responseType: "blob", // ✅ important for Excel file
+      }
+    );
+
+    // Create a blob link for download
+    const url = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "event_tickets.xlsx"); // ✅ filename
+    document.body.appendChild(link);
+    link.click();
+
+    // Cleanup
+    link.remove();
+    window.URL.revokeObjectURL(url);
+
+    toast.success("Tickets downloaded successfully ✅");
+  } catch (error) {
+    console.error("Error downloading tickets:", error);
+    const data = error.response?.data;
+    toast.error(data?.message || "Something went wrong");
+  }
+};
+
+
     useEffect(() => {
         getViewTickets();
     }, []);
@@ -53,14 +90,24 @@ export default function EventTicketView() {
             {/* Header */}
             <div className="p-6 border-b flex justify-between items-center">
                 <h1 className="text-2xl font-bold text-gray-800">{event.title}</h1>
-                <span
-                    className={`px-4 py-1 text-sm font-semibold rounded-full
+                <div className="flex gap-4">
+                    <span
+                        className={`px-4 py-1 text-sm font-semibold rounded-full
         ${ticket.status === "confirmed" ? "bg-green-100 text-green-700" :
-                            ticket.status === "pending" ? "bg-yellow-100 text-yellow-700" :
-                                "bg-red-100 text-red-700"}`}
-                >
-                    {ticket.status}
-                </span>
+                                ticket.status === "pending" ? "bg-yellow-100 text-yellow-700" :
+                                    "bg-red-100 text-red-700"}`}
+                    >
+                        {ticket.status}
+                    </span>
+
+                    <button
+                        onClick={handleDownload}
+                        className="btn btn-outline btn-sm flex items-center gap-2"
+                    >
+                        <Download size={16} /> Download
+                    </button>
+                </div>
+
             </div>
 
             {/* Event Info */}
@@ -105,7 +152,7 @@ export default function EventTicketView() {
                     <p><span className="font-semibold">Quantity:</span> {ticket.quantity}</p>
                     <p><span className="font-semibold">Price:</span> ₹{ticket.price}</p>
                     <p><span className="font-semibold">Capacity:</span> {variant.capacity}</p>
-                    
+
                 </div>
             </div>
 
