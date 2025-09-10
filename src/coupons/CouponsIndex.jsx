@@ -40,18 +40,18 @@ export default function CouponsIndex() {
     <div>
       <div className="bg-white shadow-sm sm:rounded-lg mt-3">
         <div className="w-full overflow-x-auto">
-          <table className="w-full">
-            <thead>
+            <table className="table table-zebra">
+                        <thead className="bg-primary text-white">
               <tr>
-                <TableHead>Code</TableHead>
-                <TableHead>Discount</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Min Amount</TableHead>
-                <TableHead>Max Discount</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Expiry</TableHead>
-                <TableHead>Created At</TableHead>
-                <TableHead>Action</TableHead>
+                <TableHead className='text-white'>Code</TableHead>
+                <TableHead className='text-white'>Discount</TableHead>
+                <TableHead className='text-white'>Type</TableHead>
+                <TableHead className='text-white'>Min Amount</TableHead>
+                <TableHead className='text-white'>Max Discount</TableHead>
+                <TableHead className='text-white'>Status</TableHead>
+                <TableHead className='text-white'>Expiry</TableHead>
+                <TableHead className='text-white'>Created At</TableHead>
+                <TableHead className='text-white'>Action</TableHead>
               </tr>
             </thead>
             <tbody>

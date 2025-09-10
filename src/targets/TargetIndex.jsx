@@ -8,6 +8,7 @@ import CreateTargetForm from './components/CreateTargetForm'
 import PrimaryButton from '../components/PrimaryButton'
 import { Edit, Edit2, Trash } from 'lucide-react'
 import TargetRow from './components/TargetRow'
+import Pagination from '../components/Pagination'
 
 export default function TargetIndex() {
 
@@ -53,15 +54,15 @@ export default function TargetIndex() {
                 >Create new</PrimaryButton>
             </div>
             <div className='bg-white rounded'>
-                <table className='w-full'>
-                    <thead>
+               <table className="table table-zebra">
+                        <thead className="bg-primary text-white">
                         <tr>
-                            <TableHead>Title</TableHead>
-                            <TableHead>Type</TableHead>
-                            <TableHead>Target</TableHead>
-                            <TableHead>iCoins</TableHead>
-                            <TableHead>Created At</TableHead>
-                            <TableHead>Actions</TableHead>
+                            <TableHead className='text-white'>Title</TableHead>
+                            <TableHead className='text-white'>Type</TableHead>
+                            <TableHead className='text-white'>Target</TableHead>
+                            <TableHead className='text-white'>iCoins</TableHead>
+                            <TableHead className='text-white'>Created At</TableHead>
+                            <TableHead className='text-white'>Actions</TableHead>
 
                         </tr>
                     </thead>
@@ -72,7 +73,10 @@ export default function TargetIndex() {
                                 return (
                                    <TargetRow onChange={()=>{
                                     getTargets()
-                                   }} target={target} key={target._id} />
+                                    setShowCreateModal(true)
+                                   }} target={target} key={target._id} 
+                                   
+                                   />
                                 )
                             })
                         }
@@ -107,6 +111,8 @@ export default function TargetIndex() {
                     </div>
                 </Modal>
             </div>
+
+           
         </div>
     )
 }

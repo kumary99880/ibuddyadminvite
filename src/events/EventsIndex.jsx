@@ -18,6 +18,7 @@ export default function EventsIndex() {
   const navigate = useNavigate()
 
   const [searchParmas, setSearchParmas] = useSearchParams()
+  
   const getEvents = async (page) => {
     try {
       setLoading(true)
@@ -60,14 +61,8 @@ export default function EventsIndex() {
             <TableHead className='font-semibold text-white'>#</TableHead>
             <TableHead className='font-semibold text-white'>Title</TableHead>
             <TableHead className='font-semibold text-white'>User</TableHead>
-
             <TableHead className='font-semibold text-white'>Created At</TableHead>
-
             <TableHead className='font-semibold text-white'>No of interests</TableHead>
-
-
-
-
             <TableHead className='font-semibold text-white'>Status</TableHead>
             <TableHead className='font-semibold text-white'>Action</TableHead>
           </tr>

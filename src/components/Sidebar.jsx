@@ -215,7 +215,7 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                                 </summary>
                                 <ul className="ml-8 mt-2 space-y-1">
                                     <li><Link to="/targets" className="block p-2 rounded hover:bg-base-300 transition-colors">Targets</Link></li>
-                                    <li><Link to="/tasks/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Create new task</Link></li>
+                                  
                                 </ul>
                             </details>
                         </li>

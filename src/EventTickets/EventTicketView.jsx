@@ -35,40 +35,7 @@ export default function EventTicketView() {
     };
 
 
-    const handleDownload = async () => {
-  const downloadTickets = window.confirm("Are you sure you want to download Tickets?");
-  if (!downloadTickets) return;
 
-  try {
-    const response = await axios.get(
-      `${import.meta.env.VITE_BASE_URL}/admin/tickets-download`,
-      {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
-        },
-        responseType: "blob", // ✅ important for Excel file
-      }
-    );
-
-    // Create a blob link for download
-    const url = window.URL.createObjectURL(new Blob([response.data]));
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", "event_tickets.xlsx"); // ✅ filename
-    document.body.appendChild(link);
-    link.click();
-
-    // Cleanup
-    link.remove();
-    window.URL.revokeObjectURL(url);
-
-    toast.success("Tickets downloaded successfully ✅");
-  } catch (error) {
-    console.error("Error downloading tickets:", error);
-    const data = error.response?.data;
-    toast.error(data?.message || "Something went wrong");
-  }
-};
 
 
     useEffect(() => {
@@ -100,12 +67,6 @@ export default function EventTicketView() {
                         {ticket.status}
                     </span>
 
-                    <button
-                        onClick={handleDownload}
-                        className="btn btn-outline btn-sm flex items-center gap-2"
-                    >
-                        <Download size={16} /> Download
-                    </button>
                 </div>
 
             </div>
