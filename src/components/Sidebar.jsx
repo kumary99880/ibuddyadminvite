@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X, ChevronRight } from 'lucide-react'
+import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X, ChevronRight, Ticket } from 'lucide-react'
 import SidebarLink from './SidebarLink'
 import { Link } from 'react-router'
 import useApp from '../contexts/AppContext'
@@ -102,6 +102,21 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                             </details>
                         </li>
 
+                          {/* Events Ticket */}
+                        <li>
+                            <details className="group">
+                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
+                                    <Ticket size={18} />
+                                    <span className='flex-1'>Events Tickets</span>
+                                    
+                                </summary>
+                                <ul className="ml-8 mt-2 space-y-1">
+                                    <li><Link to="/tickets" className="block p-2 rounded hover:bg-base-300 transition-colors">All Tickets</Link></li>
+
+                                </ul>
+                            </details>
+                        </li>
+
 
 
                           <li>
@@ -119,20 +134,22 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                         </li>
 
                         {/* Shops */}
-                        <li>
+
+                        {/* <li>
                             <Link to="/shops" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
                                 <ShoppingBag size={18} />
                                 <span>Shops</span>
                             </Link>
-                        </li>
+                        </li> */}
 
                         {/* Download Link Clicks */}
-                        <li>
+                        
+                        {/* <li>
                             <Link to="/link-clicks" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
                                 <Download size={18} />
                                 <span>Download Link Clicks</span>
                             </Link>
-                        </li>
+                        </li> */}
 
                         {/* Transactions */}
                         <li>

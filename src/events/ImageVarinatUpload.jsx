@@ -4,7 +4,7 @@ import axios from "axios";
 import { X } from "lucide-react";
 import { toast } from "react-toastify";
 
-export default function ImageVariantUpload({ variantId,fetchImages }) {
+export default function ImageVariantUpload({ variantId,getViewEvent }) {
     const [preview, setPreview] = useState([]);
     const [files, setFiles] = useState([]);
 
@@ -47,7 +47,7 @@ export default function ImageVariantUpload({ variantId,fetchImages }) {
             toast.success("Upload successful!");
            setPreview([]);
 
-            fetchImages();
+            getViewEvent();
             console.log(res.data);
         } catch (err) {
             console.error(err);

@@ -45,29 +45,31 @@ export default function EventsIndex() {
     <div className='bg-white rounded'>
 
       <div className='justify-end flex p-2'>
-        <PrimaryButton
+   
+        <button
+          className='btn btn-primary'
           onClick={() => {
-           navigate('/events/create')
+            navigate('/events/create')
           }
           }
-        >Create new</PrimaryButton>
+        >+ Create new Event</button>
       </div>
-      <table>
-        <thead>
+      <table className="table table-zebra">
+        <thead className="bg-primary text-primary-content ">
           <tr>
-            <TableHead>#</TableHead>
-            <TableHead>Title</TableHead>
-            <TableHead>User</TableHead>
+            <TableHead className='font-semibold text-white'>#</TableHead>
+            <TableHead className='font-semibold text-white'>Title</TableHead>
+            <TableHead className='font-semibold text-white'>User</TableHead>
 
-            <TableHead>Created At</TableHead>
+            <TableHead className='font-semibold text-white'>Created At</TableHead>
 
-            <TableHead>No of interests</TableHead>
-
-
+            <TableHead className='font-semibold text-white'>No of interests</TableHead>
 
 
-            <TableHead>Status</TableHead>
-            <TableHead>Action</TableHead>
+
+
+            <TableHead className='font-semibold text-white'>Status</TableHead>
+            <TableHead className='font-semibold text-white'>Action</TableHead>
           </tr>
         </thead>
 
@@ -121,22 +123,23 @@ export default function EventsIndex() {
 
                     <Link
                       to={`/events/${item._id}`}
-                      className=' hover:text-[#CE0058]'
+                     className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
                     >
                       <Eye size={15}></Eye>
                     </Link>
 
-                        <span
-                            title="Edit"
-                            className="inline-block   cursor-pointer hover:text-[#CE0058] cursor-pointer"
-                            onClick={() => navigate(`/events/${item._id}/edit`)}
-                        >
-                            <SquarePen size={15} />
-                        </span>
+                    <span
+                      title="Edit"
+                       className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
+                      // className="inline-block   cursor-pointer hover:text-[#CE0058] cursor-pointer"
+                      onClick={() => navigate(`/events/${item._id}/edit`)}
+                    >
+                      <SquarePen size={15} />
+                    </span>
 
                   </div>
 
-                    
+
 
                 </TableCell>
               </tr>
@@ -146,7 +149,7 @@ export default function EventsIndex() {
       </table>
 
 
-   
+
     </div>
   )
 }

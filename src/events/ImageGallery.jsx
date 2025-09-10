@@ -3,10 +3,10 @@ import axios from "axios";
 import { X, Pencil } from "lucide-react";
 import { toast } from "react-toastify";
 
-export default function ImageGallery({images,setImages,fetchImages}) {
+export default function ImageGallery({images,setImages,getViewEvent}) {
     
 
-  
+
 
     // ✅ DELETE single image
     const handleDeleteLocal = async (docId, imgUrl) => {
@@ -65,7 +65,7 @@ export default function ImageGallery({images,setImages,fetchImages}) {
                 )
             );
             toast.success('image update is sucessfully')
-            fetchImages()
+            getViewEvent()
         } catch (err) {
             console.error(err);
         toast.err("Failed to replace image");
@@ -79,7 +79,7 @@ export default function ImageGallery({images,setImages,fetchImages}) {
                 <p className="text-gray-500">No images found.</p>
             ) : (
                 <div className="space-y-6">
-                    {images.map((doc) => (
+                    {images?.map((doc) => (
                         <div key={doc._id}>
                            
                             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 md:grid-cols-10 gap-2">
