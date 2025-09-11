@@ -15,6 +15,7 @@ import { useNavigate, Link, useSearchParams } from "react-router";
 import Modal from "../components/Modal";
 import CreateEventTicket from "../events/components/CreateEventTricket";
 import { useForm } from "react-hook-form";
+import Pagination from "../components/Pagination";
 
 const statuses = ["all", "pending", "confirmed", "cancelled"];
 
@@ -60,18 +61,21 @@ function EventTicketIndex() {
                 }
             );
 
-            setEventTicket(res.data.data.tickets.docs);
+
+            setEventTicket(res.data.data.tickets);
         } catch (err) {
             console.error("Error fetching tickets", err);
         }
     };
 
-    // ✅ Call API whenever filters change
     useEffect(() => {
         fetchTickets();
     }, [searchParams]);
 
-    
+
+    //   console.log("jhjkl;",eventTicket)
+
+
     const onSubmit = (data) => {
         setSearchParams({
             page: 1,
@@ -83,54 +87,54 @@ function EventTicketIndex() {
 
 
 
- 
+
 
     const handleDownload = async () => {
-    const downloadTickets = window.confirm("Are you sure you want to download Tickets?");
-    if (!downloadTickets) return;
+        const downloadTickets = window.confirm("Are you sure you want to download Tickets?");
+        if (!downloadTickets) return;
 
-    try {
-        // ✅ Get filters from searchParams
-        const name = searchParams.get("name") || "";
-        const phone = searchParams.get("phone") || "";
-        const status = searchParams.get("status") || "";
+        try {
+            // ✅ Get filters from searchParams
+            const name = searchParams.get("name") || "";
+            const phone = searchParams.get("phone") || "";
+            const status = searchParams.get("status") || "";
 
-        // ✅ build query (skip page to download ALL filtered tickets)
-        const queryParams = new URLSearchParams({
-            name,
-            phone,
-            status,
-        });
+            // ✅ build query (skip page to download ALL filtered tickets)
+            const queryParams = new URLSearchParams({
+                name,
+                phone,
+                status,
+            });
 
-        const response = await axios.get(
-            `${import.meta.env.VITE_BASE_URL}/admin/tickets-download?${queryParams.toString()}`,
-            {
-                headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token"),
-                },
-                responseType: "blob",
-            }
-        );
+            const response = await axios.get(
+                `${import.meta.env.VITE_BASE_URL}/admin/tickets-download?${queryParams.toString()}`,
+                {
+                    headers: {
+                        Authorization: "Bearer " + localStorage.getItem("token"),
+                    },
+                    responseType: "blob",
+                }
+            );
 
-        // ✅ Create download link
-        const url = window.URL.createObjectURL(new Blob([response.data]));
-        const link = document.createElement("a");
-        link.href = url;
-        link.setAttribute("download", "event_tickets.xlsx");
-        document.body.appendChild(link);
-        link.click();
+            // ✅ Create download link
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", "event_tickets.xlsx");
+            document.body.appendChild(link);
+            link.click();
 
-        // ✅ Cleanup
-        link.remove();
-        window.URL.revokeObjectURL(url);
+            // ✅ Cleanup
+            link.remove();
+            window.URL.revokeObjectURL(url);
 
-        toast.success("Tickets downloaded successfully ✅");
-    } catch (error) {
-        console.error("Error downloading tickets:", error);
-        const data = error.response?.data;
-        toast.error(data?.message || "Something went wrong");
-    }
-};
+            toast.success("Tickets downloaded successfully ✅");
+        } catch (error) {
+            console.error("Error downloading tickets:", error);
+            const data = error.response?.data;
+            toast.error(data?.message || "Something went wrong");
+        }
+    };
 
     return (
         <>
@@ -138,13 +142,13 @@ function EventTicketIndex() {
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
                     <Ticket className="text-primary" size={32} />
-                    Events Tickets 
+                    Events Tickets
                 </h1>
 
 
                 <button
                     onClick={handleDownload}
-                    className="btn btn-outline btn-sm"
+                    className="btn btn-outline btn-sm bg-primary text-white cursor-pointer"
                 >
                     <Download size={16} /> Download
                 </button>
@@ -219,7 +223,7 @@ function EventTicketIndex() {
 
             {/* Table */}
             <div className="bg-white rounded mt-6">
-                <div className="overflow-x-auto rounded-xl shadow h-[530px]">
+                <div className="overflow-x-auto  shadow ">
                     <table className="table table-zebra">
                         <thead className="bg-primary text-white">
                             <tr>
@@ -237,56 +241,70 @@ function EventTicketIndex() {
                         </thead>
 
                         <tbody>
-                            {eventTicket?.map((item, index) => (
-                                <tr key={item._id}>
-                                    <TableCell>{index + 1}</TableCell>
-                                    <TableCell>
-                                        <div>
-                                            <h4 className="font-semibold text-sm max-w-[160px] truncate">
-                                                {item.event_id?.title || "N/A"}
-                                            </h4>
-                                            <div className="text-sm">
-                                                {item.event_ticket_variant?.title}
+                            {eventTicket?.docs?.length > 0 ? (
+                                eventTicket.docs.map((item, index) => (
+                                    <tr key={item._id}>
+                                        <TableCell>{index + 1}</TableCell>
+                                        <TableCell>
+                                            <div>
+                                                <h4 className="font-semibold text-sm max-w-[160px] truncate">
+                                                    {item.event_id?.title || "N/A"}
+                                                </h4>
+                                                <div className="text-sm">
+                                                    {item.event_ticket_variant?.title}
+                                                </div>
                                             </div>
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>{item.user_id?.name}</TableCell>
-                                    <TableCell>{item.name}</TableCell>
-                                    <TableCell>{item.email}</TableCell>
-                                    <TableCell>{item.phone}</TableCell>
-                                    <TableCell>{item.total_price}</TableCell>
-                                    <TableCell>
-                                        <div className="flex justify-start">
-                                            {item.status === "pending" ? (
-                                                <div className="bg-amber-600 text-white text-xs px-2 py-1 rounded-2xl uppercase">
-                                                    {item.status}
-                                                </div>
-                                            ) : item.status === "confirmed" ? (
-                                                <div className="bg-sky-700 text-white text-xs px-2 py-1 rounded-2xl uppercase">
-                                                    {item.status}
-                                                </div>
-                                            ) : (
-                                                <div className="bg-red-700 text-white text-xs px-2 py-1 rounded-2xl uppercase">
-                                                    {item.status}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>
-                                        {new Date(item.createdAt).toLocaleString()}
-                                    </TableCell>
-                                    <TableCell>
-                                        <Link
-                                            to={`/tickets/${item._id}`}
-                                            className="btn btn-ghost btn-sm text-info"
-                                        >
-                                            <Eye size={15} />
-                                        </Link>
-                                    </TableCell>
+                                        </TableCell>
+                                        <TableCell>{item.user_id?.name}</TableCell>
+                                        <TableCell>{item.name}</TableCell>
+                                        <TableCell>{item.email}</TableCell>
+                                        <TableCell>{item.phone}</TableCell>
+                                        <TableCell>{item.total_price}</TableCell>
+                                        <TableCell>
+                                            <div className="flex justify-start">
+                                                {item.status === "pending" ? (
+                                                    <div className="bg-amber-600 text-white text-xs px-2 py-1 rounded-2xl uppercase">
+                                                        {item.status}
+                                                    </div>
+                                                ) : item.status === "confirmed" ? (
+                                                    <div className="bg-sky-700 text-white text-xs px-2 py-1 rounded-2xl uppercase">
+                                                        {item.status}
+                                                    </div>
+                                                ) : (
+                                                    <div className="bg-red-700 text-white text-xs px-2 py-1 rounded-2xl uppercase">
+                                                        {item.status}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </TableCell>
+                                        <TableCell>
+                                            {new Date(item.createdAt).toLocaleString()}
+                                        </TableCell>
+                                        <TableCell>
+                                            <Link
+                                                to={`/tickets/${item._id}`}
+                                                className="btn btn-ghost btn-sm text-info cursor-pointer"
+                                            >
+                                                <Eye size={15} />
+                                            </Link>
+                                        </TableCell>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan="11" className="text-center py-4 text-gray-500">
+                                        No tickets found
+                                    </td>
                                 </tr>
-                            ))}
+                            )}
                         </tbody>
+
                     </table>
+                </div>
+
+
+                <div className="px-4">
+                    <Pagination data={eventTicket} />
                 </div>
 
                 {/* Modal */}

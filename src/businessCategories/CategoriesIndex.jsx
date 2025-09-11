@@ -77,14 +77,18 @@ export default function CategoriesIndex() {
     return (
         <div className="bg-white p-4">
             <div className="flex justify-end mb-4">
-                <PrimaryButton onClick={() => setShowCreateModal(true)}>Create new category</PrimaryButton>
+                <PrimaryButton
+                className='bg-primary hover:bg-primary'
+                 onClick={() => setShowCreateModal(true)}>Create new category
+                 </PrimaryButton>
+
             </div>
             <table className="w-full">
-                <thead>
+                <thead className='bg-primary'>
                     <tr>
-                        <TableHead>#</TableHead>
-                        <TableHead>Title</TableHead>
-                        <TableHead>Actions</TableHead>
+                        <TableHead className='text-white'>#</TableHead>
+                        <TableHead className='text-white'>Title</TableHead>
+                        <TableHead className='text-white'>Actions</TableHead>
                     </tr>
                 </thead>
                 <tbody>
@@ -97,15 +101,17 @@ export default function CategoriesIndex() {
             </table>
 
             <Modal show={showCreateModal} onClose={() => setShowCreateModal(false)}>
-                <div className="bg-white p-4">
-                    <h3 className="font-semibold">Create new category</h3>
+                <div className="bg-white p-8">
+                    <h3 className="font-bold text-xl ">Create new category</h3>
                     <form className="mt-3" onSubmit={handleSubmit(onSubmit)}>
                         <div className="mb-3">
                             <InputLabel>Title</InputLabel>
                             <TextBox type="text" placeholder="Category Title" className="w-full border rounded p-2" {...register('title', { required: 'Title is required' })} />
                             {errors.title && <div className="text-red-500">{errors.title.message}</div>}
                         </div>
-                        <PrimaryButton type="submit" disabled={isSubmitting}>Create</PrimaryButton>
+                        <PrimaryButton
+                        className='bg-primary hover:bg-primary'
+                         type="submit" disabled={isSubmitting}>Create</PrimaryButton>
                     </form>
                 </div>
             </Modal>

@@ -27,14 +27,14 @@ export default function NotificationsIndex() {
     }, [searchParams])
     return (
         <div className='rounded bg-white'>
-            <table className='w-full'>
-                <thead>
+            <table className='w-full '>
+                <thead className='bg-primary'>
                     <tr>
-                        <TableHead>Title</TableHead>
-                        <TableHead>Body</TableHead>
-                        <TableHead>Image</TableHead>
+                        <TableHead className='text-white'>Title</TableHead>
+                        <TableHead className='text-white'>Body</TableHead>
+                        <TableHead className='text-white'>Image</TableHead>
 
-                        <TableHead>Date & Time</TableHead>
+                        <TableHead className='text-white'>Date & Time</TableHead>
                     </tr>
                 </thead>
                 <tbody>

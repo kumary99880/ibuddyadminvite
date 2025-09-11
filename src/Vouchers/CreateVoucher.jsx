@@ -308,7 +308,7 @@ export default function CreateVoucher() {
 
                     <PrimaryButton
                         disabled={isSubmitting}
-                        className=' mt-3'
+                        className=' mt-3 bg-primary cursor-pointer hover:bg-primary'
                         type='submit'
 
                     >

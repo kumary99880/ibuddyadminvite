@@ -101,7 +101,9 @@ export default function EditCoupon() {
           {errors.expiry_date && <InputError message={errors.expiry_date.message} />}
         </div>
 
-        <PrimaryButton disabled={isSubmitting} type="submit">Update Coupon</PrimaryButton>
+        <PrimaryButton
+        className='bg-primary hover:bg-primary'
+         disabled={isSubmitting} type="submit">Update Coupon</PrimaryButton>
       </form>
     </div>
   )

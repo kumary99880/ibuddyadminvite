@@ -68,7 +68,9 @@ export default function EventCategories() {
     <div className='bg-white'>
 
         <div className='pt-3  px-4 flex justify-end'>
-            <PrimaryButton onClick={()=>{
+            <PrimaryButton
+            className='bg-primary hover:bg-primary'
+             onClick={()=>{
                 setShowCreateModal(true)
             }}>Create new category</PrimaryButton>
         </div>

@@ -33,7 +33,7 @@ export default function EventsIndex() {
         setEvents(jsonRes.data)
       }
     } catch (error) {
-      console.error(error)
+      console.error(error) 
     }
   }
 
@@ -118,6 +118,7 @@ export default function EventsIndex() {
 
                     <Link
                       to={`/events/${item._id}`}
+                       title="View"
                      className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
                     >
                       <Eye size={15}></Eye>
@@ -125,8 +126,8 @@ export default function EventsIndex() {
 
                     <span
                       title="Edit"
-                       className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
-                      // className="inline-block   cursor-pointer hover:text-[#CE0058] cursor-pointer"
+                       className="btn btn-ghost btn-sm text-info hover:bg-warning hover:text-warning-content"
+               
                       onClick={() => navigate(`/events/${item._id}/edit`)}
                     >
                       <SquarePen size={15} />

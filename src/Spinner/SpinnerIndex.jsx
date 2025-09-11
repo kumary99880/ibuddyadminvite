@@ -237,7 +237,7 @@ export default function SpinnerIndex() {
       <Modal show={modal} onClose={() => setModal(false)}>
         <div className="max-w-2xl mx-auto bg-white rounded-3xl p-10 shadow-2xl">
           <div className="text-center mb-10">
-            <div className="bg-gradient-to-r from-[#CE0058] to-pink-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+            <div className="bg-gradient-to-r from-primary to-primary w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
               <Edit className="text-white" size={36} />
             </div>
             <h2 className="text-4xl font-bold text-gray-800 mb-3">
@@ -265,7 +265,7 @@ export default function SpinnerIndex() {
             <PrimaryButton
               disabled={isSubmitting}
               type="submit"
-              className="w-full"
+              className="w-full bg-primary"
             >
               {isSubmitting
                 ? editingSpinner

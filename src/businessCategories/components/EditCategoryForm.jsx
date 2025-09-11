@@ -6,7 +6,7 @@ import PrimaryButton from '../../components/PrimaryButton'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 
-export default function EditCategoryForm({ category, onEdit }) {
+export default function  EditCategoryForm({ category, onEdit }) {
   const { register, handleSubmit,  formState: { errors, isSubmitting } } = useForm({
     defaultValues: { title: category?.title || '' }
   })

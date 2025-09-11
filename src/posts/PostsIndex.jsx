@@ -1,20 +1,27 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { 
-  Eye, 
-  Image, 
-  Heart, 
-  ThumbsDown, 
-  User, 
-  Trophy, 
-  TrendingUp, 
-  Calendar,
-  ExternalLink,
-  Activity,
-  MessageCircle
+import {
+    Eye,
+    Image,
+    Heart,
+    ThumbsDown,
+    User,
+    Trophy,
+    TrendingUp,
+    Calendar,
+    ExternalLink,
+    Activity,
+    MessageCircle,
+    Search,
+    Filter
 } from 'lucide-react'
 import Pagination from '../components/Pagination'
+import { useForm } from 'react-hook-form'
+
+
+
+
 
 export default function PostsIndex() {
 
@@ -24,11 +31,22 @@ export default function PostsIndex() {
 
     const [searchParams, setSearchParams] = useSearchParams()
 
+
+
+    const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
+        defaultValues: {
+            period: 'All',
+            from: '',
+            to: '',
+
+        }
+    })
+
     const getPosts = async (page) => {
         try {
             setLoading(true)
-            var url= `${import.meta.env.VITE_BASE_URL}/admin/posts?page=${page}`
-            url+='&'+searchParams.toString()
+            var url = `${import.meta.env.VITE_BASE_URL}/admin/posts?page=${page}`
+            url += '&' + searchParams.toString()
             const res = await axios.get(url, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -47,6 +65,21 @@ export default function PostsIndex() {
     useEffect(() => {
         getPosts(searchParams.get('page') || 1)
     }, [searchParams])
+
+
+
+    const onSubmit = async (data) => {
+        alert(data.search)
+        searchParams.set('page', 1)
+        searchParams.set('period', data.period)
+    
+        searchParams.set('from', data.from)
+        searchParams.set('to', data.to)
+        searchParams.set('search', data.search)
+
+
+        setSearchParams(searchParams)
+    }
 
     return (
         <div className="p-6 space-y-6 bg-base-100 min-h-screen">
@@ -67,6 +100,83 @@ export default function PostsIndex() {
                         <div className="stat-title">Total Posts</div>
                         <div className="stat-value text-primary">{posts?.totalDocs || 0}</div>
                     </div>
+                </div>
+            </div>
+
+
+            {/* Filters Card */}
+            <div className="card bg-base-200">
+                <div className="card-body">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className='flex gap-4 items-center'>
+                            <Filter className="text-primary" size={20} />
+                            <h2 className="card-title">Filter Users</h2>
+                        </div>
+
+
+
+                    </div>
+
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {/* Date Period */}
+                            <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Calendar size={16} />
+                                        Date Period
+                                    </span>
+                                </label>
+                                <select className="select select-bordered w-full" {...register('period')}>
+                                    <option value="All">All Time</option>
+                                    <option value="Today">Today</option>
+                                    <option value="Custom">Custom Range</option>
+                                </select>
+
+                                {watch('period') === 'Custom' && (
+                                    <div className="grid grid-cols-2 gap-2 mt-3">
+                                        <div className="form-control">
+                                            <label className="label">
+                                                <span className="label-text text-sm">From</span>
+                                            </label>
+                                            <input type="date" className="input input-bordered input-sm" {...register('from')} />
+                                        </div>
+                                        <div className="form-control">
+                                            <label className="label">
+                                                <span className="label-text text-sm">To</span>
+                                            </label>
+                                            <input type="date" className="input input-bordered input-sm" {...register('to')} />
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Search */}
+                            <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Search size={16} />
+                                        Search Users
+                                    </span>
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="Search with name or phone number"
+                                    className="input input-bordered w-full"
+                                    {...register('search')}
+                                />
+                            </div>
+
+
+                        </div>
+
+                        <div className="flex justify-end">
+                            <button type="submit" className="btn btn-primary">
+                                <Search size={16} />
+                                Apply Filters
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
 
@@ -120,9 +230,9 @@ export default function PostsIndex() {
                                                         <User size={16} className="text-info" />
                                                         <div>
                                                             <div className="font-medium">{item.user?.name}</div>
-                                                            <Link 
-                                                            to={`/users/${item.user?._id}`}
-                                                            className="text-xs text-base-content/70">@{item.user?.username}</Link>
+                                                            <Link
+                                                                to={`/users/${item.user?._id}`}
+                                                                className="text-xs text-base-content/70">@{item.user?.username}</Link>
                                                         </div>
                                                     </div>
                                                 </td>
@@ -132,7 +242,7 @@ export default function PostsIndex() {
                                                     {item.contest ? (
                                                         <div className="flex items-center gap-2">
                                                             <Trophy size={16} className="text-warning" />
-                                                            <Link 
+                                                            <Link
                                                                 to={`/contests/${item.contest._id}`}
                                                                 className="link link-warning text-sm flex items-center gap-1"
                                                             >
@@ -160,7 +270,7 @@ export default function PostsIndex() {
                                                         </div>
                                                         <div className="flex items-center gap-2">
                                                             <Activity size={12} className="text-blue-500" />
-                                                            <Link 
+                                                            <Link
                                                                 to={`/admin/posts/likes/${item._id}`}
                                                                 className="link link-info text-xs"
                                                             >
@@ -210,7 +320,7 @@ export default function PostsIndex() {
 
                                                 {/* Actions */}
                                                 <td>
-                                                    <Link 
+                                                    <Link
                                                         to={`/posts/${item._id}`}
                                                         className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
                                                     >

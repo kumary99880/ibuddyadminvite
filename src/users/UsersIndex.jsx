@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { User, Search, Calendar, Filter, Users, Activity, MapPin, ExternalLink, Eye, ArrowUpDown } from 'lucide-react'
+import { User, Search, Calendar, Filter, Users, Activity, MapPin, ExternalLink, Eye, ArrowUpDown, Download } from 'lucide-react'
 import axios from 'axios'
 import Pagination from '../components/Pagination'
 import { useSearchParams, Link } from 'react-router'
@@ -20,8 +20,8 @@ export default function UsersIndex() {
   const getUsers = async () => {
     try {
       setLoading(true)
-      var url=import.meta.env.VITE_BASE_URL+'/admin/users'
-      url+='?'+searchParams.toString()
+      var url = import.meta.env.VITE_BASE_URL + '/admin/users'
+      url += '?' + searchParams.toString()
       const response = await axios.get(url, {
         headers: {
           Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -38,12 +38,12 @@ export default function UsersIndex() {
     }
   }
 
-  useEffect(() => { 
+  useEffect(() => {
     getUsers()
-   }, [searchParams])
+  }, [searchParams])
 
 
-  const { register, handleSubmit, watch, setValue,  formState: { errors } } = useForm({
+  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
     defaultValues: {
       period: 'All',
       from: '',
@@ -54,13 +54,72 @@ export default function UsersIndex() {
   })
 
 
-  const onSubmit=async (data)=>{
-    searchParams.set('page',1)
-    searchParams.set('period',data.period)
-    searchParams.set('from',data.from)
-    searchParams.set('to',data.to)
-    searchParams.set('q',data.q)
-    
+  const handleDownload = async () => {
+    const confirmDownload = window.confirm("Are you sure you want to download Users?");
+    if (!confirmDownload) return;
+
+    try {
+        // ✅ Get filters from URL
+        const period = searchParams.get("period") || "All";
+        const from = searchParams.get("from") || "";
+        const to = searchParams.get("to") || "";
+        const q = searchParams.get("q") || ""; 
+        const sortBy = searchParams.get("sortBy") || "";
+        const sortOrder = searchParams.get("sortOrder") || "";
+
+        // ✅ Build query
+        const queryParams = new URLSearchParams();
+        if (period && period !== "All") queryParams.append("period", period);
+        if (from) queryParams.append("from", from);
+        if (to) queryParams.append("to", to);
+        if (q) queryParams.append("q", q);
+        if (sortBy) queryParams.append("sortBy", sortBy);
+        if (sortOrder) queryParams.append("sortOrder", sortOrder);
+
+        // ✅ API call
+        const response = await axios.get(
+            `${import.meta.env.VITE_BASE_URL}/admin/download-users?${queryParams.toString()}`,
+            {
+                headers: { Authorization: "Bearer " + localStorage.getItem("token") },
+                responseType: "blob", // important for excel
+            }
+        );
+
+        // ✅ Handle JSON error disguised as blob
+        const contentType = response.headers["content-type"];
+        if (contentType && contentType.includes("application/json")) {
+            const text = await response.data.text();
+            const errorJson = JSON.parse(text);
+            toast.error(errorJson.message || "Download failed");
+            return;
+        }
+
+        // ✅ Trigger file download
+        const url = window.URL.createObjectURL(new Blob([response.data]));
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute("download", "users.xlsx");
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.URL.revokeObjectURL(url);
+
+        toast.success("Users downloaded successfully ✅");
+    } catch (error) {
+        console.error("Error downloading users:", error);
+        toast.error(error.response?.data?.message || "Something went wrong");
+    }
+};
+
+
+
+  const onSubmit = async (data) => {
+    searchParams.set('page', 1)
+    searchParams.set('period', data.period)
+    searchParams.set('from', data.from)
+    searchParams.set('to', data.to)
+    searchParams.set('q', data.q)
+
     if (data.sortBy) {
       const [field, order] = data.sortBy.split('-')
       searchParams.set('sortBy', field)
@@ -82,25 +141,43 @@ export default function UsersIndex() {
           </h1>
           <p className="text-base-content/70 mt-1">Manage and monitor user accounts</p>
         </div>
-        <div className="stats shadow">
-          <div className="stat">
-            <div className="stat-figure text-primary">
-              <Users size={24} />
+        <div>
+
+        </div>
+        <div className='flex  gap-4'>
+          <button
+            onClick={handleDownload}
+            className="btn btn-outline btn-sm bg-primary text-white cursor-pointer"
+          >
+            <Download size={16} /> Download
+          </button>
+
+          <div className="stats shadow">
+            <div className="stat">
+              <div className="stat-figure text-primary">
+                <Users size={24} />
+              </div>
+              <div className="stat-title">Total Users</div>
+              <div className="stat-value text-primary">{users?.totalDocs || 0}</div>
             </div>
-            <div className="stat-title">Total Users</div>
-            <div className="stat-value text-primary">{users?.totalDocs || 0}</div>
           </div>
         </div>
+
       </div>
 
       {/* Filters Card */}
       <div className="card bg-base-200">
         <div className="card-body">
-          <div className="flex items-center gap-3 mb-4">
-            <Filter className="text-primary" size={20} />
-            <h2 className="card-title">Filter Users</h2>
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className='flex gap-4 items-center'>
+              <Filter className="text-primary" size={20} />
+              <h2 className="card-title">Filter Users</h2>
+            </div>
+
+
+
           </div>
-          
+
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Date Period */}
@@ -116,7 +193,7 @@ export default function UsersIndex() {
                   <option value="Today">Today</option>
                   <option value="Custom">Custom Range</option>
                 </select>
-                
+
                 {watch('period') === 'Custom' && (
                   <div className="grid grid-cols-2 gap-2 mt-3">
                     <div className="form-control">
@@ -143,11 +220,11 @@ export default function UsersIndex() {
                     Search Users
                   </span>
                 </label>
-                <input 
-                  type="text" 
-                  placeholder="Search with name or phone number" 
-                  className="input input-bordered w-full" 
-                  {...register('q')} 
+                <input
+                  type="text"
+                  placeholder="Search with name or phone number"
+                  className="input input-bordered w-full"
+                  {...register('q')}
                 />
               </div>
 
@@ -172,7 +249,7 @@ export default function UsersIndex() {
                 </select>
               </div>
             </div>
-            
+
             <div className="flex justify-end">
               <button type="submit" className="btn btn-primary">
                 <Search size={16} />
@@ -267,7 +344,7 @@ export default function UsersIndex() {
                             {item.login_activity?.ip_address && (
                               <div className="flex items-center gap-1">
                                 <MapPin size={12} className="text-info" />
-                                <a 
+                                <a
                                   href={`https://whatismyipaddress.com/ip/${item.login_activity.ip_address}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
@@ -284,13 +361,13 @@ export default function UsersIndex() {
                         {/* Joined Date */}
                         <td>
                           <div className="text-sm">
-                           {item.createdAt}
+                            {item.createdAt}
                           </div>
                         </td>
 
                         {/* Actions */}
                         <td>
-                          <Link 
+                          <Link
                             to={`/users/${item.id || item._id}`}
                             className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
                           >

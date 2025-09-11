@@ -165,7 +165,7 @@ export default function CreateContest() {
 
 
 
-                <PrimaryButton type="submit" className='mt-4 mb-4 px-8 flex gap-1 items-center'>  Submit <ArrowRight size={18} /> </PrimaryButton>
+                <PrimaryButton type="submit" className='mt-4 bg-primary hover:bg-primary mb-4 px-8 flex gap-1 items-center'>  Submit <ArrowRight size={18} /> </PrimaryButton>
 
             </form>
 
