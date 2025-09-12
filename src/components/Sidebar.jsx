@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X, ChevronRight, Ticket } from 'lucide-react'
+import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X, ChevronRight, Ticket, TicketCheck, Proportions, ClipboardList, CreditCard } from 'lucide-react'
 import SidebarLink from './SidebarLink'
 import { Link } from 'react-router'
 import useApp from '../contexts/AppContext'
@@ -81,7 +81,8 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                         {/* Vouchers */}
                         <li>
                             <Link to="/vouchers" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <Percent size={18} />
+                                <TicketCheck size={18} />
+                                
                                 <span>Manage Vouchers</span>
                             </Link>
                         </li>
@@ -122,7 +123,8 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                           <li>
                             <details className="group">
                                 <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Menu size={18} />
+                                    <Proportions size={18} />
+                                   
                                     <span className='flex-1'>Reports</span>
                                     
                                 </summary>
@@ -144,17 +146,18 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
 
                         {/* Download Link Clicks */}
                         
-                        {/* <li>
+                        <li>
                             <Link to="/link-clicks" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
                                 <Download size={18} />
                                 <span>Download Link Clicks</span>
                             </Link>
-                        </li> */}
+                        </li>
 
                         {/* Transactions */}
                         <li>
                             <Link to="/transactions" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <List size={18} />
+                                <CreditCard size={18} />
+                               
                                 <span>Transactions</span>
                             </Link>
                         </li>
@@ -209,7 +212,8 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                         <li>
                             <details className="group">
                                 <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Percent size={18} />
+                                    <ClipboardList size={18} />
+                                
                                     <span className='flex-1'>Tasks & Missions</span>
                                     
                                 </summary>

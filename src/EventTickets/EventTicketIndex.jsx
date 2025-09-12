@@ -148,7 +148,7 @@ function EventTicketIndex() {
 
                 <button
                     onClick={handleDownload}
-                    className="btn btn-outline btn-sm bg-primary text-white cursor-pointer"
+                    className="btn  btn-primary"
                 >
                     <Download size={16} /> Download
                 </button>
@@ -263,15 +263,15 @@ function EventTicketIndex() {
                                         <TableCell>
                                             <div className="flex justify-start">
                                                 {item.status === "pending" ? (
-                                                    <div className="bg-amber-600 text-white text-xs px-2 py-1 rounded-2xl uppercase">
+                                                    <div className="bg-warning text-white text-xs px-2 py-1 rounded-lg uppercase">
                                                         {item.status}
                                                     </div>
                                                 ) : item.status === "confirmed" ? (
-                                                    <div className="bg-sky-700 text-white text-xs px-2 py-1 rounded-2xl uppercase">
+                                                    <div className="bg-sky-700 text-white text-xs px-2 py-1 rounded-lg uppercase">
                                                         {item.status}
                                                     </div>
                                                 ) : (
-                                                    <div className="bg-red-700 text-white text-xs px-2 py-1 rounded-2xl uppercase">
+                                                    <div className="bg-red-700 text-white text-xs px-2 py-1 rounded-lg uppercase">
                                                         {item.status}
                                                     </div>
                                                 )}

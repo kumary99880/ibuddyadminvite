@@ -90,7 +90,7 @@ export default function CreateTargetForm({ onCreate }) {
                 <InputError message={errors.is_brand_ambassador?.message} className="mt-2" />
             </div>
 
-            <PrimaryButton type='submit'>Create</PrimaryButton>
+            <button className='btn btn-primary' type='submit'>Create</button>
         </form>
 
     )

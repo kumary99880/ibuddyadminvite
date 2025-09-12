@@ -46,12 +46,13 @@ export default function TargetIndex() {
     return (
         <div>
             <div className='justify-end flex mb-3'>
-                <PrimaryButton
+                <button
+                className='btn btn-primary'
                     onClick={() => {
                         setShowCreateModal(true)
                     }
                     }
-                >Create new</PrimaryButton>
+                >Create new</button>
             </div>
             <div className='bg-white rounded'>
                <table className="table table-zebra">
@@ -93,7 +94,6 @@ export default function TargetIndex() {
 
 
                 <Modal
-
                     show={showCreateModal}
                     onClose={() => {
                         setShowCreateModal(false)

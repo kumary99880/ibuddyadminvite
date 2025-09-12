@@ -14,7 +14,8 @@ import {
     Activity,
     MessageCircle,
     Search,
-    Filter
+    Filter,
+    Download
 } from 'lucide-react'
 import Pagination from '../components/Pagination'
 import { useForm } from 'react-hook-form'
@@ -69,10 +70,9 @@ export default function PostsIndex() {
 
 
     const onSubmit = async (data) => {
-        alert(data.search)
+
         searchParams.set('page', 1)
         searchParams.set('period', data.period)
-    
         searchParams.set('from', data.from)
         searchParams.set('to', data.to)
         searchParams.set('search', data.search)
@@ -80,6 +80,63 @@ export default function PostsIndex() {
 
         setSearchParams(searchParams)
     }
+
+
+    const handleDownload = async () => {
+        const confirmDownload = window.confirm("Are you sure you want to download Post?");
+        if (!confirmDownload) return;
+
+        try {
+            // ✅ Get filters from URL
+            const period = searchParams.get("period") || "All";
+            const from = searchParams.get("from") || "";
+            const to = searchParams.get("to") || "";
+            const search = searchParams.get("search") || "";
+
+
+            // ✅ Build query
+            const queryParams = new URLSearchParams();
+            if (period && period !== "All") queryParams.append("period", period);
+            if (from) queryParams.append("from", from);
+            if (to) queryParams.append("to", to);
+            if (search) queryParams.append("search", search);
+
+
+            // ✅ API call
+            const response = await axios.get(
+                `${import.meta.env.VITE_BASE_URL}/admin/posts-download?${queryParams.toString()}`,
+                {
+                    headers: { Authorization: "Bearer " + localStorage.getItem("token") },
+                    responseType: "blob", // important for excel
+                }
+            );
+
+            // ✅ Handle JSON error disguised as blob
+            const contentType = response.headers["content-type"];
+            if (contentType && contentType.includes("application/json")) {
+                const text = await response.data.text();
+                const errorJson = JSON.parse(text);
+                toast.error(errorJson.message || "Download failed");
+                return;
+            }
+
+            // ✅ Trigger file download
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", "Post.xlsx");
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.URL.revokeObjectURL(url);
+
+            toast.success("Post downloaded successfully ✅");
+        } catch (error) {
+            console.error("Error downloading post:", error);
+            toast.error(error.response?.data?.message || "Something went wrong");
+        }
+    };
+
 
     return (
         <div className="p-6 space-y-6 bg-base-100 min-h-screen">
@@ -92,15 +149,27 @@ export default function PostsIndex() {
                     </h1>
                     <p className="text-base-content/70 mt-1">Monitor and manage all user posts</p>
                 </div>
-                <div className="stats shadow">
-                    <div className="stat">
-                        <div className="stat-figure text-primary">
-                            <Image size={24} />
+
+                <div className='flex gap-4'>
+                    <button
+                        onClick={handleDownload}
+
+                        className="btn  btn-primary"
+                    >
+                        <Download size={16} /> Download
+                    </button>
+
+                    <div className="stats shadow">
+                        <div className="stat">
+                            <div className="stat-figure text-primary">
+                                <Image size={24} />
+                            </div>
+                            <div className="stat-title">Total Posts</div>
+                            <div className="stat-value text-primary">{posts?.totalDocs || 0}</div>
                         </div>
-                        <div className="stat-title">Total Posts</div>
-                        <div className="stat-value text-primary">{posts?.totalDocs || 0}</div>
                     </div>
                 </div>
+
             </div>
 
 
@@ -118,7 +187,7 @@ export default function PostsIndex() {
                     </div>
 
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 ">
                             {/* Date Period */}
                             <div className="form-control">
                                 <label className="label">
@@ -156,26 +225,28 @@ export default function PostsIndex() {
                                 <label className="label">
                                     <span className="label-text font-medium flex items-center gap-2">
                                         <Search size={16} />
-                                        Search Users
+                                        Search Posts
                                     </span>
                                 </label>
                                 <input
                                     type="text"
-                                    placeholder="Search with name or phone number"
+                                    placeholder="Search with post Content"
                                     className="input input-bordered w-full"
                                     {...register('search')}
                                 />
                             </div>
 
+                            {/* Apply Filters */}
+                            <div className="flex justify-end mt-6">
+                                <button type="submit" className="btn w-full btn-primary">
+                                    <Search size={16} />
+                                    Apply Filters
+                                </button>
+                            </div>
 
                         </div>
 
-                        <div className="flex justify-end">
-                            <button type="submit" className="btn btn-primary">
-                                <Search size={16} />
-                                Apply Filters
-                            </button>
-                        </div>
+
                     </form>
                 </div>
             </div>

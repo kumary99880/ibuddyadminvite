@@ -147,7 +147,7 @@ export default function UsersIndex() {
         <div className='flex  gap-4'>
           <button
             onClick={handleDownload}
-            className="btn btn-outline btn-sm bg-primary text-white cursor-pointer"
+            className="btn  btn-primary"
           >
             <Download size={16} /> Download
           </button>
@@ -173,9 +173,6 @@ export default function UsersIndex() {
               <Filter className="text-primary" size={20} />
               <h2 className="card-title">Filter Users</h2>
             </div>
-
-
-
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

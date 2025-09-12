@@ -21,9 +21,14 @@ export default function EditCoupon() {
 
   const fetchCoupon = async () => {
     try {
-      const res = await axios.get(`https://backend.imergebuddy.com/admin/coupons/${id}`, {
-        headers: { Authorization: 'Bearer ' + localStorage.getItem('token') }
-      })
+      const res = await axios.get(
+        import.meta.env.VITE_BASE_URL + `/admin/coupons/${id}`,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+        }
+      );
       const data = res.data.data || res.data
       setValue('coupon_code', data.coupon_code)
       setValue('discount', data.discount)
@@ -101,9 +106,9 @@ export default function EditCoupon() {
           {errors.expiry_date && <InputError message={errors.expiry_date.message} />}
         </div>
 
-        <PrimaryButton
-        className='bg-primary hover:bg-primary'
-         disabled={isSubmitting} type="submit">Update Coupon</PrimaryButton>
+        <button
+          className='btn btn-primary'
+          disabled={isSubmitting} type="submit">Update Coupon</button>
       </form>
     </div>
   )

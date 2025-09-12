@@ -105,11 +105,11 @@ export default function CreateCoupon() {
           {errors.expiry_date && <InputError message={errors.expiry_date.message} />}
         </div>
 
-        <PrimaryButton 
-        className='bg-primary hover:bg-primary'
+        <button 
+        className='btn btn-primary'
         disabled={isSubmitting} type="submit">
           Create Coupon
-        </PrimaryButton>
+        </button>
       </form>
     </div>
   )
