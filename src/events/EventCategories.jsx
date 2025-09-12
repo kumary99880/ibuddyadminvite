@@ -68,9 +68,11 @@ export default function EventCategories() {
     <div className='bg-white'>
 
         <div className='pt-3  px-4 flex justify-end'>
-            <PrimaryButton onClick={()=>{
+            <button
+            className='btn btn-primary'
+             onClick={()=>{
                 setShowCreateModal(true)
-            }}>Create new category</PrimaryButton>
+            }}>Create new category</button>
         </div>
         <table className='w-full'>
            <thead>

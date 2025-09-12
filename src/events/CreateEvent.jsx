@@ -346,12 +346,14 @@ export default function CreateEvent() {
             <InputError message={errors.google_link?.message} />
           </div>
 
-          <PrimaryButton disabled={isSubmitting} type="submit">
-            {isLoading ? 'Please wait...' : 'Create Event'}
+          <button
+          className='btn  btn-primary'
+           disabled={isSubmitting} type="submit">
+            {isLoading ? 'Please wait...' : id ? 'Edit Event' : 'Create Event'}
             {isLoading && (
               <LoaderCircle className="animate-spin h-5 w-5 text-white ml-2" />
             )}
-          </PrimaryButton>
+          </button>
         </form>
       </div>
     </div>

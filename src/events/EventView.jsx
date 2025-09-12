@@ -516,9 +516,9 @@ export function EventView() {
 
       {/* Enhanced Status Change Modal */}
       <Modal show={showChangeEventModal} onClose={() => setShowChangeEventModal(false)}>
-        <div className="max-w-lg mx-auto bg-white rounded-3xl p-10 shadow-2xl">
+        <div className="max-w-lg mx-auto bg-white rounded-3xl p-10 ">
           <div className="text-center mb-8">
-            <div className="bg-gradient-to-r from-blue-500 to-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+            <div className="bg-gradient-to-r from-blue-500 to-blue-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ">
               <Edit className="text-white" size={36} />
             </div>
             <h3 className="text-3xl font-bold text-gray-800 mb-3">Update Event Status</h3>
@@ -531,7 +531,7 @@ export function EventView() {
               <Select 
                 value={status} 
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full border-2 border-gray-200 rounded-2xl px-6 py-4 text-lg focus:border-blue-500 focus:outline-none transition-all duration-300 bg-gray-50 hover:bg-white"
+                className="w-full border-2 border-gray-200 rounded-2xl  text-lg focus:border-blue-500 focus:outline-none transition-all duration-300 bg-gray-50 hover:bg-white"
               >
                 {statuses.map((s) => (
                   <option key={s} value={s}>

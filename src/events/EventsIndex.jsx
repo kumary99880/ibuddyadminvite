@@ -7,6 +7,7 @@ import PrimaryButton from '../components/PrimaryButton'
 import axios from 'axios'
 import { Eye, SquarePen } from 'lucide-react'
 import TableCell from '../components/TableCell'
+import Pagination from '../components/Pagination'
 
 
 export default function EventsIndex() {
@@ -18,7 +19,7 @@ export default function EventsIndex() {
   const navigate = useNavigate()
 
   const [searchParmas, setSearchParmas] = useSearchParams()
-  
+
   const getEvents = async (page) => {
     try {
       setLoading(true)
@@ -46,7 +47,7 @@ export default function EventsIndex() {
     <div className='bg-white rounded'>
 
       <div className='justify-end flex p-2'>
-   
+
         <button
           className='btn btn-primary'
           onClick={() => {
@@ -101,12 +102,12 @@ export default function EventsIndex() {
 
                 <TableCell>
                   <div className='flex justify-start'>
-                    {item.status == 'In Review' ?
-                      <div className='bg-amber-600 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-2xl text-white text-xs'>{item.status}</div>
-                      : item.status == 'live' ?
-                        <div className='bg-sky-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-2xl text-white text-xs'>{item.status}</div>
+                    {item.status == 'Under Review' ?
+                      <div className='bg-warning  flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>
+                      : item.status == 'Approved' ?
+                        <div className='bg-green-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>
                         :
-                        <div className='bg-red-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-2xl text-white text-xs'>{item.status}</div>}
+                        <div className='bg-red-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>}
 
                   </div>
                 </TableCell>
@@ -118,15 +119,16 @@ export default function EventsIndex() {
 
                     <Link
                       to={`/events/${item._id}`}
-                     className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
+                      title="View"
+                      className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
                     >
                       <Eye size={15}></Eye>
                     </Link>
 
                     <span
                       title="Edit"
-                       className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
-                      // className="inline-block   cursor-pointer hover:text-[#CE0058] cursor-pointer"
+                      className="btn btn-ghost btn-sm text-warning hover:bg-warning hover:text-warning-content"
+
                       onClick={() => navigate(`/events/${item._id}/edit`)}
                     >
                       <SquarePen size={15} />
@@ -143,7 +145,12 @@ export default function EventsIndex() {
         </tbody>
       </table>
 
-
+      {/* Pagination */}
+      {events && events.docs && events.docs.length > 0 && (
+        <div className="border-t border-base-300 p-4">
+          <Pagination data={events} />
+        </div>
+      )}
 
     </div>
   )

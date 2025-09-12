@@ -5,7 +5,7 @@ import Modal from '../../components/Modal'
 import EditCategoryForm from './EditCategoryForm'
 import { Edit } from 'lucide-react'
 
-export default function CategoryRow({ category, index ,onChange}) {
+export default function CategoryRow({ category, index, onChange }) {
 
     const [showEditModal, setShowEditModal] = React.useState(false)
     return (
@@ -13,10 +13,15 @@ export default function CategoryRow({ category, index ,onChange}) {
             <TableCell>{index + 1}</TableCell>
             <TableCell>{category.title}</TableCell>
             <TableCell>
-                <Edit size={17} className='cursor-pointer' onClick={() => {
-                    setShowEditModal(true)
-                }
-                } />
+                <button
+                    className='hover:bg-warning hover:text-black px-3 rounded py-2 text-warning'
+                >
+                    <Edit size={17} className='cursor-pointer  ' onClick={() => {
+                        setShowEditModal(true)
+                    }
+                    } />
+                </button>
+
             </TableCell>
         </tr>
             <Modal show={showEditModal} onClose={() => setShowEditModal(false)}>
@@ -24,7 +29,7 @@ export default function CategoryRow({ category, index ,onChange}) {
                     <h3 className="font-semibold">Edit category</h3>
                     <EditCategoryForm
                         category={category}
-                        onEdit={()=>{
+                        onEdit={() => {
                             setShowEditModal(false)
                             onChange()
                         }}

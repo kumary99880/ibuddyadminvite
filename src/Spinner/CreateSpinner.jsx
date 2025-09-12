@@ -46,7 +46,8 @@ export default function CreateSpinner() {
             <form onSubmit={handleSubmit(onSubmit)} className='p-4'>
                 <div className='mb-4'>
                     <InputLabel className='block'>Title</InputLabel>
-                    <TextBox type='text' placeholder={'Title'} {...register('title', { required: true })} className='w-full border border-gray-300 rounded p-2' />
+                    <TextBox type='text' placeholder={'Title'} {...register('title', { required: true })} 
+                    className='w-full border border-gray-300 rounded p-2' />
                     {errors.title && <div className='text-red-500'>Title is required</div>}
                 </div>
 

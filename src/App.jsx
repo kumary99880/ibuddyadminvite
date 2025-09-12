@@ -46,6 +46,7 @@ import SpinnerIndex from './Spinner/SpinnerIndex'
 import CreateSpinner from './Spinner/CreateSpinner'
 import EventTicketIndex from './EventTickets/EventTicketIndex'
 import EventTicketView from './EventTickets/EventTicketView'
+import DownloadLinkIndex from './DownloadsLink/DownloadLinkIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -88,6 +89,10 @@ function App() {
                 <Route path='/vouchers/create' element={<CreateVoucher />}></Route>
                 <Route path='/vouchers/:id/edit' element={<EditVoucher />}></Route>
                 <Route path='/vouchers/:id' element={<ViewVoucher />}></Route>
+
+
+
+                <Route path='/link-clicks' element={<DownloadLinkIndex />}></Route>
 
                 <Route path='/events' element={<EventsIndex />}></Route>
                 <Route path='/events/create' element={<CreateEvent />}></Route>

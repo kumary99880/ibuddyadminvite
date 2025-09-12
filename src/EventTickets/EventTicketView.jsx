@@ -59,10 +59,10 @@ export default function EventTicketView() {
                 <h1 className="text-2xl font-bold text-gray-800">{event.title}</h1>
                 <div className="flex gap-4">
                     <span
-                        className={`px-4 py-1 text-sm font-semibold rounded-full
-        ${ticket.status === "confirmed" ? "bg-green-100 text-green-700" :
-                                ticket.status === "pending" ? "bg-yellow-100 text-yellow-700" :
-                                    "bg-red-100 text-red-700"}`}
+                        className={`px-4 py-1 text-sm font-semibold rounded-lg
+        ${ticket.status === "confirmed" ? "bg-green-100 text-white" :
+                                ticket.status === "pending" ? "bg-warning text-white" :
+                                    "bg-red-100 text-white"}`}
                     >
                         {ticket.status}
                     </span>
