@@ -47,6 +47,7 @@ import CreateSpinner from './Spinner/CreateSpinner'
 import EventTicketIndex from './EventTickets/EventTicketIndex'
 import EventTicketView from './EventTickets/EventTicketView'
 import DownloadLinkIndex from './DownloadsLink/DownloadLinkIndex'
+import ContestCategoryIndex from './ContestCategory/ContestCategoryIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -130,6 +131,8 @@ function App() {
 
 
                 <Route path='/business/categories' element={<CategoriesIndex />}></Route>
+
+                <Route path='/contest-categories' element={<ContestCategoryIndex />}></Route>
 
                 <Route path='/businesses' element={<BusinessIndex />}></Route>
 

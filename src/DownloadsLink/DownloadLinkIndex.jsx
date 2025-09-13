@@ -90,7 +90,7 @@ export default function DownloadLinkIndex() {
                             <div className="stat-figure text-primary">
                                 {/* <Users size={24} /> */}
                             </div>
-                            <div className="stat-title">Total Users</div>
+                            <div className="stat-title">Total Download Link</div>
                             <div className="stat-value text-primary">{downloads?.totalDocs || 0}</div>
                         </div>
                     </div>

@@ -91,7 +91,7 @@ export default function EventTicketView() {
 
             {/* Ticket ID + Price */}
             <div className="p-6 border-b flex justify-between items-center">
-                <h2 className="font-semibold text-gray-800">Ticket #{ticket._id.slice(-6).toUpperCase()}</h2>
+                <h2 className="font-semibold text-gray-800">Ticket : {ticket._id.slice(-6).toUpperCase()}</h2>
                 <p className="text-xl font-bold text-indigo-600">₹{ticket.total_price}</p>
             </div>
 

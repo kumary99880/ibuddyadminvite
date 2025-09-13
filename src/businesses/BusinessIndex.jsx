@@ -142,7 +142,7 @@ export default function BusinessIndex() {
                                                     <div className="flex items-center gap-2">
                                                         <Tag size={16} className="text-warning" />
                                                         <div>
-                                                            <div className="badge badge-outline">
+                                                            <div className="badge  badge-outline">
                                                                 {business.businessCategory?.title}
                                                             </div>
                                                         </div>

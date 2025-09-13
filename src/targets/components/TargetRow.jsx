@@ -4,7 +4,8 @@ import { Edit, Trash } from 'lucide-react'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 
-export default function TargetRow({ target, onChange }) {
+export default function TargetRow({ target, onChange  }) {
+  
 
     const deleteTarget = async (id) => {
         try {
@@ -67,10 +68,9 @@ export default function TargetRow({ target, onChange }) {
 
 
 
-                    <Edit size={18} className='text-blue-600 cursor-pointer' onClick={() => {
-                        onChange(target)
-                    }
-                    }></Edit>
+                    <Edit size={18} className='text-blue-600 cursor-pointer' 
+                      onClick={() => updateTarget(target._id)}
+                    ></Edit>
 
                     <Trash size={18} className='text-red-600 cursor-pointer' onClick={() => {
                         deleteTarget(target._id)
@@ -81,3 +81,7 @@ export default function TargetRow({ target, onChange }) {
         </tr>
     )
 }
+
+
+
+

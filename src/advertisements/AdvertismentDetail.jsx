@@ -22,7 +22,7 @@ export default function AdvertismentDetail() {
     try {
       setLoading(true)
       const token = localStorage.getItem('token')
-      
+
       if (!token) {
         setError('Authentication token not found. Please login again.')
         return
@@ -34,7 +34,7 @@ export default function AdvertismentDetail() {
           'Content-Type': 'application/json'
         }
       })
-      
+
       if (response.data.success) {
         setAdvertisement(response.data.data)
       } else {
@@ -57,8 +57,8 @@ export default function AdvertismentDetail() {
   const handleStatusChange = async () => {
     try {
       const token = localStorage.getItem('token')
-      
-      const response = await axios.patch(`https://backend.imergebuddy.com/admin/advertisements/${id}/status`, 
+
+      const response = await axios.put(`${import.meta.env.VITE_BASE_URL}/admin/advertisements/${id}/status`,
         { status: selectedStatus },
         {
           headers: {
@@ -67,7 +67,7 @@ export default function AdvertismentDetail() {
           }
         }
       )
-      
+
       if (response.data.success) {
         setAdvertisement(prev => ({ ...prev, status: selectedStatus }))
         setShowStatusModal(false)
@@ -82,8 +82,8 @@ export default function AdvertismentDetail() {
     try {
       const token = localStorage.getItem('token')
       const newEnable = advertisement.enable === 1 ? 0 : 1
-      
-      const response = await axios.patch(`https://backend.imergebuddy.com/admin/advertisements/${id}/enable`, 
+
+      const response = await axios.put(`${import.meta.env.VITE_BASE_URL}/admin/advertisements/${id}/enable`,
         { enable: newEnable },
         {
           headers: {
@@ -92,7 +92,7 @@ export default function AdvertismentDetail() {
           }
         }
       )
-      
+
       if (response.data.success) {
         setAdvertisement(prev => ({ ...prev, enable: newEnable }))
       }
@@ -102,16 +102,20 @@ export default function AdvertismentDetail() {
   }
 
   const handleDelete = async () => {
+
     try {
       const token = localStorage.getItem('token')
-      
-      const response = await axios.delete(`https://backend.imergebuddy.com/admin/advertisements/${id}`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
+
+      const response = await axios.delete(
+        `${import.meta.env.VITE_BASE_URL}/admin/advertisements/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
         }
-      })
-      
+      );
+
       if (response.data.success) {
         navigate('/advertisements')
       }
@@ -182,7 +186,7 @@ export default function AdvertismentDetail() {
           <p className="text-gray-600">ID: {advertisement._id}</p>
         </div>
         <div className="flex gap-2">
-          <button 
+          <button
             className="btn btn-primary btn-sm"
             onClick={() => setShowStatusModal(true)}
           >
@@ -191,13 +195,17 @@ export default function AdvertismentDetail() {
             </svg>
             Change Status
           </button>
-          <button className="btn btn-outline btn-sm">
+
+          {/* Edit Button mode */}
+
+
+          {/* <button className="btn btn-outline btn-sm">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
             Edit
-          </button>
-          <button 
+          </button> */}
+          <button
             className="btn btn-error btn-sm"
             onClick={() => setShowDeleteModal(true)}
           >
@@ -226,7 +234,7 @@ export default function AdvertismentDetail() {
                   </span>
                 </div>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="label">
@@ -238,10 +246,10 @@ export default function AdvertismentDetail() {
                   <label className="label">
                     <span className="label-text font-semibold">CTA Link</span>
                   </label>
-                  <a 
-                    href={advertisement.cta_link} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+                  <a
+                    href={advertisement.cta_link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="link link-primary text-lg"
                   >
                     {advertisement.cta_link}
@@ -298,8 +306,8 @@ export default function AdvertismentDetail() {
                 <div className="flex items-start space-x-4">
                   <div className="avatar">
                     <div className="w-24 h-24 rounded-lg">
-                      <img 
-                        src={advertisement.post.image || '/images/logo.png'} 
+                      <img
+                        src={advertisement.post.image || '/images/logo.png'}
                         alt="Post thumbnail"
                         className="object-cover"
                       />
@@ -340,19 +348,19 @@ export default function AdvertismentDetail() {
             <div className="card-body">
               <h2 className="card-title">Quick Actions</h2>
               <div className="space-y-3">
-                <button 
+                <button
                   className="btn btn-primary btn-block"
                   onClick={() => setShowStatusModal(true)}
                 >
                   Change Status
                 </button>
-                <button 
+                <button
                   className={`btn btn-block ${advertisement.enable ? 'btn-error' : 'btn-success'}`}
                   onClick={handleEnableToggle}
                 >
                   {advertisement.enable ? 'Disable' : 'Enable'}
                 </button>
-               
+
               </div>
             </div>
           </div>
@@ -365,8 +373,8 @@ export default function AdvertismentDetail() {
                 <div className="flex items-center space-x-3 mb-4">
                   <div className="avatar">
                     <div className="w-12 h-12 rounded-full">
-                      <img 
-                        src={advertisement.user.image ? `https://imerge-leadbuy1.s3.ap-south-1.amazonaws.com/${advertisement.user.image}` : '/images/logo.png'} 
+                      <img
+                        src={advertisement.user.image ? `https://imerge-leadbuy1.s3.ap-south-1.amazonaws.com/${advertisement.user.image}` : '/images/logo.png'}
                         alt={advertisement.user.name}
                         className="object-cover"
                       />
@@ -407,8 +415,8 @@ export default function AdvertismentDetail() {
                 <div className="flex items-center space-x-3 mb-4">
                   <div className="avatar">
                     <div className="w-12 h-12 rounded-lg">
-                     {advertisement.business.logo &&  <img 
-                        src={advertisement.business.logo} 
+                      {advertisement.business.logo && <img
+                        src={advertisement.business.logo}
                         alt={advertisement.business.name}
                         className="object-cover"
                       />}
@@ -468,7 +476,7 @@ export default function AdvertismentDetail() {
               <label className="label">
                 <span className="label-text">Status</span>
               </label>
-              <select 
+              <select
                 className="select select-bordered w-full"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
@@ -479,8 +487,8 @@ export default function AdvertismentDetail() {
               </select>
             </div>
             <div className="modal-action">
-              <button 
-                className="btn" 
+              <button
+                className="btn"
                 onClick={() => {
                   setShowStatusModal(false)
                   setSelectedStatus('')
@@ -488,8 +496,8 @@ export default function AdvertismentDetail() {
               >
                 Cancel
               </button>
-              <button 
-                className="btn btn-primary" 
+              <button
+                className="btn btn-primary"
                 onClick={handleStatusChange}
                 disabled={!selectedStatus}
               >

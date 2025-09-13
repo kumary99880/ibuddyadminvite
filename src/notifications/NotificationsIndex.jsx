@@ -13,7 +13,7 @@ export default function NotificationsIndex() {
     const [searchParams, setSearchParams] = useSearchParams()
     const getNotifications = (page) => {
         console.log('getting notifications', localStorage.getItem('token'))
-        axios.get(import.meta.env.VITE_BASE_URL + '/admin/notifications', {
+        axios.get(import.meta.env.VITE_BASE_URL + '/admin/notifications?page=' + page, {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
@@ -33,7 +33,7 @@ export default function NotificationsIndex() {
                 <div>
                     <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
                         <Speaker className="text-primary" size={32} />
-                       Notifications Management
+                        Notifications Management
                     </h1>
 
                 </div>
@@ -81,15 +81,16 @@ export default function NotificationsIndex() {
                     </tbody>
                 </table>
 
-                {
+                {/* {
                     notifications && notifications.docs.length == 0 ? <div className='text-center my-4 text-sm'>No notifications found</div> : null
 
-                }
-                {
-                    notifications && <div className='px-4'>
+                } */}
+                {notifications && notifications.docs && notifications.docs.length > 0 && (
+                    <div className="border-t border-base-300 p-4">
                         <Pagination data={notifications} />
                     </div>
-                }
+                )}
+
             </div>
         </>
 

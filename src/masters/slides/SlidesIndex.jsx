@@ -18,11 +18,11 @@ export default function SlidesIndex() {
 
     const [slides, setSlides] = useState(null);
 
-    const types=['home','offer']
+    const types = ['home', 'offer']
 
 
     const getSlides = async () => {
-        const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/slides', {
+        const response = await axios.get(import.meta.env.VITE_BASE_URL + '/admin/slides', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
@@ -36,8 +36,8 @@ export default function SlidesIndex() {
 
 
     const getContests = () => {
-        console.log('getting contests',localStorage.getItem('token'))
-        axios.get(import.meta.env.VITE_BASE_URL+'/admin/contests?pagination=false', {
+        console.log('getting contests', localStorage.getItem('token'))
+        axios.get(import.meta.env.VITE_BASE_URL + '/admin/contests?pagination=false', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
@@ -58,7 +58,7 @@ export default function SlidesIndex() {
         defaultValues: {
             image: null,
             contest_id: '',
-            type:''
+            type: ''
         }
     });
 
@@ -67,12 +67,12 @@ export default function SlidesIndex() {
         try {
             const formData = new FormData();
             formData.append('image', data.image)
-            if(data.contest_id){
+            if (data.contest_id) {
                 formData.append('contest_id', data.contest_id)
 
             }
             formData.append('type', data.type)
-            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/slides', formData, {
+            const response = await axios.post(import.meta.env.VITE_BASE_URL + '/admin/slides', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -93,7 +93,7 @@ export default function SlidesIndex() {
 
     const deleteSlide = async (id) => {
         try {
-            const response = await axios.delete(import.meta.env.VITE_BASE_URL+'/admin/slides/' + id, {
+            const response = await axios.delete(import.meta.env.VITE_BASE_URL + '/admin/slides/' + id, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
@@ -113,15 +113,35 @@ export default function SlidesIndex() {
     return (
 
         <div className="">
-            <div className='flex'>
-                <div className=" cursor-pointer w-full mb-4 flex items-end justify-end ">
-                    <PrimaryButton
+            <div className=''>
+                {/* Header */}
+                <div className="flex items-center justify-between mb-6">
+                    <div>
+                        <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
+                           App Slides Management
+                        </h1>
+                        <p className="text-base-content/70 mt-1">
+                            Manage and monitor all App Slides
+                        </p>
+                    </div>
+                    
+                    <button
+                        className='btn btn-primary'
                         onClick={() => {
                             setShowModal(true);
                         }}
                     > <Plus size={16} className='mr-1'></Plus>
-                        Add Slide</PrimaryButton>
+                        Add Slide</button>
                 </div>
+                {/* <div className=" cursor-pointer w-full mb-4 flex items-end justify-end ">
+                    <button
+                    className='btn btn-primary'
+                        onClick={() => {
+                            setShowModal(true);
+                        }}
+                    > <Plus size={16} className='mr-1'></Plus>
+                        Add Slide</button>
+                </div> */}
 
 
                 <Modal
@@ -140,7 +160,7 @@ export default function SlidesIndex() {
                                 <InputLabel>Image <span className="text-red-500">*</span></InputLabel>
                                 <FileUploader
                                     onChange={(val) => {
-                                       setValue('image', val)
+                                        setValue('image', val)
                                     }}
                                 />
                                 {imageError && (
@@ -215,9 +235,9 @@ export default function SlidesIndex() {
 
 
                                         <TableCell>
-                                           <div className='capitalize'>
-                                           {item.type}
-                                           </div>
+                                            <div className='capitalize'>
+                                                {item.type}
+                                            </div>
                                         </TableCell>
 
 

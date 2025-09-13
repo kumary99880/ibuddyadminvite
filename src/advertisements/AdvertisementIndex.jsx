@@ -27,7 +27,7 @@ export default function AdvertisementIndex() {
         return
       }
 
-      const response = await axios.get('https://backend.imergebuddy.com/admin/advertisements', {
+      const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/admin/advertisements`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -286,7 +286,7 @@ export default function AdvertisementIndex() {
                       </div>
                     </td>
                     <td>
-                      <div className="flex flex-col space-y-1">
+                      <div className="flex flex-col space-y-1 w-[80px] ">
                         <span className={`badge ${getStatusBadge(ad.status)} badge-sm`}>
                           {ad.status}
                         </span>

@@ -235,7 +235,7 @@ export default function Sidebar({ mobile = false, showMobileSidebar=false, user 
                                 <ul className="ml-8 mt-2 space-y-1">
                                     <li><Link to="/businesses" className="block p-2 rounded hover:bg-base-300 transition-colors">All Businesses</Link></li>
                                     <li><Link to="/business/categories" className="block p-2 rounded hover:bg-base-300 transition-colors">Business Categories</Link></li>
-                                    <li><Link to="/tasks/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Create new task</Link></li>
+                                   
                                 </ul>
                             </details>
                         </li>

@@ -34,7 +34,7 @@ export default function UsersIndex() {
     } catch (error) {
 
     } finally {
-      setLoading(false)
+      setLoading(false)  
     }
   }
 

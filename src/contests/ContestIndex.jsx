@@ -179,7 +179,7 @@ export default function ContestIndex() {
                                                             type="checkbox" 
                                                             className="toggle toggle-primary toggle-sm" 
                                                             defaultChecked={item.voting_enabled}
-                                                            disabled
+                                                            
                                                         />
                                                     </div>
                                                 </td>
