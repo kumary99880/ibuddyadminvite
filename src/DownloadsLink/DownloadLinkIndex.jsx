@@ -5,9 +5,10 @@ import Modal from '../components/Modal'
 
 import PrimaryButton from '../components/PrimaryButton'
 import axios from 'axios'
-import { Download, Eye, SquarePen } from 'lucide-react'
+import { Calendar, Download, Eye, Filter, Search, SquarePen } from 'lucide-react'
 import TableCell from '../components/TableCell'
 import Pagination from '../components/Pagination'
+import { useForm } from 'react-hook-form'
 
 
 export default function DownloadLinkIndex() {
@@ -18,18 +19,29 @@ export default function DownloadLinkIndex() {
     const [loading, setLoading] = React.useState(false)
     const navigate = useNavigate()
 
-    const [searchParmas, setSearchParmas] = useSearchParams()
+    const [searchParams, setSearchParams] = useSearchParams()
 
-    const getDownloadsLink = async (page) => {
+
+    const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
+        defaultValues: {
+            period: 'All',
+            from: '',
+            to: '',
+
+        }
+    })
+
+    const getDownloadsLink = async () => {
         try {
             setLoading(true)
-            const response = await axios.get(import.meta.env.VITE_BASE_URL + '/admin/download-link?page=' + page, {
+            const response = await axios.get(import.meta.env.VITE_BASE_URL + '/admin/download-link-clicks', {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
-                }
+                },
+                params: Object.fromEntries(searchParams)
             })
             const jsonRes = response.data
-            console.log('downloads', jsonRes)
+
             if (jsonRes.success) {
                 setDownloads(jsonRes.data)
             }
@@ -39,9 +51,21 @@ export default function DownloadLinkIndex() {
     }
 
     React.useEffect(() => {
-        getDownloadsLink(searchParmas.get('page') || 1)
+        getDownloadsLink()
+    }, [searchParams])
+
+
+    const onSubmit = async (data) => {
+
+        const newParams = new URLSearchParams(searchParams)
+
+        newParams.set('page', 1)
+        newParams.set('period', data.period)
+        newParams.set('from', data.from)
+        newParams.set('to', data.to)
+
+        setSearchParams(newParams)
     }
-        , [searchParmas])
 
     return (
 
@@ -53,13 +77,13 @@ export default function DownloadLinkIndex() {
                         {/* <Users className="text-primary" size={32} /> */}
                         Downloas Links Management
                     </h1>
-                
+
                 </div>
                 <div>
 
                 </div>
                 <div className='flex  gap-4'>
-                 
+
 
                     <div className="stats shadow">
                         <div className="stat">
@@ -75,6 +99,65 @@ export default function DownloadLinkIndex() {
             </div>
 
 
+            {/* Filters Card */}
+            <div className="card bg-base-200">
+                <div className="card-body">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className='flex gap-4 items-center'>
+                            <Filter className="text-primary" size={20} />
+                            <h2 className="card-title">Filter Users</h2>
+                        </div>
+                    </div>
+
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-xl">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {/* Date Period */}
+                            <div className="form-control ">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Calendar size={16} />
+                                        Date Period
+                                    </span>
+                                </label>
+                                <select className="select select-bordered w-full" {...register('period')}>
+                                    <option value="All">All Time</option>
+                                    <option value="Today">Today</option>
+                                    <option value="Custom">Custom Range</option>
+                                </select>
+
+                                {watch('period') === 'Custom' && (
+                                    <div className="grid grid-cols-2 gap-2 mt-3">
+                                        <div className="form-control">
+                                            <label className="label">
+                                                <span className="label-text text-sm">From</span>
+                                            </label>
+                                            <input type="date" className="input input-bordered input-sm" {...register('from')} />
+                                        </div>
+                                        <div className="form-control">
+                                            <label className="label">
+                                                <span className="label-text text-sm">To</span>
+                                            </label>
+                                            <input type="date" className="input input-bordered input-sm" {...register('to')} />
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+
+                            <div className="flex justify-start mt-6">
+                                <button type="submit" className="btn btn-primary">
+                                    <Search size={16} />
+                                    Apply Filters
+                                </button>
+                            </div>
+
+                        </div>
+
+
+                    </form>
+                </div>
+            </div>
+
 
             <div className='bg-white rounded'>
                 <table className="table table-zebra">
@@ -86,7 +169,7 @@ export default function DownloadLinkIndex() {
                             <TableHead className='font-semibold text-white'>fbclid</TableHead>
                             <TableHead className='font-semibold text-white'>Created At</TableHead>
 
-                            <TableHead className='font-semibold text-white'>Action</TableHead>
+
                         </tr>
                     </thead>
 
@@ -97,69 +180,21 @@ export default function DownloadLinkIndex() {
                                 return <tr>
                                     <TableCell>{index + 1}</TableCell>
                                     <TableCell>
-                                        <div className='flex gap-3'>
-                                            <img className='rounded h-16 w-16' src={item.image}></img>
-                                            <div>
-                                                <h4 className='font-semibold'>  {item.title}</h4>
-                                                <div className='text-sm'>{item.event_category?.title}</div>
-                                            </div>
-                                        </div>
+
+                                        <h4 className='font-semibold'>  {item.source}</h4>
+
                                     </TableCell>
 
                                     <TableCell>
-                                        {item.user?.name}
+                                        {item.ipAddress}
                                     </TableCell>
 
-
+                                    <TableCell>
+                                        {item.fbclid}
+                                    </TableCell>
 
                                     <TableCell>{item.createdAt}</TableCell>
 
-                                    <TableCell>
-                                        <Link href={'/admin/event-intrests?event_id=' + item.id} className='text-blue-600 font-semibold'>
-                                            {item.no_of_interests}
-                                        </Link>
-                                    </TableCell>
-
-
-                                    <TableCell>
-                                        <div className='flex justify-start'>
-                                            {item.status == 'Under Review' ?
-                                                <div className='bg-warning  flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>
-                                                : item.status == 'Approved' ?
-                                                    <div className='bg-green-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>
-                                                    :
-                                                    <div className='bg-red-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>}
-
-                                        </div>
-                                    </TableCell>
-
-
-
-                                    <TableCell>
-                                        <div className='flex items-center gap-4'>
-
-                                            <Link
-                                                to={`/downloads/${item._id}`}
-                                                title="View"
-                                                className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
-                                            >
-                                                <Eye size={15}></Eye>
-                                            </Link>
-
-                                            <span
-                                                title="Edit"
-                                                className="btn btn-ghost btn-sm text-warning hover:bg-warning hover:text-warning-content"
-
-                                                onClick={() => navigate(`/downloads/${item._id}/edit`)}
-                                            >
-                                                <SquarePen size={15} />
-                                            </span>
-
-                                        </div>
-
-
-
-                                    </TableCell>
                                 </tr>
                             })
                         }
