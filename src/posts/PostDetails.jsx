@@ -34,7 +34,8 @@ export default function PostDetails() {
     const [reason, setReason] = useState('')
 
 
-    const tabs = ['Information', 'Review History']
+    const tabs = ['Information']
+    // const tabs = ['Information', 'Review History']
 
     const [selTab, setSelTab] = useState(tabs[0])
 
@@ -117,11 +118,15 @@ export default function PostDetails() {
                         <div className='flex gap-3 items-center mb-3'>
                             {
                                 tabs.map((item) => {
-                                    return <div
+                                    return <button
                                         onClick={() => {
                                             setSelTab(item)
                                         }}
-                                        className={` px-3 py-2 cursor-pointer text-sm rounded ${item == selTab ? 'bg-[#CE0058] text-white' : 'bg-neutral-200'}`}>{item}</div>
+                                        // className={` px-3 py-2 cursor-pointer text-sm rounded ${item == selTab ? 'bg-[#CE0058] text-white' : 'bg-neutral-200'}`}
+                                        className='btn btn-primary'
+
+                                        >
+                                            {item}</button>
                                 })
                             }
                         </div>
@@ -195,7 +200,8 @@ export default function PostDetails() {
 
 
                                         <div className='mt-3 flex items-center gap-3 mb-3 pb-3 px-3'>
-                                            <PrimaryButton
+                                            <button
+                                            className='btn btn-primary'
                                                 disabled={changingStatus}
                                                 onClick={() => {
                                                     setChangingStatus(true)
@@ -221,10 +227,10 @@ export default function PostDetails() {
                                                 {
                                                     post.trending ? 'Remove from Trending' : 'Add to Trending'
                                                 }
-                                            </PrimaryButton>
+                                            </button>
 
-                                            <PrimaryButton
-                                                className='!hidden'
+                                            <button
+                                                className='!hidden btn btn-primary'
                                                 onClick={() => {
                                                     router.post('/admin/posts/boost-status', { id: post.id, status: post.boost ? 0 : 1 }, {
                                                         onSuccess: () => {
@@ -236,11 +242,13 @@ export default function PostDetails() {
                                                 {
                                                     post.boost ? 'Remove from Boost' : 'Boost Post'
                                                 }
-                                            </PrimaryButton>
+                                            </button>
 
 
                                             {post.status != 'Published' &&
-                                                <PrimaryButton onClick={() => {
+                                                <button
+                                                className='btn btn-primary'
+                                                 onClick={() => {
                                                     axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id + '/change-status', { status: 'Published' }, {
                                                         headers: {
                                                             Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -256,14 +264,16 @@ export default function PostDetails() {
                                                     })
                                                 }}>
                                                     Publish
-                                                </PrimaryButton>
+                                                </button>
                                             }
 
-                                            {post.status != 'Rejected' && post.status != 'Published' && <PrimaryButton onClick={() => {
+                                            {post.status != 'Rejected' && post.status != 'Published' && <button
+                                            className='btn btn-primary'
+                                             onClick={() => {
                                                 setShowRejectModal(true)
                                             }}>
                                                 Reject
-                                            </PrimaryButton>}
+                                            </button>}
                                         </div>
                                     </>
                                 }
@@ -312,7 +322,8 @@ export default function PostDetails() {
 
                         </div>
 
-                        <PrimaryButton
+                        <button
+                        className='btn btn-primary'
                             disabled={changingContest}
                             onClick={() => {
                                 setChangingContest(true)
@@ -335,7 +346,7 @@ export default function PostDetails() {
                                 }).finally(() => {
                                     setChangingContest(false)
                                 })
-                            }}>Update</PrimaryButton>
+                            }}>Update</button>
                     </div>
                 </div>
             </Modal>
@@ -361,7 +372,8 @@ export default function PostDetails() {
                             }}></TextArea>
                         </div>
 
-                        <PrimaryButton
+                        <button
+                        className='btn btn-primary'
                             disabled={changingStatus}
                             onClick={() => {
                                 setChangingStatus(true)
@@ -385,7 +397,7 @@ export default function PostDetails() {
                                     setChangingStatus(false)
                                 })
 
-                            }}>Submit</PrimaryButton>
+                            }}>Submit</button>
                     </div>
                 </div>
             </Modal>

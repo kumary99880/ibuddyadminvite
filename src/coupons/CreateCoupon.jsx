@@ -42,6 +42,7 @@ export default function CreateCoupon() {
 
   return (
     <div className="bg-white rounded">
+      <h1 className='text-xl font-bold px-4 py-4'>Create Coupon</h1>
       <form onSubmit={handleSubmit(onSubmit)} className="p-4">
         <div className="w-full mb-3">
           <InputLabel>Code <span className="text-red-500">*</span></InputLabel>

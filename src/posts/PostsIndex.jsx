@@ -353,7 +353,7 @@ export default function PostsIndex() {
 
                                                 {/* Status */}
                                                 <td>
-                                                    <div className="space-y-1">
+                                                    <div className="flex flex-col gap-1">
                                                         <div className="badge badge-outline badge-sm">
                                                             {item.status}
                                                         </div>

@@ -1,6 +1,6 @@
 import React from 'react'
 import TableCell from '../../components/TableCell'
-import PrimaryButton from '../../components/PrimaryButton'
+
 import Modal from '../../components/Modal'
 import EditCategoryForm from './EditCategoryForm'
 import { Edit } from 'lucide-react'
@@ -26,7 +26,7 @@ export default function CategoryRow({ category, index, onChange }) {
         </tr>
             <Modal show={showEditModal} onClose={() => setShowEditModal(false)}>
                 <div className="bg-white p-4">
-                    <h3 className="font-semibold">Edit category</h3>
+                    <h3 className="font-semibold text-xl mb-4">Edit category</h3>
                     <EditCategoryForm
                         category={category}
                         onEdit={() => {

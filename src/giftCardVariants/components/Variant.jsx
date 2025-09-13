@@ -17,12 +17,6 @@ export default function Variant({ variant,onChange }) {
             </TableCell>
 
 
-
-
-
-
-
-
             <TableCell>
                 <img className='h-8' src={variant.gift_card_brand?.image}></img>
             </TableCell>
@@ -43,7 +37,9 @@ export default function Variant({ variant,onChange }) {
                     }}
                     width={17}></Edit>
 
-                    <Link to={`/gift-card-variants/${variant._id}`}>
+                    <Link 
+                      className="btn btn-ghost  btn-sm text-warning hover:bg-warning hover:text-warning-content"
+                    to={`/gift-card-variants/${variant._id}`}>
                     <Eye size={17}></Eye>
                     </Link>
                 </div>

@@ -80,7 +80,7 @@ const onSubmit = async (data) => {
             <InputError>{errors.image?.message}</InputError>
         </div>
 
-        <PrimaryButton type='submit'>Update</PrimaryButton>
+        <button className='btn btn-primary' type='submit'>Update</button>
     </form>
   )
 }

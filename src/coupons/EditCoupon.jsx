@@ -46,7 +46,7 @@ export default function EditCoupon() {
   const onSubmit = async (formData) => {
     try {
       const res = await axios.put(
-        `https://backend.imergebuddy.com/admin/coupons/${id}`,
+        `${import.meta.env.VITE_BASE_URL}/admin/coupons/${id}`,
         formData,
         { headers: { Authorization: 'Bearer ' + localStorage.getItem('token') } }
       )
@@ -67,6 +67,7 @@ export default function EditCoupon() {
 
   return (
     <div className="bg-white rounded">
+       <h1 className='text-xl font-bold px-4 py-4'>Edit Coupon</h1>
       <form onSubmit={handleSubmit(onSubmit)} className="p-4">
         <div className="w-full mb-3">
           <InputLabel>Code <span className="text-red-500">*</span></InputLabel>

@@ -46,7 +46,7 @@ export default function  EditCategoryForm({ category, onEdit }) {
         />
         {errors.title && <div className="text-red-500">{errors.title.message}</div>}
       </div>
-      <PrimaryButton type="submit" disabled={isSubmitting}>Update</PrimaryButton>
+      <button className='btn btn-primary' type="submit" disabled={isSubmitting}>Update</button>
     </form>
   )
 }

@@ -160,7 +160,7 @@ export default function VoucherIndex() {
                             </Link>
                             <Link
                               to={`/vouchers/${item._id}/edit`}
-                              className="btn btn-ghost btn-sm text-warning hover:bg-warning hover:text-warning-content"
+                              className="btn btn-ghost btn-sm text-warning rounded hover:bg-warning hover:text-warning-content"
                             >
                               <Edit size={14} />
                             </Link>

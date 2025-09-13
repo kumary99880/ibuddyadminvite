@@ -16,7 +16,7 @@ export default function CouponsIndex() {
   const getCoupons = async (page) => {
     try {
       setLoading(true)
-      const res = await axios.get(`https://backend.imergebuddy.com/admin/coupons?page=${page}`, {
+      const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/admin/coupons?page=${page}`, {
         headers: { Authorization: 'Bearer ' + localStorage.getItem('token') }
       })
       const jsonRes = res.data

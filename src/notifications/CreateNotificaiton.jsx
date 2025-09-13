@@ -67,7 +67,7 @@ export default function CreateNotificaiton() {
                 {errors.image && <div className='text-red-500'>Image is required</div>}
             </div>
 
-            <PrimaryButton disabled={isSubmitting} type='submit'>Create</PrimaryButton>
+            <button className='btn btn-primary' disabled={isSubmitting} type='submit'>Create</button>
             </form>
     </div>
   )

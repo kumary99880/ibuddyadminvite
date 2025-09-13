@@ -320,7 +320,7 @@ export default function AdvertisementIndex() {
                         </label>
                         <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
                           <li><Link to={`/advertisements/${ad._id}`}>View Details</Link></li>
-                          <li><a>Edit</a></li>
+                          {/* <li><a>Edit</a></li> */}
                         </ul>
                       </div>
                     </td>

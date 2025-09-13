@@ -91,11 +91,12 @@ var url=import.meta.env.VITE_BASE_URL+'/admin/gift-card-variants'
     <div>
 
       <div className='flex justify-end'>
-        <PrimaryButton
+        <button
+     
           onClick={() => {
             setShowCreateModal(true)
           }}
-          className='flex gap-3 items-center'><Plus width={17} /> Create new variant</PrimaryButton>
+          className='flex gap-3 items-center btn btn-primary'><Plus width={17} /> Create new variant</button>
       </div>
 
       <div className='bg-white mt-4'>
@@ -122,7 +123,7 @@ var url=import.meta.env.VITE_BASE_URL+'/admin/gift-card-variants'
 
             </div>
           </div>
-          <PrimaryButton>Filter</PrimaryButton>
+          <button className='btn btn-primary'>Filter</button>
         </form>
 
       </div>

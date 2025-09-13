@@ -72,9 +72,9 @@ const onSubmit = async (data) => {
             <InputError>{errors.image?.message}</InputError>
         </div>
 
-        <PrimaryButton
-        className='bg-primary hover:bg-primary'
-         type='submit'>Create</PrimaryButton>
+        <button
+        className='btn btn-primary'
+         type='submit'>Create</button>
     </form>
   )
 }

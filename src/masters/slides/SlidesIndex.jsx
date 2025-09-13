@@ -133,15 +133,7 @@ export default function SlidesIndex() {
                     > <Plus size={16} className='mr-1'></Plus>
                         Add Slide</button>
                 </div>
-                {/* <div className=" cursor-pointer w-full mb-4 flex items-end justify-end ">
-                    <button
-                    className='btn btn-primary'
-                        onClick={() => {
-                            setShowModal(true);
-                        }}
-                    > <Plus size={16} className='mr-1'></Plus>
-                        Add Slide</button>
-                </div> */}
+            
 
 
                 <Modal
@@ -154,7 +146,9 @@ export default function SlidesIndex() {
                     }}
                 >
                     <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-4">
+                     <h1 className='text-xl font-bold mb-4'>Create Slide</h1>
                         <form onSubmit={handleSubmit(onSubmit)} >
+
 
                             <div className="mb-3">
                                 <InputLabel>Image <span className="text-red-500">*</span></InputLabel>
@@ -194,7 +188,7 @@ export default function SlidesIndex() {
                             </div>
 
 
-                            <PrimaryButton type="submit">Add</PrimaryButton>
+                            <button className='btn btn-primary' type="submit">Add</button>
                         </form>
                     </div>
                 </Modal>

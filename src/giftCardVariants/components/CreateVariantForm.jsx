@@ -111,9 +111,10 @@ export default function CreateVariantForm({onCreate}) {
                     <InputError message={errors.gift_card_brand_id?.message} />
                 </div>
 
-                <PrimaryButton
+                <button
+                className='btn btn-primary'
                 disabled={isSubmitting}
-                type='submit'>Create</PrimaryButton>
+                type='submit'>Create</button>
             </form>
         </div>
     )

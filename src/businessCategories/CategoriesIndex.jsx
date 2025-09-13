@@ -2,7 +2,7 @@ import axios from 'axios'
 import React from 'react'
 import TableHead from '../components/TableHead'
 import TableCell from '../components/TableCell'
-import PrimaryButton from '../components/PrimaryButton'
+
 import Modal from '../components/Modal'
 import { useForm } from 'react-hook-form'
 import InputLabel from '../components/InputLabel'
@@ -77,10 +77,10 @@ export default function CategoriesIndex() {
     return (
         <div className="bg-white p-4">
             <div className="flex justify-end mb-4">
-                <PrimaryButton
-                className='bg-primary hover:bg-primary'
+                <button
+                className='btn btn-primary'
                  onClick={() => setShowCreateModal(true)}>Create new category
-                 </PrimaryButton>
+                 </button>
 
             </div>
             <table className="w-full">
@@ -109,9 +109,9 @@ export default function CategoriesIndex() {
                             <TextBox type="text" placeholder="Category Title" className="w-full border rounded p-2" {...register('title', { required: 'Title is required' })} />
                             {errors.title && <div className="text-red-500">{errors.title.message}</div>}
                         </div>
-                        <PrimaryButton
-                        className='bg-primary hover:bg-primary'
-                         type="submit" disabled={isSubmitting}>Create</PrimaryButton>
+                        <button
+                        className='btn btn-primary'
+                         type="submit" disabled={isSubmitting}>Create</button>
                     </form>
                 </div>
             </Modal>

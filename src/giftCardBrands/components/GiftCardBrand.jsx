@@ -22,7 +22,9 @@ export default function GiftCardBrand({ item, index, onEdit }) {
             </TableCell>
 
             <TableCell>
-                <button className='hover:bg-warning px-3 py-2 hover:text-black text-warning'>
+                <button
+                title='Edit'
+                 className='hover:bg-warning rounded px-3 py-2 hover:text-black text-warning'>
                     <Edit size={18} className='cursor-pointer' onClick={() => {
                         setShowEditModal(true
                         )
