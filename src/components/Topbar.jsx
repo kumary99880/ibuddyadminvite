@@ -3,21 +3,36 @@ import React from 'react'
 import Dropdown from './Dropdown'
 import useAuth from '../contexts/AuthContext'
 import useApp from '../contexts/AppContext'
+import { X } from 'lucide-react'
 
-export default function Topbar({onSidebarToggle}) {
+export default function Topbar({ toggleSidebar, sidebarOpen }) {
 
-    const {user,logout}=useAuth()
+    const { user, logout } = useAuth()
 
-    const {toggleSidebar}=useApp()
+    // const {toggleSidebar}=useApp()
     return (
-        <div className='h-16 px-4 flex items-center bg-white shadow-sm fixed top-0 left-0 md:left-[18%] 2xl:left-[15%] right-0 z-10 gap-3'>
-            <Menu size={17}
-                className='md:hidden'
-                onClick={() => {
-                    
-                    toggleSidebar()
-                }}
-            />
+        <div className={`h-16 px-4 flex items-center bg-white shadow-sm fixed top-0   ${sidebarOpen ? 'md:left-[18%] 2xl:left-[15%] md:w-[82%] 2xl:w-[85%]' : 'left-0'}  right-0 z-10 gap-3`}>
+            {
+                sidebarOpen ?
+
+                    <button
+                        className={`btn btn-ghost btn-sm md:block hidden`}
+                        onClick={toggleSidebar}
+                    >
+                        <X size={18} />
+                    </button>
+                    :
+
+                    <Menu size={17}
+                        className={`${sidebarOpen ? 'md:hidden' :'block'}`}
+                        onClick={() => {
+
+                            toggleSidebar()
+                        }}
+                    />
+            }
+
+
             <div className='flex-1 font-semibold overflow-ellipsis line-clamp-1'>
 
             </div>
@@ -51,13 +66,13 @@ export default function Topbar({onSidebarToggle}) {
 
                     <Dropdown.Content>
                         <Dropdown.Link onClick={(e) => {
-                           e.preventDefault()
-                           logout()
+                            e.preventDefault()
+                            logout()
                         }
                         }>
                             Log Out
                         </Dropdown.Link>
-                        
+
                     </Dropdown.Content>
                 </Dropdown>
             </div>

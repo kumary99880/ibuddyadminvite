@@ -1,7 +1,8 @@
 
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
+import { useForm } from 'react-hook-form'
 
 export default function AdvertisementIndex() {
   const [advertisements, setAdvertisements] = useState([])
@@ -13,32 +14,49 @@ export default function AdvertisementIndex() {
   const [limit, setLimit] = useState(10)
   const [searchTerm, setSearchTerm] = useState('')
 
+  const [searchParams, setSearchParams] = useSearchParams();
+
+
+  const { register, handleSubmit, reset } = useForm({
+    defaultValues: {
+      serach: searchParams.get("search") || ""
+    }
+  })
+
+
+
+
   useEffect(() => {
     fetchAdvertisements()
-  }, [currentPage, limit, searchTerm])
+  }, [currentPage, limit, searchParams])
 
   const fetchAdvertisements = async () => {
     try {
       setLoading(true)
+
+      const query ={
+        page: searchParams.get('page') || 1,
+        limit: searchParams.get('limit') || 10,
+        search: searchParams.get('search') || "",
+      }
+
+          const queryString = new URLSearchParams(query).toString();
+
       const token = localStorage.getItem('token')
-      
+
       if (!token) {
         setError('Authentication token not found. Please login again.')
         return
       }
 
-      const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/admin/advertisements`, {
+      const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/admin/advertisements?${queryString}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
         },
-        params: {
-          page: currentPage,
-          limit: limit,
-          search: searchTerm
-        }
+       
       })
-      
+
       if (response.data.success) {
         setAdvertisements(response.data.data.docs)
         setTotalPages(response.data.data.totalPages || 1)
@@ -69,10 +87,15 @@ export default function AdvertisementIndex() {
     setCurrentPage(1)
   }
 
-  const handleSearch = (e) => {
-    setSearchTerm(e.target.value)
-    setCurrentPage(1)
-  }
+
+
+  const onSubmit = (data) => {
+    const params = new URLSearchParams();
+    params.set("page", 1);
+    params.set("search", data.search.trim());
+
+    setSearchParams(params)
+  };
 
   const getStatusBadge = (status) => {
     const statusColors = {
@@ -89,7 +112,7 @@ export default function AdvertisementIndex() {
     const maxVisiblePages = 5
     let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2))
     let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1)
-    
+
     if (endPage - startPage + 1 < maxVisiblePages) {
       startPage = Math.max(1, endPage - maxVisiblePages + 1)
     }
@@ -167,27 +190,35 @@ export default function AdvertisementIndex() {
       </div>
 
       {/* Search and Actions */}
-      <div className="flex flex-col sm:flex-row gap-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+
         <div className="flex-1">
-          <div className="form-control">
-            <div className="input-group">
-              <input
-                type="text"
-                placeholder="Search advertisements..."
-                className="input input-bordered flex-1"
-                value={searchTerm}
-                onChange={handleSearch}
-              />
-              <button className="btn btn-square">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="form-control">
+              <div className="input-group">
+                <input
+                  type="text"
+                  {...register('search')}
+                  placeholder="Search advertisements..."
+                  className="input input-bordered flex-1"
+
+
+                />
+                <button className="btn btn-square border border-gray-300  ml-2"
+                  type='submit'
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+              </div>
             </div>
-          </div>
+          </form>
         </div>
+
+
         <div className="flex gap-2">
-          <select 
+          <select
             className="select select-bordered"
             value={limit}
             onChange={(e) => handleLimitChange(Number(e.target.value))}
@@ -197,7 +228,7 @@ export default function AdvertisementIndex() {
             <option value={50}>50 per page</option>
             <option value={100}>100 per page</option>
           </select>
-        
+
         </div>
       </div>
 
@@ -329,7 +360,7 @@ export default function AdvertisementIndex() {
               </tbody>
             </table>
           </div>
-          
+
           {advertisements.length === 0 && (
             <div className="text-center py-12">
               <div className="text-gray-400 mb-4">
@@ -349,7 +380,7 @@ export default function AdvertisementIndex() {
 
       {/* Pagination */}
       {totalPages > 1 && renderPagination()}
-      
+
       {/* Pagination Info */}
       {advertisements.length > 0 && (
         <div className="text-center text-sm text-gray-500 mt-4">

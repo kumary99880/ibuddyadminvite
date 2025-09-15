@@ -12,7 +12,7 @@ export const AppProvider = ({ children }) => {
    const [showSidebar, setShowSidebar] = useState(false)
 
    const toggleSidebar=()=>{
-
+        alert("hello")
          setShowSidebar(!showSidebar)
     }
 

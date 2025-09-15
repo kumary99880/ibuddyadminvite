@@ -28,7 +28,7 @@ export default function AdvertismentDetail() {
         return
       }
 
-      const response = await axios.get(`https://backend.imergebuddy.com/admin/advertisements/${id}`, {
+      const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/admin/advertisements/${id}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'

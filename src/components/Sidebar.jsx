@@ -4,23 +4,23 @@ import SidebarLink from './SidebarLink'
 import { Link } from 'react-router'
 import useApp from '../contexts/AppContext'
 
-export default function Sidebar({ mobile = false, showMobileSidebar=false, user ,onClose }) {
-    const {showSidebar,toggleSidebar,closeSidebar}=useApp()
+export default function Sidebar({ mobile = false, showMobileSidebar=false, user ,onClose,setSidebarOpen,sidebarOpen,toggleSidebar }) {
+    const {showSidebar,closeSidebar}=useApp()
 
     return (
-        <div className={`left-0 top-0 bottom-0 h-screen fixed w-[18%] 2xl:w-[15%] z-40 block md:block`}>
+        <div className={`left-0 top-0 bottom-0 h-screen fixed sm:w-[25%] md:w-[20%] xl:w-[18%] 2xl:w-[15%] z-40 block md:block `}>
             <aside className="h-full bg-base-200 shadow-xl flex flex-col">
                 {/* Header */}
                 <div className="flex items-center justify-between p-4 border-b border-base-300">
                     <Link to="/dashboard" className="flex items-center space-x-2">
                         <img src='/images/logo.png' alt="Logo" className='h-8 w-auto' />
                     </Link>
-                    <button 
-                        className="btn btn-ghost btn-sm md:hidden"
-                        onClick={closeSidebar}
-                    >
-                        <X size={18} />
-                    </button>
+                        <button 
+                            className={`${sidebarOpen ? 'btn btn-ghost btn-sm md:hidden' : ''}`}
+                            onClick={toggleSidebar}
+                        >
+                            <X size={18} />
+                        </button>
                 </div>
 
                 {/* Navigation Menu */}

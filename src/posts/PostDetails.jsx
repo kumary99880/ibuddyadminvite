@@ -44,7 +44,7 @@ export default function PostDetails() {
 
     const getContests = () => {
         console.log('getting contests', localStorage.getItem('token'))
-        axios.get(import.meta.env.VITE_BASE_URL+'/admin/contests?pagination=false', {
+        axios.get(import.meta.env.VITE_BASE_URL + '/admin/contests?pagination=false', {
             headers: {
                 Authorization: 'Bearer ' + localStorage.getItem('token')
             }
@@ -57,7 +57,7 @@ export default function PostDetails() {
 
     const getPost = async () => {
         try {
-            const response = await axios.get(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id, {
+            const response = await axios.get(import.meta.env.VITE_BASE_URL + '/admin/posts/' + id, {
                 headers: {
                     Authorization: 'Bearer ' + localStorage.getItem('token')
                 }
@@ -82,12 +82,12 @@ export default function PostDetails() {
                 <div className='rounded flex items-start gap-5'>
                     <div className='bg-white w-1/2'>
                         <Replay
-                        
+
                             options={{
-                                
+
                                 controls: {
-                                    qualitySelectionStrategy:'fix-bitrate',
-                                    includeControls:[
+                                    qualitySelectionStrategy: 'fix-bitrate',
+                                    includeControls: [
                                         'qualitySelector',
                                         'playPauseButton',
                                         'timeline',
@@ -104,14 +104,14 @@ export default function PostDetails() {
 
                         </Replay>
 
-                     
-                   <div className='mt-5 px-4 mb-5'>
-                   <a href={post.ovideo_url} 
-                   target='_blank'
-                   className='mt-3 flex items-center gap-3 hover:text-blue-600 duration-300'>
-                    <Download size={17} />
-                    Download Video</a>
-                   </div>
+
+                        <div className='mt-5 px-4 mb-5'>
+                            <a href={post.ovideo_url}
+                                target='_blank'
+                                className='mt-3 flex items-center gap-3 hover:text-blue-600 duration-300'>
+                                <Download size={17} />
+                                Download Video</a>
+                        </div>
                     </div>
 
                     <div className='w-1/2'>
@@ -125,8 +125,8 @@ export default function PostDetails() {
                                         // className={` px-3 py-2 cursor-pointer text-sm rounded ${item == selTab ? 'bg-[#CE0058] text-white' : 'bg-neutral-200'}`}
                                         className='btn btn-primary'
 
-                                        >
-                                            {item}</button>
+                                    >
+                                        {item}</button>
                                 })
                             }
                         </div>
@@ -201,11 +201,11 @@ export default function PostDetails() {
 
                                         <div className='mt-3 flex items-center gap-3 mb-3 pb-3 px-3'>
                                             <button
-                                            className='btn btn-primary'
+                                                className='btn btn-primary'
                                                 disabled={changingStatus}
                                                 onClick={() => {
                                                     setChangingStatus(true)
-                                                    axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id + '/change-trending', { trending: !post.trending }, {
+                                                    axios.post(import.meta.env.VITE_BASE_URL + '/admin/posts/' + id + '/change-trending', { trending: !post.trending }, {
                                                         headers: {
                                                             Authorization: 'Bearer ' + localStorage.getItem('token')
                                                         }
@@ -247,31 +247,31 @@ export default function PostDetails() {
 
                                             {post.status != 'Published' &&
                                                 <button
-                                                className='btn btn-primary'
-                                                 onClick={() => {
-                                                    axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id + '/change-status', { status: 'Published' }, {
-                                                        headers: {
-                                                            Authorization: 'Bearer ' + localStorage.getItem('token')
+                                                    className='btn btn-primary'
+                                                    onClick={() => {
+                                                        axios.post(import.meta.env.VITE_BASE_URL + '/admin/posts/' + id + '/change-status', { status: 'Published' }, {
+                                                            headers: {
+                                                                Authorization: 'Bearer ' + localStorage.getItem('token')
+                                                            }
                                                         }
-                                                    }
-                                                    ).then((res) => {
-                                                        const jsonRes = res.data
-                                                        console.log(jsonRes)
-                                                        if (jsonRes.success) {
-                                                            toast.success('Post published')
-                                                            getPost()
-                                                        }
-                                                    })
-                                                }}>
+                                                        ).then((res) => {
+                                                            const jsonRes = res.data
+                                                            console.log(jsonRes)
+                                                            if (jsonRes.success) {
+                                                                toast.success('Post published')
+                                                                getPost()
+                                                            }
+                                                        })
+                                                    }}>
                                                     Publish
                                                 </button>
                                             }
 
                                             {post.status != 'Rejected' && post.status != 'Published' && <button
-                                            className='btn btn-primary'
-                                             onClick={() => {
-                                                setShowRejectModal(true)
-                                            }}>
+                                                className='btn btn-primary'
+                                                onClick={() => {
+                                                    setShowRejectModal(true)
+                                                }}>
                                                 Reject
                                             </button>}
                                         </div>
@@ -323,11 +323,11 @@ export default function PostDetails() {
                         </div>
 
                         <button
-                        className='btn btn-primary'
+                            className='btn btn-primary'
                             disabled={changingContest}
                             onClick={() => {
                                 setChangingContest(true)
-                                axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + post._id + '/change-contest', { contest_id: contestId }, {
+                                axios.post(import.meta.env.VITE_BASE_URL + '/admin/posts/' + post._id + '/change-contest', { contest_id: contestId }, {
                                     headers: {
                                         Authorization: 'Bearer ' + localStorage.getItem('token')
                                     }
@@ -373,11 +373,11 @@ export default function PostDetails() {
                         </div>
 
                         <button
-                        className='btn btn-primary'
+                            className='btn btn-primary'
                             disabled={changingStatus}
                             onClick={() => {
                                 setChangingStatus(true)
-                                axios.post(import.meta.env.VITE_BASE_URL+'/admin/posts/' + id + '/change-status', { status: 'Rejected', reason: reason }, {
+                                axios.post(import.meta.env.VITE_BASE_URL + '/admin/posts/' + id + '/change-status', { status: 'Rejected', reason: reason }, {
                                     headers: {
                                         Authorization: 'Bearer ' + localStorage.getItem('token')
                                     }
