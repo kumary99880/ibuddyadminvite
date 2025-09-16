@@ -141,7 +141,7 @@ export default function PostsIndex() {
     return (
         <div className="p-6 space-y-6 bg-base-100 min-h-screen">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row  items-center justify-between">
+            <div className="flex flex-col md:flex-row space-y-6 md:space-y-0 items-center justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
                         <Image className="text-primary" size={32} />

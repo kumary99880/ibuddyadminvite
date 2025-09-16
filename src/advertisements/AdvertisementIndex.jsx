@@ -257,7 +257,7 @@ export default function AdvertisementIndex() {
         <div className="card-body p-0">
           <div className="overflow-x-auto">
             <table className="table table-zebra">
-              <thead>
+              <thead className='bg-primary text-primary-content'>
                 <tr>
                   <th>Advertisement</th>
                   <th>User</th>

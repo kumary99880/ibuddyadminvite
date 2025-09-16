@@ -1,277 +1,260 @@
-import React from 'react'
-import { Box, Circle, Download, Grid, Home, Image, List, Menu, Percent, Plus, ShoppingBag, Speaker, Users, X, ChevronRight, Ticket, TicketCheck, Proportions, ClipboardList, CreditCard } from 'lucide-react'
-import SidebarLink from './SidebarLink'
-import { Link } from 'react-router'
-import useApp from '../contexts/AppContext'
+import React, { useEffect, useState } from "react";
+import {
+  Box,
+  Circle,
+  Download,
+  Grid,
+  Home,
+  Image,
+  Menu,
+  Percent,
+  Speaker,
+  Users,
+  X,
+  ChevronRight,
+  Ticket,
+  TicketCheck,
+  Proportions,
+  ClipboardList,
+  CreditCard,
+} from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router";
+import useApp from "../contexts/AppContext";
 
-export default function Sidebar({ mobile = false, showMobileSidebar=false, user ,onClose,setSidebarOpen,sidebarOpen,toggleSidebar }) {
-    const {showSidebar,closeSidebar}=useApp()
+export default function Sidebar({ sidebarOpen, toggleSidebar }) {
+  const { closeSidebar } = useApp();
+  const [openMenu, setOpenMenu] = useState(null);
+  const location = useLocation();
 
-    return (
-        <div className={`left-0 top-0 bottom-0 h-screen fixed sm:w-[25%] md:w-[20%] xl:w-[18%] 2xl:w-[15%] z-40 block md:block `}>
-            <aside className="h-full bg-base-200 shadow-xl flex flex-col">
-                {/* Header */}
-                <div className="flex items-center justify-between p-4 border-b border-base-300">
-                    <Link to="/dashboard" className="flex items-center space-x-2">
-                        <img src='/images/logo.png' alt="Logo" className='h-8 w-auto' />
-                    </Link>
-                        <button 
-                            className={`${sidebarOpen ? 'btn btn-ghost btn-sm md:hidden' : ''}`}
-                            onClick={toggleSidebar}
-                        >
-                            <X size={18} />
-                        </button>
-                </div>
+  const toggleMenu = (menuName) => {
+    setOpenMenu((prev) => (prev === menuName ? null : menuName));
+  };
 
-                {/* Navigation Menu */}
-                <div className="p-4 px-2 overflow-y-auto flex-1">
-                    <ul className="menu w-full">
-                        {/* Dashboard */}
-                        <li>
-                            <Link to="/dashboard" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <Grid size={18} />
-                                <span>Dashboard</span>
-                            </Link>
-                        </li>
+  const menuItems = [
+    { type: "link", name: "dashboard", label: "Dashboard", icon: Grid, path: "/dashboard" },
+    {
+      type: "submenu",
+      name: "contests",
+      label: "Contests",
+      icon: Box,
+      children: [
+        { label: "All Contests", path: "/contests" },
+        { label: "Create Contest", path: "/contest/create" },
+      ],
+    },
+    {
+      type: "submenu",
+      name: "notifications",
+      label: "Notifications",
+      icon: Speaker,
+      children: [
+        { label: "All Notifications", path: "/notifications" },
+        { label: "Send Notifications", path: "/notification/create" },
+      ],
+    },
+    { type: "link", name: "posts", label: "Posts", icon: Image, path: "/posts" },
+    { type: "link", name: "users", label: "Users", icon: Users, path: "/users" },
+    { type: "link", name: "vouchers", label: "Manage Vouchers", icon: TicketCheck, path: "/vouchers" },
 
-                        {/* Contests */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Box size={18} />
-                                    <span className='flex-1'>Contests</span>
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/contests" className="block p-2 rounded hover:bg-base-300 transition-colors">All Contests</Link></li>
-                                    <li><Link to="/contests/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Create Contest</Link></li>
-                                </ul>
-                            </details>
-                        </li>
+    {
+      type: "submenu",
+      name: "events",
+      label: "Events",
+      icon: Menu,
+      children: [
+        { label: "All Events", path: "/events" },
+        { label: "Create Events", path: "/event/create" },
+        { label: "Event Categories", path: "/event/categories" },
+      ],
+    },
 
-                        {/* Notifications */}
-                        <li>
-                            <details className="group">
-                                <summary className="w-full flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Speaker size={18} />
-                                    <span className='flex-1'>Notifications</span>
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/notifications" className="block p-2 rounded hover:bg-base-300 transition-colors">All Notifications</Link></li>
-                                    <li><Link to="/notifications/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Send Notifications</Link></li>
-                                </ul>
-                            </details>
-                        </li>
+    {
+      type: "submenu",
+      name: "Event Tickets",
+      label: "Tickets",
+      icon: Ticket,
+      children: [{ label: "All Events Tickets", path: "/tickets" }],
+    },
 
-                        {/* Posts */}
-                        <li>
-                            <Link to="/posts" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <Image size={18} />
-                                <span>Posts</span>
-                            </Link>
-                        </li>
+    {
+      type: "submenu",
+      name: "Reports",
+      label: "Reports",
+      icon: Proportions,
+      children: [{ label: "Users Reports", path: "/users-report" }],
+    },
 
-                        {/* Users */}
-                        <li>
-                            <Link to="/users" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <Users size={18} />
-                                <span>Users</span>
-                            </Link>
-                        </li>
+    { type: "link", name: "link-clicks", label: "Download Link Clicks", icon: Download, path: "/link-clicks" },
+    { type: "link", name: "transactions", label: "Transactions", icon: CreditCard, path: "/transactions" },
 
-                        {/* Vouchers */}
-                        <li>
-                            <Link to="/vouchers" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <TicketCheck size={18} />
-                                
-                                <span>Manage Vouchers</span>
-                            </Link>
-                        </li>
+    {
+      type: "submenu",
+      name: "gift-card-brands",
+      label: "Gift Cards",
+      icon: Percent,
+      children: [
+        { label: "Manage Brands", path: "/gift-card-brands" },
+        { label: "Manage Gift Card Variants", path: "/gift-card-variants" },
+        { label: "Bulk Upload Gift Cards", path: "/gift-cards-bulk-upload" },
+      ],
+    },
 
-                        {/* Events Management */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Menu size={18} />
-                                    <span className='flex-1'>Events Management</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/events" className="block p-2 rounded hover:bg-base-300 transition-colors">All Events</Link></li>
-                                    <li><Link to="/events/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Event Participations</Link></li>
-                                    <li><Link to="/events/categories" className="block p-2 rounded hover:bg-base-300 transition-colors">Event Categories</Link></li>
-                                </ul>
-                            </details>
-                        </li>
+    { type: "link", name: "spinners", label: "Manage Spin & Win", icon: Circle, path: "/spinners" },
 
-                          {/* Events Ticket */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Ticket size={18} />
-                                    <span className='flex-1'>Events Tickets</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/tickets" className="block p-2 rounded hover:bg-base-300 transition-colors">All Tickets</Link></li>
+    {
+      type: "submenu",
+      name: "advertisements",
+      label: "Advertisements",
+      icon: Image,
+      children: [{ label: "Manage Ads", path: "/advertisements" }],
+    },
 
-                                </ul>
-                            </details>
-                        </li>
+    {
+      type: "submenu",
+      name: "targets",
+      label: "Tasks & Missions",
+      icon: ClipboardList,
+      children: [{ label: "Targets", path: "/targets" }],
+    },
 
+    {
+      type: "submenu",
+      name: "businesses",
+      label: "Manage Businesses",
+      icon: Percent,
+      children: [
+        { label: "All Businesses", path: "/businesses" },
+        { label: "Business Categories", path: "/business/categories" },
+      ],
+    },
 
+    {
+      type: "submenu",
+      name: "coupons",
+      label: "Coupons",
+      icon: Percent,
+      children: [
+        { label: "All Coupons", path: "/coupons" },
+        { label: "Create new coupon", path: "/coupon/create" },
+      ],
+    },
 
-                          <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Proportions size={18} />
-                                   
-                                    <span className='flex-1'>Reports</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/users-report" className="block p-2 rounded hover:bg-base-300 transition-colors">Users Report</Link></li>
-                                   
-                                </ul>
-                            </details>
-                        </li>
+    {
+      type: "submenu",
+      name: "masters",
+      label: "Masters",
+      icon: Percent,
+      children: [
+        { label: "Contest Categories", path: "/contest-categories" },
+        { label: "App Slides", path: "/slides" },
+      ],
+    },
+  ];
 
-                        {/* Shops */}
+  // ✅ Expand submenu on reload if a child is active
+  useEffect(() => {
+    let activeMenu = null;
+    menuItems.forEach((item) => {
+      if (item.type === "submenu") {
+        const isChildActive = item.children.some((c) =>
+          location.pathname.startsWith(c.path)
+        );
+        if (isChildActive) {
+          activeMenu = item.name;
+        }
+      }
+    });
+    setOpenMenu(activeMenu);
+  }, [location.pathname]);
 
-                        {/* <li>
-                            <Link to="/shops" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <ShoppingBag size={18} />
-                                <span>Shops</span>
-                            </Link>
-                        </li> */}
-
-                        {/* Download Link Clicks */}
-                        
-                        <li>
-                            <Link to="/link-clicks" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <Download size={18} />
-                                <span>Download Link Clicks</span>
-                            </Link>
-                        </li>
-
-                        {/* Transactions */}
-                        <li>
-                            <Link to="/transactions" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <CreditCard size={18} />
-                               
-                                <span>Transactions</span>
-                            </Link>
-                        </li>
-
-                        {/* Event Bookings */}
-                        {/* <li>
-                            <Link to="/event-orders" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <List size={18} />
-                                <span>Event Bookings</span>
-                            </Link>
-                        </li> */}
-
-                        {/* Gift Cards */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Percent size={18} />
-                                    <span className='flex-1'>Gift Cards</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/gift-card-brands" className="block p-2 rounded hover:bg-base-300 transition-colors">Manage Brands</Link></li>
-                                    <li><Link to="/gift-card-variants" className="block p-2 rounded hover:bg-base-300 transition-colors">Manage Gift Card Variants</Link></li>
-                                    <li><Link to="/gift-cards-bulk-upload" className="block p-2 rounded hover:bg-base-300 transition-colors">Bulk Upload Gift Cards</Link></li>
-                                </ul>
-                            </details>
-                        </li>
-
-                        {/* Spin & Win */}
-                        <li>
-                            <Link to="/spinners" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all">
-                                <Circle size={18} />
-                                <span>Manage Spin & Win</span>
-                            </Link>
-                        </li>
-
-                        {/* Advertisements */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Image size={18} />
-                                    <span className='flex-1'>Advertisements</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/advertisements" className="block p-2 rounded hover:bg-base-300 transition-colors">Manage Ads</Link></li>
-                                </ul>
-                            </details>
-                        </li>
-
-                        {/* Tasks & Missions */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <ClipboardList size={18} />
-                                
-                                    <span className='flex-1'>Tasks & Missions</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/targets" className="block p-2 rounded hover:bg-base-300 transition-colors">Targets</Link></li>
-                                  
-                                </ul>
-                            </details>
-                        </li>
-
-                        {/* Manage Businesses */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Percent size={18} />
-                                    <span className='flex-1'>Manage Businesses</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/businesses" className="block p-2 rounded hover:bg-base-300 transition-colors">All Businesses</Link></li>
-                                    <li><Link to="/business/categories" className="block p-2 rounded hover:bg-base-300 transition-colors">Business Categories</Link></li>
-                                   
-                                </ul>
-                            </details>
-                        </li>
-
-                        {/* Coupons */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Percent size={18} />
-                                    <span className='flex-1'>Coupons</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/coupons" className="block p-2 rounded hover:bg-base-300 transition-colors">All Coupons</Link></li>
-                                    <li><Link to="/coupons/create" className="block p-2 rounded hover:bg-base-300 transition-colors">Create new coupon</Link></li>
-                                </ul>
-                            </details>
-                        </li>
-
-                        {/* Masters */}
-                        <li>
-                            <details className="group">
-                                <summary className="flex items-center space-x-3 p-3 rounded-lg hover:bg-primary hover:text-primary-content transition-all cursor-pointer">
-                                    <Grid size={17} />
-                                    <span className='flex-1'>Masters</span>
-                                    
-                                </summary>
-                                <ul className="ml-8 mt-2 space-y-1">
-                                    <li><Link to="/contest-categories" className="block p-2 rounded hover:bg-base-300 transition-colors">Contest Categories</Link></li>
-                                    <li><Link to="/slides" className="block p-2 rounded hover:bg-base-300 transition-colors">App Slides</Link></li>
-                                </ul>
-                            </details>
-                        </li>
-                    </ul>
-                </div>
-            </aside>
+  return (
+    <div className="left-0 top-0 bottom-0 h-screen fixed sm:w-[25%] md:w-[20%] xl:w-[18%] 2xl:w-[15%] z-40 block">
+      <aside className="h-full bg-base-200 shadow-xl flex flex-col">
+        {/* Header */}
+        <div className="flex items-center justify-between p-4 border-b border-base-300">
+          <Link to="/dashboard" className="flex items-center space-x-2">
+            <img src="/images/logo.png" alt="Logo" className="h-8 w-auto" />
+          </Link>
+          <button className="btn btn-ghost btn-sm md:hidden" onClick={toggleSidebar}>
+            <X size={18} />
+          </button>
         </div>
-    )
+
+        {/* Navigation Menu */}
+        <div className="p-4 px-2 overflow-y-auto flex-1">
+          <ul className="menu w-full">
+            {menuItems.map((item) => {
+              const Icon = item.icon;
+
+              if (item.type === "link") {
+                return (
+                  <li key={item.name}>
+                    <NavLink
+                      to={item.path}
+                      className={({ isActive }) =>
+                        `flex items-center space-x-3 p-3 rounded-lg transition-all ${
+                          isActive
+                            ? "bg-primary text-primary-content"
+                            : "hover:bg-base-300"
+                        }`
+                      }
+                    >
+                      <Icon size={18} />
+                      <span>{item.label}</span>
+                    </NavLink>
+                  </li>
+                );
+              }
+
+              if (item.type === "submenu") {
+                return (
+                  <li key={item.name}>
+                    {/* parent never highlights, only toggles */}
+                    <button
+                      onClick={() => toggleMenu(item.name)}
+                      className="flex w-full items-center justify-between p-3 rounded-lg transition-all hover:bg-base-300"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon size={18} />
+                        <span>{item.label}</span>
+                      </span>
+                      <ChevronRight
+                        size={16}
+                        className={`transition-transform ${
+                          openMenu === item.name ? "rotate-90" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {openMenu === item.name && (
+                      <ul className="ml-8 mt-2 space-y-1">
+                        {item.children.map((child) => (
+                          <li key={child.path}>
+                            <NavLink
+                              to={child.path}
+                              className={({ isActive }) =>
+                                `block p-2 rounded transition-colors ${
+                                  isActive
+                                    ? "bg-primary text-primary-content"
+                                    : "hover:bg-base-300"
+                                }`
+                              }
+                            >
+                              {child.label}
+                            </NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              }
+
+              return null;
+            })}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  );
 }

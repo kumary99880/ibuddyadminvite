@@ -66,7 +66,7 @@ function App() {
               <Route element={<AdminLayout />}>
                 <Route path='/dashboard' element={<Dashboard />}></Route>
                 <Route path='/contests' element={<ContestIndex />}></Route>
-                <Route path='/contests/create' element={<CreateContest />}></Route>
+                <Route path='/contest/create' element={<CreateContest />}></Route>
                 <Route path='/contests/:id/edit' element={<EditContest />}></Route>
                 <Route path='/contests/:id' element={<ContestDetails />}></Route>
 
@@ -84,7 +84,7 @@ function App() {
                 <Route path='/slides' element={<SlidesIndex />}></Route>
 
                 <Route path='/notifications' element={<NotificationsIndex />}></Route>
-                <Route path='/notifications/create' element={<CreateNotificaiton />}></Route>
+                <Route path='/notification/create' element={<CreateNotificaiton />}></Route>
 
                 <Route path='/vouchers' element={<VoucherIndex />}></Route>
                 <Route path='/vouchers/create' element={<CreateVoucher />}></Route>
@@ -96,7 +96,7 @@ function App() {
                 <Route path='/link-clicks' element={<DownloadLinkIndex />}></Route>
 
                 <Route path='/events' element={<EventsIndex />}></Route>
-                <Route path='/events/create' element={<CreateEvent />}></Route>
+                <Route path='/event/create' element={<CreateEvent />}></Route>
                 <Route path='/events/:id/edit' element={<CreateEvent />}></Route>
                 <Route path='/events/:id' element={<EventView />}></Route>
 
@@ -105,7 +105,7 @@ function App() {
                 <Route path='/tickets/:id' element={<EventTicketView />}></Route>
 
 
-                <Route path='/events/categories' element={<EventCategories />}></Route>
+                <Route path='/event/categories' element={<EventCategories />}></Route>
 
                 <Route path='/gift-card-brands' element={<GiftCardBrandsIndex />}></Route>
 
@@ -126,7 +126,7 @@ function App() {
 
 
                 <Route path='/coupons' element={<CouponsIndex />}></Route>
-                <Route path='/coupons/create' element={<CreateCoupon />}></Route>
+                <Route path='/coupon/create' element={<CreateCoupon />}></Route>
                 <Route path='/coupons/:id/edit' element={<EditCoupon />}></Route>
 
 

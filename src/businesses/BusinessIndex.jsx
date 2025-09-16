@@ -1,23 +1,23 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useSearchParams, Link } from 'react-router'
-import { 
-  Building2, 
-  Users, 
-  Eye, 
-  Edit,
-  Plus,
-  Calendar,
-  Filter,
-  Search,
-  User,
-  Mail,
-  Phone,
-  MapPin,
-  CheckCircle,
-  XCircle,
-  FileText,
-  Tag
+import {
+    Building2,
+    Users,
+    Eye,
+    Edit,
+    Plus,
+    Calendar,
+    Filter,
+    Search,
+    User,
+    Mail,
+    Phone,
+    MapPin,
+    CheckCircle,
+    XCircle,
+    FileText,
+    Tag
 } from 'lucide-react'
 import Pagination from '../components/Pagination'
 
@@ -73,7 +73,7 @@ export default function BusinessIndex() {
                             <div className="stat-value text-primary">{businesses?.totalDocs || 0}</div>
                         </div>
                     </div>
-                   
+
                 </div>
             </div>
 
@@ -139,10 +139,10 @@ export default function BusinessIndex() {
 
                                                 {/* Category */}
                                                 <td>
-                                                    <div className="flex items-center gap-2">
-                                                        <Tag size={16} className="text-warning" />
-                                                        <div>
-                                                            <div className="badge  badge-outline">
+                                                    <div className="flex flex-wrap items-center gap-2 w-auto">
+                                                        <Tag size={16} className="text-warning flex-shrink-0" />
+                                                        <div className="flex-1 min-w-0">
+                                                            <div className="badge badge-outline h-auto p-1 truncate w-full text-ellipsis overflow-hidden">
                                                                 {business.businessCategory?.title}
                                                             </div>
                                                         </div>

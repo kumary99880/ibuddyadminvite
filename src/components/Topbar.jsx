@@ -24,7 +24,7 @@ export default function Topbar({ toggleSidebar, sidebarOpen }) {
                     :
 
                     <Menu size={17}
-                        className={`${sidebarOpen ? 'md:hidden' :'block'}`}
+                        className={`${sidebarOpen ? 'md:hidden' :'block'} btn btn-ghost btn-sm `}
                         onClick={() => {
 
                             toggleSidebar()

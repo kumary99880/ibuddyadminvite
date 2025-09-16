@@ -115,9 +115,10 @@ export default function UploadBulkCouponForm({}) {
 
                 
 
-                <PrimaryButton
+                <button
+                className='btn btn-primary'
                 disabled={isSubmitting}
-                type='submit'>Upload</PrimaryButton>
+                type='submit'>Upload</button>
             </form>
         </div>
     )

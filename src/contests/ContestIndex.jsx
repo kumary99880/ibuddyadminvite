@@ -52,7 +52,7 @@ export default function ContestIndex() {
     return (
         <div className="p-6 space-y-6 bg-base-100 min-h-screen">
             {/* Page Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col md:flex-row space-y-6 md:space-y-0 justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
                         <Trophy className="text-primary" size={32} />
@@ -129,7 +129,7 @@ export default function ContestIndex() {
 
                                                 {/* Type & Status */}
                                                 <td>
-                                                    <div className="space-y-2">
+                                                    <div className="flex items-center gap-1 w-auto">
                                                         <div className={`badge ${item.type === 'free' ? 'badge-success' : 'badge-info'}`}>
                                                             {item.type?.toUpperCase()}
                                                         </div>

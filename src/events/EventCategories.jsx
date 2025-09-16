@@ -72,7 +72,7 @@ export default function EventCategories() {
             className='btn btn-primary'
              onClick={()=>{
                 setShowCreateModal(true)
-            }}>Create new category</button>
+            }}>+ Create New Category</button>
         </div>
         <table className='w-full'>
            <thead>
@@ -111,7 +111,7 @@ export default function EventCategories() {
                         {errors.title && <div className='text-red-500'>{errors.title.message}</div>}
                     </div>
 
-                    <PrimaryButton type='submit' disabled={isSubmitting}>Create</PrimaryButton>
+                    <button className='btn btn-primary' type='submit' disabled={isSubmitting}>Create</button>
                 </form>
             </div>
         </Modal>

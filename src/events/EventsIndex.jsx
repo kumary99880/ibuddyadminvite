@@ -48,16 +48,16 @@ export default function EventsIndex() {
 
       <div className='bg-white rounded'>
 
-        <div className='flex flex-col md:flex-row items-center justify-between p-2 mb-4'>
+        <div className='flex flex-col md:flex-row items-center space-y-6 md:space-y-0 justify-between p-2 mb-4'>
 
-           <div>
-          <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
-            Events Management
-          </h1>
-          <p className="text-base-content/70 mt-1">
-            Manage and monitor all Events
-          </p>
-        </div>
+          <div>
+            <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
+              Events Management
+            </h1>
+            <p className="text-base-content/70 mt-1">
+              Manage and monitor all Events
+            </p>
+          </div>
 
           <button
             className='btn btn-primary'
@@ -67,94 +67,97 @@ export default function EventsIndex() {
             }
           >+ Create new Event</button>
         </div>
-        <table className="table table-zebra">
-          <thead className="bg-primary text-primary-content ">
-            <tr>
-              <TableHead className='font-semibold text-white'>#</TableHead>
-              <TableHead className='font-semibold text-white'>Title</TableHead>
-              <TableHead className='font-semibold text-white'>User</TableHead>
-              <TableHead className='font-semibold text-white'>Created At</TableHead>
-              <TableHead className='font-semibold text-white'>No of interests</TableHead>
-              <TableHead className='font-semibold text-white'>Status</TableHead>
-              <TableHead className='font-semibold text-white'>Action</TableHead>
-            </tr>
-          </thead>
+        <div className='overflow-x-auto'>
+          <table className="table table-zebra">
+            <thead className="bg-primary text-primary-content ">
+              <tr>
+                <TableHead className='font-semibold text-white'>#</TableHead>
+                <TableHead className='font-semibold text-white'>Title</TableHead>
+                <TableHead className='font-semibold text-white'>User</TableHead>
+                <TableHead className='font-semibold text-white'>Created At</TableHead>
+                <TableHead className='font-semibold text-white'>No of interests</TableHead>
+                <TableHead className='font-semibold text-white'>Status</TableHead>
+                <TableHead className='font-semibold text-white'>Action</TableHead>
+              </tr>
+            </thead>
 
-          <tbody>
+            <tbody>
 
-            {
-              events?.docs.map((item, index) => {
-                return <tr>
-                  <TableCell>{index + 1}</TableCell>
-                  <TableCell>
-                    <div className='flex gap-3'>
-                      <img className='rounded h-16 w-16' src={item.image}></img>
-                      <div>
-                        <h4 className='font-semibold'>  {item.title}</h4>
-                        <div className='text-sm'>{item.event_category?.title}</div>
+              {
+                events?.docs.map((item, index) => {
+                  return <tr>
+                    <TableCell>{index + 1}</TableCell>
+                    <TableCell>
+                      <div className='flex gap-3'>
+                        <img className='rounded h-16 w-16' src={item.image}></img>
+                        <div>
+                          <h4 className='font-semibold'>  {item.title}</h4>
+                          <div className='text-sm'>{item.event_category?.title}</div>
+                        </div>
                       </div>
-                    </div>
-                  </TableCell>
+                    </TableCell>
 
-                  <TableCell>
-                    {item.user?.name}
-                  </TableCell>
-
-
-
-                  <TableCell>{item.createdAt}</TableCell>
-
-                  <TableCell>
-                    <Link href={'/admin/event-intrests?event_id=' + item.id} className='text-blue-600 font-semibold'>
-                      {item.no_of_interests}
-                    </Link>
-                  </TableCell>
-
-
-                  <TableCell>
-                    <div className='flex justify-start'>
-                      {item.status == 'Under Review' ?
-                        <div className='bg-warning  flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>
-                        : item.status == 'Approved' ?
-                          <div className='bg-green-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>
-                          :
-                          <div className='bg-red-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>}
-
-                    </div>
-                  </TableCell>
+                    <TableCell>
+                      {item.user?.name}
+                    </TableCell>
 
 
 
-                  <TableCell>
-                    <div className='flex items-center gap-4'>
+                    <TableCell>{item.createdAt}</TableCell>
 
-                      <Link
-                        to={`/events/${item._id}`}
-                        title="View"
-                        className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
-                      >
-                        <Eye size={15}></Eye>
+                    <TableCell>
+                      <Link href={'/admin/event-intrests?event_id=' + item.id} className='text-blue-600 font-semibold'>
+                        {item.no_of_interests}
                       </Link>
-
-                      <span
-                        title="Edit"
-                        className="btn btn-ghost btn-sm text-warning hover:bg-warning hover:text-warning-content"
-
-                        onClick={() => navigate(`/events/${item._id}/edit`)}
-                      >
-                        <SquarePen size={15} />
-                      </span>
-
-                    </div>
+                    </TableCell>
 
 
+                    <TableCell>
+                      <div className='flex justify-start'>
+                        {item.status == 'Under Review' ?
+                          <div className='bg-warning  flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>
+                          : item.status == 'Approved' ?
+                            <div className='bg-green-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>
+                            :
+                            <div className='bg-red-700 flex justify-center items-center text-center px-2 text-nowrap  uppercase py-1 min-w-16 rounded-lg text-white text-xs'>{item.status}</div>}
 
-                  </TableCell>
-                </tr>
-              })
-            }
-          </tbody>
-        </table>
+                      </div>
+                    </TableCell>
+
+
+
+                    <TableCell>
+                      <div className='flex items-center gap-4'>
+
+                        <Link
+                          to={`/events/${item._id}`}
+                          title="View"
+                          className="btn btn-ghost btn-sm text-info hover:bg-info hover:text-info-content"
+                        >
+                          <Eye size={15}></Eye>
+                        </Link>
+
+                        <span
+                          title="Edit"
+                          className="btn btn-ghost btn-sm text-warning hover:bg-warning hover:text-warning-content"
+
+                          onClick={() => navigate(`/events/${item._id}/edit`)}
+                        >
+                          <SquarePen size={15} />
+                        </span>
+
+                      </div>
+
+
+
+                    </TableCell>
+                  </tr>
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+
 
         {/* Pagination */}
         {events && events.docs && events.docs.length > 0 && (
