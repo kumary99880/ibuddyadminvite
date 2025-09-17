@@ -137,7 +137,7 @@ function EventTicketIndex() {
     };
 
     return (
-        <>
+        <div className="p-6 space-y-6 bg-base-100 min-h-screen">
             {/* Page Header */}
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
@@ -337,7 +337,7 @@ function EventTicketIndex() {
                     </div>
                 </Modal>
             </div>
-        </>
+        </div>
     );
 }
 

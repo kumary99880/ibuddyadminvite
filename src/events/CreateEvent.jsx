@@ -171,7 +171,8 @@ export default function CreateEvent() {
   }
 
   return (
-    <div className="relative">
+    <div className='p-6 space-y-6 bg-base-100 min-h-screen'>
+ <div className="relative">
       <div className="w-full pl-0">
         <h4 className="font-semibold text-xl mb-3">
           {id ? 'Edit Event' : 'Create New Event'}
@@ -357,5 +358,7 @@ export default function CreateEvent() {
         </form>
       </div>
     </div>
+    </div>
+   
   )
 }

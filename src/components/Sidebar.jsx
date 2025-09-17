@@ -17,6 +17,8 @@ import {
   Proportions,
   ClipboardList,
   CreditCard,
+  Factory,
+  FolderClosed
 } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router";
 import useApp from "../contexts/AppContext";
@@ -52,7 +54,13 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
         { label: "Send Notifications", path: "/notification/create" },
       ],
     },
+    
+
+   
+
+
     { type: "link", name: "posts", label: "Posts", icon: Image, path: "/posts" },
+    { type: "link", name: "posts", label: "Post Reports", icon: FolderClosed, path: "/post-reports" },
     { type: "link", name: "users", label: "Users", icon: Users, path: "/users" },
     { type: "link", name: "vouchers", label: "Manage Vouchers", icon: TicketCheck, path: "/vouchers" },
 
@@ -121,7 +129,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
       type: "submenu",
       name: "businesses",
       label: "Manage Businesses",
-      icon: Percent,
+      icon: Factory,
       children: [
         { label: "All Businesses", path: "/businesses" },
         { label: "Business Categories", path: "/business/categories" },
@@ -147,6 +155,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
       children: [
         { label: "Contest Categories", path: "/contest-categories" },
         { label: "App Slides", path: "/slides" },
+          { label: "Post Reports Remark", path: "/posts-remarks" },
       ],
     },
   ];

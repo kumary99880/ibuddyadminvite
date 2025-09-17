@@ -41,7 +41,8 @@ export default function CreateCoupon() {
   }
 
   return (
-    <div className="bg-white rounded">
+    <div className='p-6 space-y-6 bg-base-100 min-h-screen'>
+  <div className="bg-white rounded">
       <h1 className='text-xl font-bold px-4 py-4'>Create Coupon</h1>
       <form onSubmit={handleSubmit(onSubmit)} className="p-4">
         <div className="w-full mb-3">
@@ -113,5 +114,7 @@ export default function CreateCoupon() {
         </button>
       </form>
     </div>
+    </div>
+  
   )
 }

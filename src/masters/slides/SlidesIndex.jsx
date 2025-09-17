@@ -112,7 +112,7 @@ export default function SlidesIndex() {
 
     return (
 
-        <div className="">
+        <div className="p-6 space-y-6 bg-base-100 min-h-screen">
             <div className=''>
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">

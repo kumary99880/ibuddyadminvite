@@ -48,6 +48,8 @@ import EventTicketIndex from './EventTickets/EventTicketIndex'
 import EventTicketView from './EventTickets/EventTicketView'
 import DownloadLinkIndex from './DownloadsLink/DownloadLinkIndex'
 import ContestCategoryIndex from './ContestCategory/ContestCategoryIndex'
+import PostreportIndex from './PostReportRemark/PostRemarkIndex'
+import PostReportIndex from './posts/PostReportIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -112,6 +114,11 @@ function App() {
                 {/* spinner */}
                 <Route path='/spinners' element={<SpinnerIndex />}></Route>
                 <Route path='/spinners/create' element={<CreateSpinner />}></Route>
+
+
+                  {/* post remark Reports */}
+                 <Route path='/posts-remarks' element={<PostreportIndex />}></Route>
+                 <Route path='/post-reports' element={<PostReportIndex />}></Route>
 
                 <Route path='/gift-card-variants' element={<VariantsIndex />}></Route>
 

@@ -179,7 +179,7 @@ export default function PostsIndex() {
                     <div className="flex items-center justify-between gap-3 mb-4">
                         <div className='flex gap-4 items-center'>
                             <Filter className="text-primary" size={20} />
-                            <h2 className="card-title">Filter Users</h2>
+                            <h2 className="card-title">Filter Posts</h2>
                         </div>
 
 
@@ -418,11 +418,11 @@ export default function PostsIndex() {
                             )}
 
                             {/* Pagination */}
-                            {posts && posts.docs && posts.docs.length > 0 && (
-                                <div className="border-t border-base-300 p-4">
-                                    <Pagination data={posts} />
-                                </div>
-                            )}
+                              {posts && posts.docs && posts.docs.length > 0 && (
+                                      <div className="border-t border-base-300 p-4">
+                                        <Pagination data={posts} />
+                                      </div>
+                                    )}
                         </>
                     )}
                 </div>

@@ -69,7 +69,7 @@ export default function DownloadLinkIndex() {
 
     return (
 
-        <>
+        <div className='p-6 space-y-6 bg-base-100 min-h-screen'>
             {/* Page Header */}
             <div className="flex items-center justify-between mb-4">
                 <div>
@@ -105,7 +105,7 @@ export default function DownloadLinkIndex() {
                     <div className="flex items-center justify-between gap-3 mb-4">
                         <div className='flex gap-4 items-center'>
                             <Filter className="text-primary" size={20} />
-                            <h2 className="card-title">Filter Users</h2>
+                            <h2 className="card-title">Filter </h2>
                         </div>
                     </div>
 
@@ -210,7 +210,7 @@ export default function DownloadLinkIndex() {
 
             </div>
 
-        </>
+        </div>
 
     )
 }

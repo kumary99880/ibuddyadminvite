@@ -38,7 +38,7 @@ export default function CouponsIndex() {
   }, [searchParams])
 
   return (
-    <div>
+    <div className='p-6 space-y-6 bg-base-100 min-h-screen'>
 
       {/* Page Header */}
       <div className="flex items-center justify-between mb-4">

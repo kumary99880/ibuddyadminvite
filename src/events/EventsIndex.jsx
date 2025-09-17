@@ -44,7 +44,7 @@ export default function EventsIndex() {
     , [searchParmas])
 
   return (
-    <>
+    <div className='p-6 space-y-6 bg-base-100 min-h-screen'>
 
       <div className='bg-white rounded'>
 
@@ -168,7 +168,7 @@ export default function EventsIndex() {
 
       </div>
 
-    </>
+    </div>
 
   )
 }

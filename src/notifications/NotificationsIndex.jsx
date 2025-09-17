@@ -27,9 +27,10 @@ export default function NotificationsIndex() {
         getNotifications(searchParams.get('page') || 1)
     }, [searchParams])
     return (
-        <>
+        <div className='p-6 space-y-6 bg-base-100 min-h-screen'>
+        
             {/* Page Header */}
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center  justify-between mb-4">
                 <div>
                     <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
                         <Speaker className="text-primary" size={32} />
@@ -92,7 +93,7 @@ export default function NotificationsIndex() {
                 )}
 
             </div>
-        </>
+        </div>
 
     )
 }
