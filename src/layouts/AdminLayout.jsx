@@ -18,8 +18,12 @@ export default function AdminLayout() {
   return (
     loggedIn ? <div className='relative'>
 
-      <div className={`${sidebarOpen ? 'md:ml-[18%] 2xl:ml-[15%]' : 'ml-0'
-        }`}>
+      <div
+        className={`md:ml-[18%] 2xl:ml-[15%]
+      ${sidebarOpen ? 'ml-[12%]' : ''}
+        `}
+
+      >
         {
           sidebarOpen && <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} toggleSidebar={toggleSidebar} />
         }
@@ -27,9 +31,7 @@ export default function AdminLayout() {
       </div>
 
 
-
       <Topbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} toggleSidebar={toggleSidebar} />
-
 
 
       <div
@@ -45,3 +47,6 @@ export default function AdminLayout() {
       <Navigate to='/login'></Navigate>
   )
 }
+
+
+

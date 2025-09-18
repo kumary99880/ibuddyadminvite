@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router'
-import { 
-  User, 
-  ArrowLeft, 
-  Mail, 
-  Phone, 
-  Calendar, 
-  MapPin, 
-  Activity, 
-  Users, 
+import {
+  User,
+  ArrowLeft,
+  Mail,
+  Phone,
+  Calendar,
+  MapPin,
+  Activity,
+  Users,
   Award,
   ExternalLink,
   Clock,
@@ -20,6 +20,9 @@ import {
   TrendingUp
 } from 'lucide-react'
 import axios from 'axios'
+import FollowersList from './FollowersList'
+import FollowingList from './FollowingList'
+
 
 export default function UserDetail() {
   const { id } = useParams()
@@ -29,6 +32,9 @@ export default function UserDetail() {
   const [postsLoading, setPostsLoading] = useState(false)
   const [error, setError] = useState(null)
   const [activeTab, setActiveTab] = useState('profile')
+  const [showModal, setShowModal] = useState(false)
+  const [activeFollower, setActiveFollower] = useState("followers");
+
 
   const getUser = async () => {
     try {
@@ -38,7 +44,10 @@ export default function UserDetail() {
           Authorization: 'Bearer ' + localStorage.getItem('token')
         }
       })
+
       setUser(response.data.data)
+
+
     } catch (error) {
       console.error('Error fetching user:', error)
       setError('Failed to load user details')
@@ -62,6 +71,8 @@ export default function UserDetail() {
       setPostsLoading(false)
     }
   }
+
+  // console.log("lksajksa",followers)
 
   useEffect(() => {
     if (id) {
@@ -120,14 +131,14 @@ export default function UserDetail() {
 
       {/* Tabs */}
       <div className="tabs tabs-bordered">
-        <button 
+        <button
           className={`tab tab-lg ${activeTab === 'profile' ? 'tab-active' : ''}`}
           onClick={() => setActiveTab('profile')}
         >
           <User size={16} className="mr-2" />
           Profile Information
         </button>
-        <button 
+        <button
           className={`tab tab-lg ${activeTab === 'posts' ? 'tab-active' : ''}`}
           onClick={() => setActiveTab('posts')}
         >
@@ -139,192 +150,218 @@ export default function UserDetail() {
       {/* Tab Content */}
       {activeTab === 'profile' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* User Profile Card */}
-        <div className="lg:col-span-1">
-          <div className="card bg-base-200 shadow-lg">
-            <div className="card-body text-center">
-              <div className="avatar mx-auto mb-4">
-                <div className="mask mask-circle w-24 h-24">
-                  {user.image ? (
-                    <img src={user.image} alt={user.name} className="object-cover" />
-                  ) : (
-                    <div className="bg-primary/10 w-full h-full flex items-center justify-center">
-                      <User size={32} className="text-primary" />
+          {/* User Profile Card */}
+          <div className="lg:col-span-1">
+            <div className="card bg-base-200 shadow-lg">
+              <div className="card-body text-center">
+                <div className="avatar mx-auto mb-4">
+                  <div className="mask mask-circle w-24 h-24">
+                    {user.image ? (
+                      <img src={user.image} alt={user.name} className="object-cover" />
+                    ) : (
+                      <div className="bg-primary/10 w-full h-full flex items-center justify-center">
+                        <User size={32} className="text-primary" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <h2 className="card-title justify-center text-2xl">{user.name}</h2>
+                <p className="text-base-content/70">@{user.username}</p>
+
+                {/* Stats */}
+                <div className="stats stats-vertical shadow mt-4">
+                  <div className="stat">
+                    <div className="stat-figure text-primary">
+                      <Users size={20} />
                     </div>
-                  )}
-                </div>
-              </div>
-              
-              <h2 className="card-title justify-center text-2xl">{user.name}</h2>
-              <p className="text-base-content/70">@{user.username}</p>
-              
-              {/* Stats */}
-              <div className="stats stats-vertical shadow mt-4">
-                <div className="stat">
-                  <div className="stat-figure text-primary">
-                    <Users size={20} />
-                  </div>
-                  <div className="stat-title">Followers</div>
-                  <div className="stat-value text-primary">{user.followers_count || 0}</div>
-                </div>
-                
-                <div className="stat">
-                  <div className="stat-figure text-secondary">
-                    <Award size={20} />
-                  </div>
-                  <div className="stat-title">Points</div>
-                  <div className="stat-value text-secondary">{user.points || 0}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+                    <div className="stat-title">Followers</div>
+                    <div
+                      className="stat-value text-primary"
+                      onClick={() => {
 
-        {/* Details Cards */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Contact Information */}
-          <div className="card bg-base-200 shadow-lg">
-            <div className="card-body">
-              <h3 className="card-title flex items-center gap-2">
-                <Mail className="text-primary" size={20} />
-                Contact Information
-              </h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                <div className="flex items-center gap-3">
-                  <Phone className="text-info" size={16} />
-                  <div>
-                    <div className="text-sm text-base-content/70">Phone</div>
-                    <div className="font-medium">{user.phone || 'Not provided'}</div>
+                        setShowModal(!showModal)
+                        setActiveFollower('followers')
+                      }}
+                    >
+                      {user.followers_count || 0}
+                    </div>
                   </div>
-                </div>
-                
-                <div className="flex items-center gap-3">
-                  <Mail className="text-info" size={16} />
-                  <div>
-                    <div className="text-sm text-base-content/70">Email</div>
-                    <div className="font-medium">{user.email || 'Not provided'}</div>
+
+
+                  <div className="stat">
+                    <div className="stat-figure text-primary">
+                      <Users size={20} />
+                    </div>
+                    <div className="stat-title">Followering</div>
+                    <div
+                      className="stat-value text-primary"
+                      onClick={() => {
+                        setActiveFollower('following')
+                        setShowModal(!showModal)
+                      }}
+                    >
+                      {user.followings_count || 0}
+                    </div>
+                  </div>
+
+                  <div className="stat">
+                    <div className="stat-figure text-secondary">
+                      <Award size={20} />
+                    </div>
+                    <div className="stat-title">Points</div>
+                    <div className="stat-value text-secondary">{user.points || 0}</div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Personal Information */}
-          <div className="card bg-base-200 shadow-lg">
-            <div className="card-body">
-              <h3 className="card-title flex items-center gap-2">
-                <User className="text-primary" size={20} />
-                Personal Information
-              </h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                <div className="flex items-center gap-3">
-                  <Calendar className="text-warning" size={16} />
-                  <div>
-                    <div className="text-sm text-base-content/70">Age</div>
-                    <div className="font-medium">{user.age || 'Not provided'}</div>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-3">
-                  <User className="text-warning" size={16} />
-                  <div>
-                    <div className="text-sm text-base-content/70">Gender</div>
-                    <div className="font-medium">{user.gender || 'Not provided'}</div>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-3">
-                  <Calendar className="text-success" size={16} />
-                  <div>
-                    <div className="text-sm text-base-content/70">Joined On</div>
-                    <div className="font-medium">{new Date(user.createdAt).toLocaleDateString()}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Activity Information */}
-          {user.login_activity && (
+          {/* Details Cards */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Contact Information */}
             <div className="card bg-base-200 shadow-lg">
               <div className="card-body">
                 <h3 className="card-title flex items-center gap-2">
-                  <Activity className="text-primary" size={20} />
-                  Login Activity
+                  <Mail className="text-primary" size={20} />
+                  Contact Information
                 </h3>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                   <div className="flex items-center gap-3">
-                    <Clock className="text-success" size={16} />
+                    <Phone className="text-info" size={16} />
                     <div>
-                      <div className="text-sm text-base-content/70">Last Login</div>
-                      <div className="font-medium">
-                        {new Date(user.login_activity.createdAt).toLocaleString()}
-                      </div>
+                      <div className="text-sm text-base-content/70">Phone</div>
+                      <div className="font-medium">{user.phone || 'Not provided'}</div>
                     </div>
                   </div>
-                  
-                  {user.login_activity.ip_address && (
-                    <div className="flex items-center gap-3">
-                      <Globe className="text-info" size={16} />
-                      <div>
-                        <div className="text-sm text-base-content/70">IP Address</div>
-                        <div className="font-medium">
-                          <a 
-                            href={`https://whatismyipaddress.com/ip/${user.login_activity.ip_address}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="link link-info flex items-center gap-1"
-                          >
-                            {user.login_activity.ip_address}
-                            <ExternalLink size={12} />
-                          </a>
-                        </div>
-                      </div>
+
+                  <div className="flex items-center gap-3">
+                    <Mail className="text-info" size={16} />
+                    <div>
+                      <div className="text-sm text-base-content/70">Email</div>
+                      <div className="font-medium">{user.email || 'Not provided'}</div>
                     </div>
-                  )}
+                  </div>
                 </div>
               </div>
             </div>
-          )}
 
-          {/* Additional Information */}
-          <div className="card bg-base-200 shadow-lg">
-            <div className="card-body">
-              <h3 className="card-title flex items-center gap-2">
-                <Award className="text-primary" size={20} />
-                Account Status
-              </h3>
-              
-              <div className="mt-4 space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Account Status</span>
-                  <div className="badge badge-success">Active</div>
+            {/* Personal Information */}
+            <div className="card bg-base-200 shadow-lg">
+              <div className="card-body">
+                <h3 className="card-title flex items-center gap-2">
+                  <User className="text-primary" size={20} />
+                  Personal Information
+                </h3>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                  <div className="flex items-center gap-3">
+                    <Calendar className="text-warning" size={16} />
+                    <div>
+                      <div className="text-sm text-base-content/70">Age</div>
+                      <div className="font-medium">{user.age || 'Not provided'}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <User className="text-warning" size={16} />
+                    <div>
+                      <div className="text-sm text-base-content/70">Gender</div>
+                      <div className="font-medium">{user.gender || 'Not provided'}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <Calendar className="text-success" size={16} />
+                    <div>
+                      <div className="text-sm text-base-content/70">Joined On</div>
+                      <div className="font-medium">{new Date(user.createdAt).toLocaleDateString()}</div>
+                    </div>
+                  </div>
                 </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">User ID</span>
-                  <code className="bg-base-300 px-2 py-1 rounded text-sm">{user.id || user._id}</code>
+              </div>
+            </div>
+
+            {/* Activity Information */}
+            {user.login_activity && (
+              <div className="card bg-base-200 shadow-lg">
+                <div className="card-body">
+                  <h3 className="card-title flex items-center gap-2">
+                    <Activity className="text-primary" size={20} />
+                    Login Activity
+                  </h3>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div className="flex items-center gap-3">
+                      <Clock className="text-success" size={16} />
+                      <div>
+                        <div className="text-sm text-base-content/70">Last Login</div>
+                        <div className="font-medium">
+                          {new Date(user.login_activity.createdAt).toLocaleString()}
+                        </div>
+                      </div>
+                    </div>
+
+                    {user.login_activity.ip_address && (
+                      <div className="flex items-center gap-3">
+                        <Globe className="text-info" size={16} />
+                        <div>
+                          <div className="text-sm text-base-content/70">IP Address</div>
+                          <div className="font-medium">
+                            <a
+                              href={`https://whatismyipaddress.com/ip/${user.login_activity.ip_address}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="link link-info flex items-center gap-1"
+                            >
+                              {user.login_activity.ip_address}
+                              <ExternalLink size={12} />
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Profile Completion</span>
-                  <div className="flex items-center gap-2">
-                    <progress 
-                      className="progress progress-primary w-20" 
-                      value={calculateProfileCompletion(user)} 
-                      max="100"
-                    ></progress>
-                    <span className="text-sm">{calculateProfileCompletion(user)}%</span>
+              </div>
+            )}
+
+            {/* Additional Information */}
+            <div className="card bg-base-200 shadow-lg">
+              <div className="card-body">
+                <h3 className="card-title flex items-center gap-2">
+                  <Award className="text-primary" size={20} />
+                  Account Status
+                </h3>
+
+                <div className="mt-4 space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Account Status</span>
+                    <div className="badge badge-success">Active</div>
+                  </div>
+
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">User ID</span>
+                    <code className="bg-base-300 px-2 py-1 rounded text-sm">{user.id || user._id}</code>
+                  </div>
+
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Profile Completion</span>
+                    <div className="flex items-center gap-2">
+                      <progress
+                        className="progress progress-primary w-20"
+                        value={calculateProfileCompletion(user)}
+                        max="100"
+                      ></progress>
+                      <span className="text-sm">{calculateProfileCompletion(user)}%</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
       )}
 
       {/* Posts Tab */}
@@ -335,7 +372,7 @@ export default function UserDetail() {
               <Image className="text-primary" size={20} />
               User Posts
             </h3>
-            
+
             {postsLoading ? (
               <div className="flex items-center justify-center py-12">
                 <span className="loading loading-spinner loading-lg text-primary"></span>
@@ -372,13 +409,13 @@ export default function UserDetail() {
                             </div>
                           </div>
                         </td>
-                        
+
                         <td>
                           <div className="text-sm">
                             {post.contest?.title || 'No Contest'}
                           </div>
                         </td>
-                        
+
                         <td>
                           <div className="flex flex-col gap-1">
                             <div className="flex items-center gap-2 text-xs">
@@ -395,7 +432,7 @@ export default function UserDetail() {
                             </div>
                           </div>
                         </td>
-                        
+
                         <td>
                           <div className="flex flex-col gap-1">
                             <div className="badge badge-sm badge-outline">
@@ -414,7 +451,7 @@ export default function UserDetail() {
                             )}
                           </div>
                         </td>
-                        
+
                         <td>
                           <div className="text-sm">
                             {new Date(post.createdAt).toLocaleDateString()}
@@ -422,13 +459,13 @@ export default function UserDetail() {
                         </td>
 
                         <td>
-                            <span className={`badge badge-sm ${post.is_boosted ? 'badge-success' : 'badge-secondary'}`}>
-                                {post.boost ? 'Boosted' : 'Not Boosted'}
-                            </span>
+                          <span className={`badge badge-sm ${post.is_boosted ? 'badge-success' : 'badge-secondary'}`}>
+                            {post.boost ? 'Boosted' : 'Not Boosted'}
+                          </span>
                         </td>
-                        
+
                         <td>
-                          <Link 
+                          <Link
                             to={`/posts/${post._id}`}
                             className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
                           >
@@ -451,6 +488,27 @@ export default function UserDetail() {
           </div>
         </div>
       )}
+
+
+      {/* Followers List Data */}
+      {showModal && (
+        activeFollower === "followers" ? (
+          <FollowersList
+            setShowModal={setShowModal}
+            showModal={showModal}
+            id={id}
+            activeFollower={activeFollower}
+          />
+        ) : (
+          <FollowingList
+            setShowModal={setShowModal}
+            showModal={showModal}
+            id={id}
+            activeFollower={activeFollower}
+          />
+        )
+      )}
+
     </div>
   )
 }

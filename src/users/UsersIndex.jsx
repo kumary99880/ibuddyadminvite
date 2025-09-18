@@ -4,19 +4,20 @@ import axios from 'axios'
 import Pagination from '../components/Pagination'
 import { useSearchParams, Link } from 'react-router'
 import { useForm } from 'react-hook-form'
-import InputLabel from '../components/InputLabel'
-import TextBox from '../components/TextBox'
-import Select from '../components/Select'
-import PrimaryButton from '../components/PrimaryButton'
+
 
 export default function UsersIndex() {
 
   const [users, setUsers] = useState(null)
 
   const [searchParams, setSearchParams] = useSearchParams()
+
+
+
   const [showDate, setShowDate] = useState(false);
 
   const [loading, setLoading] = useState(true)
+
   const getUsers = async () => {
     try {
       setLoading(true)
@@ -31,16 +32,19 @@ export default function UsersIndex() {
       console.log(jsonRes)
       setUsers(jsonRes.data)
 
+
+
     } catch (error) {
 
     } finally {
-      setLoading(false)  
+      setLoading(false)
     }
   }
 
   useEffect(() => {
     getUsers()
   }, [searchParams])
+
 
 
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({
@@ -59,57 +63,57 @@ export default function UsersIndex() {
     if (!confirmDownload) return;
 
     try {
-        // ✅ Get filters from URL
-        const period = searchParams.get("period") || "All";
-        const from = searchParams.get("from") || "";
-        const to = searchParams.get("to") || "";
-        const q = searchParams.get("q") || ""; 
-        const sortBy = searchParams.get("sortBy") || "";
-        const sortOrder = searchParams.get("sortOrder") || "";
+      // ✅ Get filters from URL
+      const period = searchParams.get("period") || "All";
+      const from = searchParams.get("from") || "";
+      const to = searchParams.get("to") || "";
+      const q = searchParams.get("q") || "";
+      const sortBy = searchParams.get("sortBy") || "";
+      const sortOrder = searchParams.get("sortOrder") || "";
 
-        // ✅ Build query
-        const queryParams = new URLSearchParams();
-        if (period && period !== "All") queryParams.append("period", period);
-        if (from) queryParams.append("from", from);
-        if (to) queryParams.append("to", to);
-        if (q) queryParams.append("q", q);
-        if (sortBy) queryParams.append("sortBy", sortBy);
-        if (sortOrder) queryParams.append("sortOrder", sortOrder);
+      // ✅ Build query
+      const queryParams = new URLSearchParams();
+      if (period && period !== "All") queryParams.append("period", period);
+      if (from) queryParams.append("from", from);
+      if (to) queryParams.append("to", to);
+      if (q) queryParams.append("q", q);
+      if (sortBy) queryParams.append("sortBy", sortBy);
+      if (sortOrder) queryParams.append("sortOrder", sortOrder);
 
-        // ✅ API call
-        const response = await axios.get(
-            `${import.meta.env.VITE_BASE_URL}/admin/download-users?${queryParams.toString()}`,
-            {
-                headers: { Authorization: "Bearer " + localStorage.getItem("token") },
-                responseType: "blob", // important for excel
-            }
-        );
-
-        // ✅ Handle JSON error disguised as blob
-        const contentType = response.headers["content-type"];
-        if (contentType && contentType.includes("application/json")) {
-            const text = await response.data.text();
-            const errorJson = JSON.parse(text);
-            toast.error(errorJson.message || "Download failed");
-            return;
+      // ✅ API call
+      const response = await axios.get(
+        `${import.meta.env.VITE_BASE_URL}/admin/download-users?${queryParams.toString()}`,
+        {
+          headers: { Authorization: "Bearer " + localStorage.getItem("token") },
+          responseType: "blob", // important for excel
         }
+      );
 
-        // ✅ Trigger file download
-        const url = window.URL.createObjectURL(new Blob([response.data]));
-        const link = document.createElement("a");
-        link.href = url;
-        link.setAttribute("download", "users.xlsx");
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        window.URL.revokeObjectURL(url);
+      // ✅ Handle JSON error disguised as blob
+      const contentType = response.headers["content-type"];
+      if (contentType && contentType.includes("application/json")) {
+        const text = await response.data.text();
+        const errorJson = JSON.parse(text);
+        toast.error(errorJson.message || "Download failed");
+        return;
+      }
 
-        toast.success("Users downloaded successfully ✅");
+      // ✅ Trigger file download
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "users.xlsx");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+
+      toast.success("Users downloaded successfully ✅");
     } catch (error) {
-        console.error("Error downloading users:", error);
-        toast.error(error.response?.data?.message || "Something went wrong");
+      console.error("Error downloading users:", error);
+      toast.error(error.response?.data?.message || "Something went wrong");
     }
-};
+  };
 
 
 
@@ -313,15 +317,19 @@ export default function UsersIndex() {
 
                         {/* Stats */}
                         <td>
-                          <div className="flex flex-col gap-1 w-[80px] ">
-                            <div className="badge badge-primary badge-sm">
+                          <div className="flex flex-col  gap-2 w-[120px]">
+                            <div className="flex bg-primary justify-center items-center text-sm text-white rounded-full">
                               {item.followers_count} followers
                             </div>
-                            <div className="badge badge-secondary badge-sm">
+                            <div className="flex bg-secondary justify-center text-sm items-center text-white rounded-full">
                               {item.points} points
                             </div>
                           </div>
                         </td>
+
+
+
+
 
                         {/* Demographics */}
                         <td>
@@ -397,6 +405,10 @@ export default function UsersIndex() {
           )}
         </div>
       </div>
+
+
+
+
     </div>
   )
 }
