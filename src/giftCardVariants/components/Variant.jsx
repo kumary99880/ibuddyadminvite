@@ -30,9 +30,9 @@ export default function Variant({ variant, onChange }) {
             </TableCell>
             <TableCell>
                 <div className='flex items-center gap-4'>
-                    <div className='hover:bg-warning px-3 py-1 rounded hover:text-black'>
+                    <div className='hover:bg-warning px-3 text-warning py-1 rounded hover:text-black cursor-pointer'>
                         <Edit
-                            className='cursor-pointer text-warning hover:text-black'
+                           
                             onClick={() => {
                                 setShowEditForm(true)
                             }}
