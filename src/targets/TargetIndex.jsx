@@ -162,14 +162,14 @@ export default function TargetIndex() {
                                                     <div className="flex gap-2">
                                                         <button
                                                             onClick={() => handleEdit(target)}
-                                                            className="px-3 py-1 rounded text-warning hover:bg-warning hover:text-warning-content"
+                                                            className="px-3 py-1 rounded text-warning cursor-pointer hover:bg-warning hover:text-warning-content"
                                                         >
                                                             <Edit className="w-4 h-4" />
                                                         </button>
 
                                                         <button
                                                             onClick={() => deleteTarget(target._id)}
-                                                            className="px-3 py-1   rounded text-error  hover:bg-error hover:text-error-content"
+                                                            className="px-3 py-1   rounded text-error cursor-pointer  hover:bg-error hover:text-error-content"
                                                         >
                                                             <Trash className="w-4 h-4" />
                                                         </button>

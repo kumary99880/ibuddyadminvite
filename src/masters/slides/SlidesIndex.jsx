@@ -118,13 +118,13 @@ export default function SlidesIndex() {
                 <div className="flex items-center justify-between mb-6">
                     <div>
                         <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
-                           App Slides Management
+                            App Slides Management
                         </h1>
                         <p className="text-base-content/70 mt-1">
                             Manage and monitor all App Slides
                         </p>
                     </div>
-                    
+
                     <button
                         className='btn btn-primary'
                         onClick={() => {
@@ -133,7 +133,7 @@ export default function SlidesIndex() {
                     > <Plus size={16} className='mr-1'></Plus>
                         Add Slide</button>
                 </div>
-            
+
 
 
                 <Modal
@@ -146,7 +146,7 @@ export default function SlidesIndex() {
                     }}
                 >
                     <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-4">
-                     <h1 className='text-xl font-bold mb-4'>Create Slide</h1>
+                        <h1 className='text-xl font-bold mb-4'>Create Slide</h1>
                         <form onSubmit={handleSubmit(onSubmit)} >
 
 
@@ -235,13 +235,20 @@ export default function SlidesIndex() {
 
 
                                         <TableCell>
-                                             <Delete
-                                         
-                                              size={18} className='cursor-pointer hover:text-red-500' onClick={() => {
-                                            if (confirm('Are you sure you want to delete it?')) {
-                                                deleteSlide(item._id);
-                                            }
-                                        }}>Delete</Delete>
+
+                                            <button
+                                                onClick={() => {
+                                                    if (confirm('Are you sure you want to delete it?')) {
+                                                        deleteSlide(item._id);
+                                                    }
+                                                }}
+                                                className="px-3 py-1   rounded text-error cursor-pointer  hover:bg-error hover:text-error-content"
+                                            >
+                                                <Delete className="w-4 h-4" />
+                                            </button>
+
+                                           
+
                                         </TableCell>
                                     </tr>
                                 })
