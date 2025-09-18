@@ -177,14 +177,14 @@ export default function Dashboard() {
             <h3 className='font-semibold'>Recently Addded Posts:</h3>
           </div>
           <div className='w-full overflow-y-auto'>
-            <table className='w-full'>
-              <thead>
+            <table className='w-full table table-zebra'>
+              <thead className='bg-primary text-primary-content'>
                 <tr>
-                  <TableHead>Post</TableHead>
-                  <TableHead>User</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Published At</TableHead>
-                  <TableHead>Action</TableHead>
+                  <TableHead className='text-white'>Post</TableHead>
+                  <TableHead className='text-white'>User</TableHead>
+                  <TableHead className='text-white'>Status</TableHead>
+                  <TableHead className='text-white'>Published At</TableHead>
+                  <TableHead className='text-white'>Action</TableHead>
                 </tr>
               </thead>
               <tbody>
@@ -209,7 +209,9 @@ export default function Dashboard() {
 
                         <TableCell>{item.createdAt}</TableCell>
                         <TableCell>
-                          <Link to={'/posts/' + item._id}>
+                          <Link
+                          className='btn btn-ghost  btn-sm text-info hover:bg-info hover:text-info-content' 
+                          to={'/posts/' + item._id}>
                             <Eye size={17}></Eye>
                           </Link>
                         </TableCell>
@@ -257,28 +259,28 @@ export default function Dashboard() {
           <h3 className='font-semibold'>Recently Joined Users:</h3>
         </div>
         <div className='w-full overflow-y-auto'>
-        <table className='w-full'>
-          <thead>
+        <table className='w-full table table-zebra'>
+          <thead className='bg-primary text-primary-content'>
             <tr>
-              <TableHead>Name</TableHead>
-              <TableHead>Username</TableHead>
+              <TableHead className='text-white'>Name</TableHead>
+              <TableHead className='text-white'>Username</TableHead>
 
-              <TableHead>Phone</TableHead>
-              <TableHead>Email</TableHead>
-
-
+              <TableHead className='text-white'>Phone</TableHead>
+              <TableHead className='text-white'>Email</TableHead>
 
 
-              <TableHead className={'w-4'}>Age</TableHead>
-              <TableHead>Gender</TableHead>
 
 
+              <TableHead className={'w-4 text-white'}>Age</TableHead>
+              <TableHead className='text-white'>Gender</TableHead>
 
 
 
 
 
-              <TableHead className={'min-w-32'}>Joined On</TableHead>
+
+
+              <TableHead className={'min-w-32 text-white'}>Joined On</TableHead>
 
             </tr>
           </thead>
