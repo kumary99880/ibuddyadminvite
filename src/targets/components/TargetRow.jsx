@@ -68,11 +68,11 @@ export default function TargetRow({ target, onChange  }) {
 
 
 
-                    <Edit size={18} className='text-blue-600 cursor-pointer' 
+                    <Edit size={14} className='text-blue-600 cursor-pointer' 
                       onClick={() => updateTarget(target._id)}
                     ></Edit>
 
-                    <Trash size={18} className='text-red-600 cursor-pointer' onClick={() => {
+                    <Trash size={14} className='text-red-600 cursor-pointer' onClick={() => {
                         deleteTarget(target._id)
                     }}></Trash>
                 </div>

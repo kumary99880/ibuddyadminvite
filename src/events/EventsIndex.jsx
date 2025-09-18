@@ -5,7 +5,7 @@ import Modal from '../components/Modal'
 
 import PrimaryButton from '../components/PrimaryButton'
 import axios from 'axios'
-import { Eye, Plus, SquarePen } from 'lucide-react'
+import { Eye, Menu, Plus, SquarePen } from 'lucide-react'
 import TableCell from '../components/TableCell'
 import Pagination from '../components/Pagination'
 
@@ -50,6 +50,10 @@ export default function EventsIndex() {
 
         <div className='flex flex-col md:flex-row items-center space-y-6 md:space-y-0 justify-between p-2 mb-4'>
 
+           <div className="flex gap-4">
+          {/* <div className="stat-figure text-primary">
+            <Menu size={24} />
+          </div> */}
           <div>
             <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
               Events Management
@@ -58,14 +62,32 @@ export default function EventsIndex() {
               Manage and monitor all Events
             </p>
           </div>
+        </div>
 
-          <button
+        
+        <div className='flex gap-4'>
+          <div className="stats shadow">
+            <div className="stat">
+              <div className="stat-figure text-primary">
+                <Menu size={24} />
+              </div>
+              <div className="stat-title font-bold">Total Vouchers</div>
+              <div className="stat-value text-primary">{events?.totalDocs || 0}</div>
+            </div>
+
+
+          </div>
+
+           <button
             className='btn btn-primary'
             onClick={() => {
               navigate('/events/create')
             }
             }
           >+ Create new Event</button>
+        </div>
+
+        
         </div>
         <div className='overflow-x-auto'>
           <table className="table table-zebra">

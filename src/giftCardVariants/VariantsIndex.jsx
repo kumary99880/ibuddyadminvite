@@ -128,16 +128,16 @@ var url=import.meta.env.VITE_BASE_URL+'/admin/gift-card-variants'
 
       </div>
       <div className='bg-white mt-4'>
-        <table className='w-full'>
-          <thead>
-            <TableHead>Title</TableHead>
-            <TableHead>Brand</TableHead>
+        <table className='w-full table table-zebra'>
+          <thead className='bg-primary text-primary-content'>
+            <TableHead className='text-white'>Title</TableHead>
+            <TableHead className='text-white'>Brand</TableHead>
 
 
-            <TableHead>Price</TableHead>
-            <TableHead>Points</TableHead>
+            <TableHead className='text-white'>Price</TableHead>
+            <TableHead className='text-white'>Points</TableHead>
 
-            <TableHead>Actions</TableHead>
+            <TableHead className='text-white'>Actions</TableHead>
 
 
           </thead>

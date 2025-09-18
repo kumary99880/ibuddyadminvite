@@ -146,12 +146,28 @@ function EventTicketIndex() {
                 </h1>
 
 
-                <button
-                    onClick={handleDownload}
-                    className="btn  btn-primary"
-                >
-                    <Download size={16} /> Download
-                </button>
+                <div className='flex gap-4'>
+                    <div className="stats shadow">
+                        <div className="stat">
+                            <div className="stat-figure text-primary">
+                                <Ticket size={24} />
+                            </div>
+                            <div className="stat-title font-bold">Total Tickets</div>
+                            <div className="stat-value text-primary">{eventTicket?.totalDocs || 0}</div>
+                        </div>
+
+
+                    </div>
+
+                    <button
+                        onClick={handleDownload}
+                        className="btn  btn-primary"
+                    >
+                        <Download size={16} /> Download
+                    </button>
+                </div>
+
+
             </div>
 
             {/* Filters Card */}

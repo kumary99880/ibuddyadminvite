@@ -145,12 +145,12 @@ export default function UsersIndex() {
 
         </div>
         <div className='flex  gap-4'>
-          <button
+          {/* <button
             onClick={handleDownload}
             className="btn  btn-primary"
           >
             <Download size={16} /> Download
-          </button>
+          </button> */}
 
           <div className="stats shadow">
             <div className="stat">

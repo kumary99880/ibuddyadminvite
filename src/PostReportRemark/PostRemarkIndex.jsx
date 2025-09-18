@@ -185,7 +185,7 @@ export default function PostreportIndex() {
                                                                 axios.delete(
                                                                     `${import.meta.env.VITE_BASE_URL}/admin/post-reports/${item._id}`,
                                                                     {
-                                                                        data: { status: item.status === 1 ? 0 : 1 }, // 👈 sending body correctly
+                                                                        data: { status: item.status === 1 ? 0 : 1 }, 
                                                                         headers: {
                                                                             Authorization: `Bearer ${localStorage.getItem("token")}`,
                                                                         },

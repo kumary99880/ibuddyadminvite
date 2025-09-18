@@ -198,17 +198,14 @@ export default function SlidesIndex() {
             {
                 slides &&
                 <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                    <table className='w-full'>
-                        <thead>
+                    <table className='w-full table-zebra'>
+                        <thead className='bg-primary text-primary-content'>
                             <tr>
-                                <TableHead>#</TableHead>
-                                <TableHead>Image</TableHead>
-                                <TableHead>Contest</TableHead>
-                                <TableHead>Type</TableHead>
-
-
-
-                                <TableHead>Action</TableHead>
+                                <TableHead className="font-semibold text-white">#</TableHead>
+                                <TableHead className="font-semibold text-white">Image</TableHead>
+                                <TableHead className="font-semibold text-white">Contest</TableHead>
+                                <TableHead className="font-semibold text-white">Type</TableHead>
+                                <TableHead className="font-semibold text-white">Action</TableHead>
 
                             </tr>
                         </thead>
@@ -237,11 +234,15 @@ export default function SlidesIndex() {
 
 
 
-                                        <TableCell> <Delete size={18} className='cursor-pointer' onClick={() => {
+                                        <TableCell>
+                                             <Delete
+                                         
+                                              size={18} className='cursor-pointer hover:text-red-500' onClick={() => {
                                             if (confirm('Are you sure you want to delete it?')) {
                                                 deleteSlide(item._id);
                                             }
-                                        }}>Delete</Delete></TableCell>
+                                        }}>Delete</Delete>
+                                        </TableCell>
                                     </tr>
                                 })
                             }

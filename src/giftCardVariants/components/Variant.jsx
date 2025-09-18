@@ -5,7 +5,7 @@ import Modal from '../../components/Modal'
 import EditVariantForm from './EditVariantForm'
 import { Link } from 'react-router'
 
-export default function Variant({ variant,onChange }) {
+export default function Variant({ variant, onChange }) {
 
     const [showEditForm, setShowEditForm] = React.useState(false)
     return (
@@ -30,17 +30,20 @@ export default function Variant({ variant,onChange }) {
             </TableCell>
             <TableCell>
                 <div className='flex items-center gap-4'>
-                <Edit
-                    className='cursor-pointer'
-                    onClick={() => {
-                        setShowEditForm(true)
-                    }}
-                    width={17}></Edit>
+                    <div className='hover:bg-warning px-3 py-1 rounded hover:text-black'>
+                        <Edit
+                            className='cursor-pointer text-warning hover:text-black'
+                            onClick={() => {
+                                setShowEditForm(true)
+                            }}
+                            width={17}></Edit>
+                    </div>
 
-                    <Link 
-                      className="btn btn-ghost  btn-sm text-warning hover:bg-warning hover:text-warning-content"
-                    to={`/gift-card-variants/${variant._id}`}>
-                    <Eye size={17}></Eye>
+
+                    <Link
+                        className="btn btn-ghost  btn-sm text-info hover:bg-info hover:text-info-content"
+                        to={`/gift-card-variants/${variant._id}`}>
+                        <Eye size={17}></Eye>
                     </Link>
                 </div>
             </TableCell>
@@ -69,7 +72,7 @@ export default function Variant({ variant,onChange }) {
 
 
 
-           
-       
+
+
     )
 }

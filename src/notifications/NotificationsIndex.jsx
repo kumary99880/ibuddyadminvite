@@ -47,7 +47,7 @@ export default function NotificationsIndex() {
                             <div className="stat-figure text-primary">
                                 <Speaker size={24} />
                             </div>
-                            <div className="stat-title font-bold">Total Posts</div>
+                            <div className="stat-title font-bold">Total Notificaltions</div>
                             <div className="stat-value text-primary">{notifications?.totalDocs || 0}</div>
                         </div>
                     </div>
@@ -57,8 +57,8 @@ export default function NotificationsIndex() {
 
 
             <div className='rounded bg-white'>
-                <table className='w-full '>
-                    <thead className='bg-primary'>
+                <table className='w-full table table-zebra'>
+                    <thead className='bg-primary text-primary-content'>
                         <tr>
                             <TableHead className='text-white'>Title</TableHead>
                             <TableHead className='text-white'>Body</TableHead>

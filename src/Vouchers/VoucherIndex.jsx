@@ -9,6 +9,7 @@ import {
   XCircle,
   Clock,
   TrendingUp,
+  TicketCheck,
 } from "lucide-react";
 import Pagination from "../components/Pagination";
 
@@ -44,18 +45,39 @@ export default function VoucherIndex() {
     <div className="p-6 space-y-6 bg-base-100 min-h-screen">
       {/* Page Header */}
       <div className="flex flex-col md:flex-row space-y-6 md:space-y-0 items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
-            Vouchers Management
-          </h1>
-          <p className="text-base-content/70 mt-1">
-            Manage and monitor all vouchers
-          </p>
+        <div className="flex gap-4">
+          <div className="stat-figure text-primary">
+            <TicketCheck size={24} />
+          </div>
+          <div>
+            <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
+              Vouchers Management
+            </h1>
+            <p className="text-base-content/70 mt-1">
+              Manage and monitor all vouchers
+            </p>
+          </div>
         </div>
-        <Link to="/vouchers/create" className="btn btn-primary">
-          <Plus size={16} />
-          Create Voucher
-        </Link>
+
+        <div className='flex gap-4'>
+          <div className="stats shadow">
+            <div className="stat">
+              <div className="stat-figure text-primary">
+                <TicketCheck size={24} />
+              </div>
+              <div className="stat-title font-bold">Total Vouchers</div>
+              <div className="stat-value text-primary">{vouchers?.totalDocs || 0}</div>
+            </div>
+
+
+          </div>
+
+          <Link to="/vouchers/create" className="btn btn-primary">
+            <Plus size={16} />
+            Create Voucher
+          </Link>
+        </div>
+
       </div>
 
       {/* Vouchers Table */}
@@ -124,13 +146,12 @@ export default function VoucherIndex() {
                         {/* Status */}
                         <td>
                           <div
-                            className={`badge ${
-                              item.status === "Approved"
-                                ? "badge-success"
-                                : item.status === "Rejected"
+                            className={`badge ${item.status === "Approved"
+                              ? "badge-success"
+                              : item.status === "Rejected"
                                 ? "badge-error"
                                 : "badge-warning"
-                            }`}
+                              }`}
                           >
                             {item.status}
                           </div>
@@ -199,7 +220,7 @@ export default function VoucherIndex() {
         </div>
       </div>
 
-    
+
     </div>
   );
 }

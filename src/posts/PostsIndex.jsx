@@ -86,7 +86,7 @@ export default function PostsIndex() {
         const confirmDownload = window.confirm("Are you sure you want to download Post?");
         if (!confirmDownload) return;
 
-        try {
+        try {  
             // ✅ Get filters from URL
             const period = searchParams.get("period") || "All";
             const from = searchParams.get("from") || "";
