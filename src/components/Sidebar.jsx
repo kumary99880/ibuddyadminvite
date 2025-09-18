@@ -29,6 +29,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
   const location = useLocation();
 
   const toggleMenu = (menuName) => {
+    
     setOpenMenu((prev) => (prev === menuName ? null : menuName));
   };
 
@@ -176,8 +177,12 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
     setOpenMenu(activeMenu);
   }, [location.pathname]);
 
+  // sm:w-[25%] md:w-[20%] xl:w-[18%] 2xl:w-[15%]
+
   return (
-    <div className="left-0 top-0 bottom-0 h-screen fixed sm:w-[25%] md:w-[20%] xl:w-[18%] 2xl:w-[15%] z-40 block">
+    <div className={`left-0 top-0 bottom-0 h-screen fixed   z-40
+        ${sidebarOpen ? ' sm:w-[25%] md:w-[20%] xl:w-[18%] 2xl:w-[15%]' :' w-[12%]'}
+    `}>
       <aside className="h-full bg-base-200 shadow-xl flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-base-300">
@@ -201,7 +206,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
                     <NavLink
                       to={item.path}
                       className={({ isActive }) =>
-                        `flex items-center space-x-3 p-3 rounded-lg transition-all ${
+                        `flex items-center  p-3 rounded-lg transition-all ${
                           isActive
                             ? "bg-primary text-primary-content"
                             : "hover:bg-base-300"
@@ -223,7 +228,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
                       onClick={() => toggleMenu(item.name)}
                       className="flex w-full items-center justify-between p-3 rounded-lg transition-all hover:bg-base-300"
                     >
-                      <span className="flex items-center gap-3">
+                      <span className="flex items-center gap-2">
                         <Icon size={18} />
                         <span>{item.label}</span>
                       </span>

@@ -98,7 +98,7 @@ export default function PostReportIndex() {
             const period = searchParams.get("period") || "All";
             const from = searchParams.get("from") || "";
             const to = searchParams.get("to") || "";
-          
+
 
 
             // ✅ Build query
@@ -106,7 +106,7 @@ export default function PostReportIndex() {
             if (period && period !== "All") queryParams.append("period", period);
             if (from) queryParams.append("from", from);
             if (to) queryParams.append("to", to);
-          
+
 
 
             // ✅ API call
@@ -171,7 +171,7 @@ export default function PostReportIndex() {
                         <div className="stat">
                             <div className="stat-figure text-primary">
                                 <FolderClosed size={24} />
-                               
+
                             </div>
                             <div className="stat-title">Total Posts Reports</div>
                             <div className="stat-value text-primary">{posts?.totalDocs || 0}</div>
@@ -269,95 +269,89 @@ export default function PostReportIndex() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {posts?.docs?.map((item, index) => (
-                                            <tr key={item._id || index} className="hover">
-
-                                                {/* Post Content */}
-                                                <td >
-                                                    <div className="flex items-start gap-4"
-                                                        onClick={() => navigate(`/posts/${item.post._id}`)}
-                                                    >
-                                                        <div className="avatar">
-                                                            <div className="mask mask-squircle w-16 h-16">
-                                                                {item.post?.image && (
-                                                                    <img
-                                                                        src={item.post.image}
-                                                                        alt="Post"
-                                                                        className="object-cover"
-                                                                    />
-                                                                )}
+                                        {/* Empty State */}
+                                        {posts?.docs?.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={5}>
+                                                    <div className="flex flex-col items-center justify-center py-12 text-center">
+                                                        <Image size={48} className="text-base-content/30 mb-4" />
+                                                        <h3 className="text-lg font-semibold text-base-content/70">
+                                                            No posts found
+                                                        </h3>
+                                                        <p className="text-base-content/50">
+                                                            Posts will appear here when users create them
+                                                        </p>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        ) : (
+                                            posts?.docs?.map((item, index) => (
+                                                <tr key={item._id || index} className="hover">
+                                                    {/* Post Content */}
+                                                    <td>
+                                                        <div
+                                                            className="flex items-start gap-4"
+                                                            onClick={() => navigate(`/posts/${item.post._id}`)}
+                                                        >
+                                                            <div className="avatar">
+                                                                <div className="mask mask-squircle w-16 h-16">
+                                                                    {item.post?.image && (
+                                                                        <img
+                                                                            src={item.post.image}
+                                                                            alt="Post"
+                                                                            className="object-cover"
+                                                                        />
+                                                                    )}
+                                                                </div>
+                                                            </div>
+                                                            <div className="flex-1">
+                                                                <p className="text-sm line-clamp-3 max-w-xs">
+                                                                    {item.post?.desc}
+                                                                </p>
                                                             </div>
                                                         </div>
-                                                        <div className="flex-1">
-                                                            <p className="text-sm line-clamp-3 max-w-xs">
-                                                                {item.post?.desc}
-                                                            </p>
+                                                    </td>
+
+                                                    {/* Author */}
+                                                    <td>
+                                                        <div className="flex items-center gap-2">
+                                                            <User size={16} className="text-info" />
+                                                            <div>
+                                                                <div className="font-medium">{item.user?.name}</div>
+                                                                <Link
+                                                                    to={`/users/${item.user?._id}`}
+                                                                    className="text-xs text-base-content/70"
+                                                                >
+                                                                    @{item.user?.username}
+                                                                </Link>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                </td>
+                                                    </td>
 
-                                                {/* Author */}
-                                                <td>
-                                                    <div className="flex items-center gap-2">
-                                                        <User size={16} className="text-info" />
-                                                        <div>
-                                                            <div className="font-medium">{item.user?.name}</div>
-                                                            <Link
-                                                                to={`/users/${item.user?._id}`}
-                                                                className="text-xs text-base-content/70"
-                                                            >
-                                                                @{item.user?.username}
-                                                            </Link>
+                                                    {/* Reason */}
+                                                    <td>{item.reason}</td>
+
+                                                    {/* Published Date */}
+                                                    <td>
+                                                        <div className="flex items-center gap-2">
+                                                            <Calendar size={12} className="text-gray-500" />
+                                                            <span className="text-sm">
+                                                                {item.post?.createdAt
+                                                                    ? new Date(item.post.createdAt).toLocaleDateString()
+                                                                    : "N/A"}
+                                                            </span>
                                                         </div>
-                                                    </div>
-                                                </td>
-
-
-
-
-
-
-                                                <td>
-                                                    {item.reason}
-                                                </td>
-
-                                                {/* Published Date */}
-                                                <td>
-                                                    <div className="flex items-center gap-2">
-                                                        <Calendar size={12} className="text-gray-500" />
-                                                        <span className="text-sm">
-                                                            {item.post?.createdAt
-                                                                ? new Date(item.post.createdAt).toLocaleDateString()
-                                                                : "N/A"}
-                                                        </span>
-                                                    </div>
-                                                </td>
-
-                                                {/* Actions */}
-                                                {/* <td>
-                                                    <Link
-                                                        to={`/posts/${item.post?._id}`}
-                                                        className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
-                                                    >
-                                                        <Eye size={14} />
-                                                        View
-                                                    </Link>
-                                                </td> */}
-                                            </tr>
-                                        ))}
+                                                    </td>
+                                                </tr>
+                                            ))
+                                        )}
                                     </tbody>
+
 
                                 </table>
                             </div>
 
-                            {/* Empty State */}
-                            {posts?.docs?.length === 0 && (
-                                <div className="flex flex-col items-center justify-center py-12 text-center">
-                                    <Image size={48} className="text-base-content/30 mb-4" />
-                                    <h3 className="text-lg font-semibold text-base-content/70">No posts found</h3>
-                                    <p className="text-base-content/50">Posts will appear here when users create them</p>
-                                </div>
-                            )}
+
 
                             {/* Pagination */}
                             {posts && posts.docs && posts.docs.length > 0 && (
