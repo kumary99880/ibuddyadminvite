@@ -164,14 +164,14 @@ export default function TargetIndex() {
                                                             onClick={() => handleEdit(target)}
                                                             className="px-3 py-1 rounded text-warning hover:bg-warning hover:text-warning-content"
                                                         >
-                                                            <Edit className="w-5 h-5" />
+                                                            <Edit className="w-4 h-4" />
                                                         </button>
 
                                                         <button
                                                             onClick={() => deleteTarget(target._id)}
-                                                            className="px-3 py-1   rounded text-red-600 hover:bg-red-600 hover:text-white"
+                                                            className="px-3 py-1   rounded text-error  hover:bg-error hover:text-error-content"
                                                         >
-                                                            <Trash className="w-5 h-5" />
+                                                            <Trash className="w-4 h-4" />
                                                         </button>
                                                     </div>
                                                 </TableCell>
