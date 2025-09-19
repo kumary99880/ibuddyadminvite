@@ -317,11 +317,11 @@ export default function UsersIndex() {
 
                         {/* Stats */}
                         <td>
-                          <div className="flex flex-col  gap-2 w-[120px]">
-                            <div className="flex bg-primary justify-center items-center text-sm text-white rounded-full">
+                          <div className="flex flex-col  gap-2 w-[100px]">
+                            <div className="flex bg-primary justify-center items-center text-[12px] text-white rounded-full">
                               {item.followers_count} followers
                             </div>
-                            <div className="flex bg-secondary justify-center text-sm items-center text-white rounded-full">
+                            <div className="flex bg-secondary justify-center text-[12px] items-center text-white rounded-full">
                               {item.points} points
                             </div>
                           </div>

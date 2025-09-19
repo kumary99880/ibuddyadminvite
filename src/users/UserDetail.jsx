@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router'
+import { useParams, Link, useSearchParams } from 'react-router'
 import {
   User,
   ArrowLeft,
@@ -17,11 +17,14 @@ import {
   ThumbsDown,
   Eye,
   Image,
-  TrendingUp
+  TrendingUp,
+  X
 } from 'lucide-react'
 import axios from 'axios'
 import FollowersList from './FollowersList'
 import FollowingList from './FollowingList'
+import Modal from '../components/Modal'
+import Pagination from '../components/Pagination'
 
 
 export default function UserDetail() {
@@ -30,10 +33,12 @@ export default function UserDetail() {
   const [userPosts, setUserPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [postsLoading, setPostsLoading] = useState(false)
+  const [previousImage, setPreviousImage] = useState(false)
   const [error, setError] = useState(null)
   const [activeTab, setActiveTab] = useState('profile')
   const [showModal, setShowModal] = useState(false)
   const [activeFollower, setActiveFollower] = useState("followers");
+  const [searchParams, setSearchParams] = useSearchParams()
 
 
   const getUser = async () => {
@@ -56,30 +61,39 @@ export default function UserDetail() {
     }
   }
 
-  const getUserPosts = async () => {
-    try {
-      setPostsLoading(true)
-      const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/admin/posts?user_id=${id}`, {
-        headers: {
-          Authorization: 'Bearer ' + localStorage.getItem('token')
-        }
-      })
-      setUserPosts(response.data.data.docs || [])
-    } catch (error) {
-      console.error('Error fetching user posts:', error)
-    } finally {
-      setPostsLoading(false)
-    }
-  }
+const getUserPosts = async (page) => {
+  try {
+    setPostsLoading(true);
 
-  // console.log("lksajksa",followers)
+    const response = await axios.get(
+      `${import.meta.env.VITE_BASE_URL}/admin/posts`,
+      {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("token"),
+        },
+        params: {
+          user_id: id,              
+          page: page, 
+          limit: 10                    
+        },
+      }
+    );
+
+    setUserPosts(response.data.data || []);
+  } catch (error) {
+    console.error("Error fetching user posts:", error);
+  } finally {
+    setPostsLoading(false);
+  }
+};
+
 
   useEffect(() => {
     if (id) {
       getUser()
-      getUserPosts()
+      getUserPosts(searchParams.get('page') || 1)
     }
-  }, [id])
+  }, [id,searchParams])
 
   useEffect(() => {
     if (id && activeTab === 'posts') {
@@ -143,7 +157,7 @@ export default function UserDetail() {
           onClick={() => setActiveTab('posts')}
         >
           <Image size={16} className="mr-2" />
-          Posts ({userPosts.length})
+          Posts ({userPosts.totalDocs})
         </button>
       </div>
 
@@ -155,7 +169,9 @@ export default function UserDetail() {
             <div className="card bg-base-200 shadow-lg">
               <div className="card-body text-center">
                 <div className="avatar mx-auto mb-4">
-                  <div className="mask mask-circle w-24 h-24">
+                  <div className="mask mask-circle w-24 h-24 cursor-pointer "
+                    onClick={() => setPreviousImage(true)}
+                  >
                     {user.image ? (
                       <img src={user.image} alt={user.name} className="object-cover" />
                     ) : (
@@ -177,7 +193,7 @@ export default function UserDetail() {
                     </div>
                     <div className="stat-title">Followers</div>
                     <div
-                      className="stat-value text-primary"
+                      className="stat-value cursor-pointer text-primary"
                       onClick={() => {
 
                         setShowModal(!showModal)
@@ -195,7 +211,7 @@ export default function UserDetail() {
                     </div>
                     <div className="stat-title">Followering</div>
                     <div
-                      className="stat-value text-primary"
+                      className="stat-value cursor-pointer text-primary"
                       onClick={() => {
                         setActiveFollower('following')
                         setShowModal(!showModal)
@@ -217,8 +233,52 @@ export default function UserDetail() {
             </div>
           </div>
 
+
+          <Modal show={previousImage} onClose={() => setPreviousImage(false)}>
+            <div className="max-w-2xl mx-auto  bg-gray-100  rounded-3xl p-10 shadow-2xl">
+              {/* Image Preview */}
+              {previousImage && (
+                user.image ? (
+                  <div className=''>
+
+                    {/* Close Button */}
+                    <div className='flex justify-end px-4 py-4'>
+                      <button
+                        className="btn btn-ghost btn-sm    rounded-full shadow-md"
+                        onClick={() => setPreviousImage(false)}
+                      >
+
+                        <X className="w-5 h-5" />
+                      </button>
+                    </div>
+                    <div className="flex justify-center   p-8">
+                      <div className="relative">
+                        {/* Profile Image */}
+                        <img
+                          src={user.image}
+                          alt={user.name}
+                          className="object-cover w-[400px] h-[400px] rounded-full"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                ) : (
+                  <div className="bg-primary/10 w-full h-full flex items-center justify-center">
+                    <User size={32} className="text-primary" />
+                  </div>
+                )
+              )}
+            </div>
+          </Modal>
+
+
           {/* Details Cards */}
           <div className="lg:col-span-2 space-y-6">
+
+
+
+
             {/* Contact Information */}
             <div className="card bg-base-200 shadow-lg">
               <div className="card-body">
@@ -364,6 +424,8 @@ export default function UserDetail() {
         </div>
       )}
 
+
+
       {/* Posts Tab */}
       {activeTab === 'posts' && (
         <div className="card bg-base-200 shadow-lg">
@@ -377,30 +439,38 @@ export default function UserDetail() {
               <div className="flex items-center justify-center py-12">
                 <span className="loading loading-spinner loading-lg text-primary"></span>
               </div>
-            ) : userPosts.length > 0 ? (
+            ) : userPosts?.docs?.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="table table-zebra">
                   <thead className="bg-primary text-primary-content">
                     <tr>
-                      <th className="font-semibold">Post</th>
-                      <th className="font-semibold">Contest</th>
-                      <th className="font-semibold">Engagement</th>
-                      <th className="font-semibold">Status</th>
-                      <th className="font-semibold">Published</th>
-                      <th className="font-semibold">Is Boosted</th>
-
-                      <th className="font-semibold">Actions</th>
+                      <th>Post</th>
+                      <th>Contest</th>
+                      <th>Engagement</th>
+                      <th>Status</th>
+                      <th>Published</th>
+                      <th>Boosted</th>
+                      <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {userPosts.map((post, index) => (
-                      <tr key={post._id || index} className="hover">
+                    {userPosts.docs.map((post) => (
+                      <tr key={post._id} className="hover">
+                        {/* Post */}
                         <td>
                           <div className="flex items-start gap-3">
                             <div className="avatar">
                               <div className="mask mask-squircle w-16 h-16">
-                                {post.image && (
-                                  <img src={post.image} alt="Post" className="object-cover" />
+                                {post.image ? (
+                                  <img
+                                    src={post.image}
+                                    alt="Post"
+                                    className="object-cover"
+                                  />
+                                ) : (
+                                  <div className="bg-base-300 flex items-center justify-center w-16 h-16 rounded">
+                                    <Image size={20} className="text-base-content/40" />
+                                  </div>
                                 )}
                               </div>
                             </div>
@@ -410,12 +480,12 @@ export default function UserDetail() {
                           </div>
                         </td>
 
-                        <td>
-                          <div className="text-sm">
-                            {post.contest?.title || 'No Contest'}
-                          </div>
+                        {/* Contest */}
+                        <td className="text-sm">
+                          {post.contest?.title || "No Contest"}
                         </td>
 
+                        {/* Engagement */}
                         <td>
                           <div className="flex flex-col gap-1">
                             <div className="flex items-center gap-2 text-xs">
@@ -428,42 +498,53 @@ export default function UserDetail() {
                             </div>
                             <div className="flex items-center gap-2 text-xs">
                               <Eye size={12} className="text-blue-500" />
-                              <span>{post.engagement || 0} views</span>
+                              <span>{post.viewsCount || 0} views</span>
                             </div>
                           </div>
                         </td>
 
+                        {/* Status */}
                         <td>
                           <div className="flex flex-col gap-1">
-                            <div className="badge badge-sm badge-outline">
+                            <div className="badge w-[110px] badge-sm badge-outline">
                               {post.status}
                             </div>
                             {post.el_status && (
-                              <div className="badge badge-sm badge-secondary">
+                              <div className="badge w-[110px] badge-sm badge-secondary">
                                 {post.el_status}
                               </div>
                             )}
                             {post.trending === 1 && (
-                              <div className="badge badge-sm badge-error">
-                                <TrendingUp size={10} className="mr-1" />
+                              <div className="badge badge-sm badge-error flex items-center gap-1">
+                                <TrendingUp size={10} />
                                 Trending
                               </div>
                             )}
                           </div>
                         </td>
 
-                        <td>
-                          <div className="text-sm">
-                            {new Date(post.createdAt).toLocaleDateString()}
-                          </div>
+                        {/* Published */}
+                        <td className="text-sm">
+                          {new Date(post.createdAt).toLocaleDateString("en-GB", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                          })}
                         </td>
 
+                        {/* Boost */}
                         <td>
-                          <span className={`badge badge-sm ${post.is_boosted ? 'badge-success' : 'badge-secondary'}`}>
-                            {post.boost ? 'Boosted' : 'Not Boosted'}
-                          </span>
+                         
+
+                          <div 
+                         className={`flex w-[100px] justify-center rounded-lg text-white    ${post.is_boosted ? "bg-success" : "bg-secondary"
+                              }`}
+                          >
+                               {post.is_boosted ? "Boosted" : "Not Boosted"}
+                              </div>
                         </td>
 
+                        {/* Actions */}
                         <td>
                           <Link
                             to={`/posts/${post._id}`}
@@ -481,13 +562,25 @@ export default function UserDetail() {
             ) : (
               <div className="flex flex-col items-center justify-center py-12 text-center">
                 <Image size={48} className="text-base-content/30 mb-4" />
-                <h3 className="text-lg font-semibold text-base-content/70">No posts found</h3>
-                <p className="text-base-content/50">This user hasn't created any posts yet</p>
+                <h3 className="text-lg font-semibold text-base-content/70">
+                  No posts found
+                </h3>
+                <p className="text-base-content/50">
+                  This user hasn&apos;t created any posts yet
+                </p>
+              </div>
+            )}
+
+            {/* Pagination */}
+            {userPosts?.docs?.length > 0 && (
+              <div className="border-t border-base-300 p-4">
+                <Pagination data={userPosts} />
               </div>
             )}
           </div>
         </div>
       )}
+
 
 
       {/* Followers List Data */}

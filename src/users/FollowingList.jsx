@@ -2,10 +2,13 @@ import { User } from "lucide-react";
 import Modal from "../components/Modal";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 
 export default function FollowingList({ setShowModal, showModal, id }) {
     const [following, setFollowing] = useState([]);
+    const [followingCounts, setFollowingCounts] = useState(null);
     const [loading,setLoading] = useState(false)
+    const navigate = useNavigate()
 
     const getfollowing = async () => {
         try {
@@ -18,8 +21,9 @@ export default function FollowingList({ setShowModal, showModal, id }) {
             });
 
             const jsonRes = response.data;
+            setFollowingCounts(jsonRes.followingCount)
 
-            const extractedfollowing = jsonRes.data.map((item) => item.following);
+            const extractedfollowing = jsonRes.following.map((item) => item.following);
 
             setFollowing(extractedfollowing);
         } catch (error) {
@@ -41,14 +45,14 @@ export default function FollowingList({ setShowModal, showModal, id }) {
     return (
         <Modal show={showModal} onClose={() => setShowModal(false)}>
             <div className="max-w-2xl mx-auto max-h-[800px] bg-white rounded-3xl p-10 shadow-2xl">
-                <div className="text-center mb-10">
-                    <div className="flex items-center gap-4">
-                        <div className="bg-gradient-to-r from-primary to-primary w-20 h-20 rounded-full flex items-center justify-center shadow-lg">
-                            <User className="text-white" size={36} />
-                        </div>
-                        <h2 className="text-4xl font-bold text-gray-800">following</h2>
+                
+                    <div className="flex items-center justify-between gap-4 pb-2 border-b-2 border-gray-200">
+                        
+                        <h2 className="text-4xl font-bold text-primary">Followings</h2>
+
+                        <h2 className="text-4xl font-bold text-primary">{followingCounts}</h2>
                     </div>
-                </div>
+                
 
                 <div>
                     {
@@ -58,7 +62,7 @@ export default function FollowingList({ setShowModal, showModal, id }) {
                         </div>  :
 
                         following.length > 0 ? (
-                        <ul className="list bg-base-100 max-h-[600px] overflow-y-auto rounded-box shadow-md">
+                        <ul className="list bg-base-100 max-h-[600px] overflow-y-auto mt-2 rounded-box ">
                             <li className="p-4 pb-2 text-xs opacity-60 tracking-wide">
                                 following List
                             </li>
@@ -66,6 +70,12 @@ export default function FollowingList({ setShowModal, showModal, id }) {
                                 <li
                                     key={item._id || index}
                                     className="list-row flex items-center gap-3 p-3"
+                                      onClick={()=>
+                                    {
+                                        navigate(`/users/${item._id}`)
+                                        setShowModal(false)
+                                    }
+                                    }
                                 >
                                     <img
                                         className="size-10 rounded-full"
