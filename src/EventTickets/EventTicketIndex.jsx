@@ -299,7 +299,7 @@ function EventTicketIndex() {
                                         <TableCell>
                                             <Link
                                                 to={`/tickets/${item._id}`}
-                                                className="btn btn-ghost btn-sm text-info cursor-pointer"
+                                                className="btn btn-ghost btn-sm text-info cursor-pointer hover:bg-info hover:text-info-content"
                                             >
                                                 <Eye size={15} />
                                             </Link>

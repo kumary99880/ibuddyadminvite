@@ -74,11 +74,11 @@ export default function EventCategories() {
                 setShowCreateModal(true)
             }}>+ Create New Category</button>
         </div>
-        <table className='w-full'>
-           <thead>
+        <table className='w-full table table-zebra mt-2'>
+           <thead className='bg-primary '>
             <tr>
-                <TableHead>#</TableHead>
-                <TableHead>Title</TableHead>
+                <TableHead className='text-white'>#</TableHead>
+                <TableHead className='text-white'>Title</TableHead>
 
             </tr>
            </thead>

@@ -197,7 +197,7 @@ export default function SlidesIndex() {
             </div>
             {
                 slides &&
-                <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div className="bg-white overflow-hidden shadow-sm ">
                     <table className='w-full table-zebra'>
                         <thead className='bg-primary text-primary-content'>
                             <tr>
