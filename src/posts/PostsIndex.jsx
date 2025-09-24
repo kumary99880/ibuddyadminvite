@@ -86,7 +86,7 @@ export default function PostsIndex() {
         const confirmDownload = window.confirm("Are you sure you want to download Post?");
         if (!confirmDownload) return;
 
-        try {  
+        try {
             // ✅ Get filters from URL
             const period = searchParams.get("period") || "All";
             const from = searchParams.get("from") || "";
@@ -353,18 +353,29 @@ export default function PostsIndex() {
 
                                                 {/* Status */}
                                                 <td>
-                                                    <div className="flex flex-col gap-1 w-[170px]">
-                                                        <div 
-                                                        className="badge badge-outline badge-sm"
-                                                        // className="flex"
+                                                    <div className="flex flex-col gap-1  w-auto">
+                                                        <div className='w-[120px]'>
+                                                            <div
+                                                            className={` flex justify-center rounded-lg ${item.status ==='Published' ?
+                                                                'bg-success':
+                                                                item.status === 'Under Review'?
+                                                                'bg-warning' : 'bg-error'
+
+
+                                                            } `}
+                                               
                                                         >
                                                             {item.status}
                                                         </div>
-                                                        {item.el_status && (
-                                                            <div className="badge badge-secondary badge-sm">
+                                                        </div>
+                                                        <div className='w-[120px]'>
+                                                              {item.el_status && (
+                                                            <div className=" bg-secondary text-white flex justify-center rounded-lg ">
                                                                 {item.el_status}
                                                             </div>
                                                         )}
+                                                        </div>
+                                                      
                                                     </div>
                                                 </td>
 
@@ -418,11 +429,11 @@ export default function PostsIndex() {
                             )}
 
                             {/* Pagination */}
-                              {posts && posts.docs && posts.docs.length > 0 && (
-                                      <div className="border-t border-base-300 p-4">
-                                        <Pagination data={posts} />
-                                      </div>
-                                    )}
+                            {posts && posts.docs && posts.docs.length > 0 && (
+                                <div className="border-t border-base-300 p-4">
+                                    <Pagination data={posts} />
+                                </div>
+                            )}
                         </>
                     )}
                 </div>

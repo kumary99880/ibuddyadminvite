@@ -161,15 +161,17 @@ export default function TargetIndex() {
                                                 <TableCell>
                                                     <div className="flex gap-2">
                                                         <button
+                                                        title="Edit"
                                                             onClick={() => handleEdit(target)}
-                                                            className="px-3 py-1 rounded text-warning cursor-pointer hover:bg-warning hover:text-warning-content"
+                                                            className="px-3 py-2 rounded text-warning cursor-pointer hover:bg-warning hover:text-warning-content"
                                                         >
                                                             <Edit className="w-4 h-4" />
                                                         </button>
 
                                                         <button
+                                                        title="Delete"
                                                             onClick={() => deleteTarget(target._id)}
-                                                            className="px-3 py-1   rounded text-error cursor-pointer  hover:bg-error hover:text-error-content"
+                                                            className="px-3 py-2   rounded text-error cursor-pointer  hover:bg-error hover:text-error-content"
                                                         >
                                                             <Trash className="w-4 h-4" />
                                                         </button>

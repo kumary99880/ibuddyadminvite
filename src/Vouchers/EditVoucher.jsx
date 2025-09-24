@@ -346,14 +346,14 @@ export default function EditVoucher() {
 
 
 
-                            <PrimaryButton type="submit" className=" mt-4 flex justify-center items-center gap-2">
+                            <button type="submit" className=" mt-4 flex btn btn-primary justify-center items-center gap-2">
                                 {isLoading
                                     ? 'Please wait...'
                                     :
                                     "Update Voucher"
                                 }
                                 {isLoading && <LoaderCircle className="animate-spin h-5 w-5 text-white" />}
-                            </PrimaryButton>
+                            </button>
                         </form>
                     </div>
                 </div>

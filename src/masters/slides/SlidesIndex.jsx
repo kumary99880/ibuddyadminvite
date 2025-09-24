@@ -242,7 +242,7 @@ export default function SlidesIndex() {
                                                         deleteSlide(item._id);
                                                     }
                                                 }}
-                                                className="px-3 py-1   rounded text-error cursor-pointer  hover:bg-error hover:text-error-content"
+                                                className="px-3 py-2   rounded text-error cursor-pointer  hover:bg-error hover:text-error-content"
                                             >
                                                 <Delete className="w-4 h-4" />
                                             </button>

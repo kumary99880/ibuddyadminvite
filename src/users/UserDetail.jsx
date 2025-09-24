@@ -157,7 +157,7 @@ const getUserPosts = async (page) => {
           onClick={() => setActiveTab('posts')}
         >
           <Image size={16} className="mr-2" />
-          Posts ({userPosts.totalDocs})
+          Posts ({userPosts.totalDocs ? userPosts.totalDocs : 0 })
         </button>
       </div>
 
@@ -244,14 +244,14 @@ const getUserPosts = async (page) => {
                     {/* Close Button */}
                     <div className='flex justify-end px-4 py-4'>
                       <button
-                        className="btn btn-ghost btn-sm    rounded-full shadow-md"
+                        className="btn btn-ghost btn-sm    rounded-lg shadow-md"
                         onClick={() => setPreviousImage(false)}
                       >
 
                         <X className="w-5 h-5" />
                       </button>
                     </div>
-                    <div className="flex justify-center   p-8">
+                    <div className="flex justify-center   ">
                       <div className="relative">
                         {/* Profile Image */}
                         <img
@@ -506,7 +506,13 @@ const getUserPosts = async (page) => {
                         {/* Status */}
                         <td>
                           <div className="flex flex-col gap-1">
-                            <div className="badge w-[110px] badge-sm badge-outline">
+                            <div className={`badge w-[110px] badge-sm 
+                            ${post.status === 'Published' ? 
+                              'bg-success' : 
+                              post.status === 'Draft' ?
+                              'bg-warning': 'bg-error'
+                            }
+                              `}>
                               {post.status}
                             </div>
                             {post.el_status && (
