@@ -150,14 +150,14 @@ export function ViewVoucher() {
                   <div className="flex items-center gap-2">
                     <span
                       className={`px-3 py-1 rounded-full text-white text-sm font-medium ${
-                        status === "Approved"
+                        voucher.status === "Approved"
                           ? "bg-green-500"
-                          : status === "Under Review"
+                          : voucher.status === "Under Review"
                           ? "bg-yellow-500"
                           : "bg-red-500"
                       }`}
                     >
-                      {status}
+                      {voucher.status}
                     </span>
                     <Edit
                       size={18}
@@ -201,7 +201,7 @@ export function ViewVoucher() {
           </div>
 
           <button
-            className="bg-[#CE0058] text-white px-4 py-2 rounded  disabled:opacity-50"
+            className="bg-primary text-white px-4 py-2 rounded  disabled:opacity-50"
             disabled={loading}
             onClick={handleStatusChange}
           >

@@ -47,8 +47,6 @@ export default function PostReportIndex() {
 
 
 
-
-
     const getPosts = async (page) => {
         try {
             setLoading(true)
@@ -196,7 +194,7 @@ export default function PostReportIndex() {
                     </div>
 
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 ">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
                             {/* Date Period */}
                             <div className="form-control">
                                 <label className="label">
@@ -290,7 +288,7 @@ export default function PostReportIndex() {
                                                     {/* Post Content */}
                                                     <td>
                                                         <div
-                                                            className="flex items-start gap-4"
+                                                            className="flex items-start gap-4 cursor-pointer"
                                                             onClick={() => navigate(`/posts/${item.post._id}`)}
                                                         >
                                                             <div className="avatar">

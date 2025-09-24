@@ -103,9 +103,6 @@ var url=import.meta.env.VITE_BASE_URL+'/admin/gift-card-variants'
         <form onSubmit={handleSubmit(onSubmit)} className={'py-8 p-4'}>
           <div className='flex justify-center gap-8 mb-3'>
 
-
-
-
             <div className="flex-1">
               <InputLabel>Gift Card Brand</InputLabel>
               <Select className={'w-full'} name="brand_id" {...register('brand_id')}>

@@ -111,10 +111,10 @@ export default function PostreportIndex() {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-base-content flex items-center gap-3">
-                        Post Reposts Remark Management
+                        Post Remark Management
                     </h1>
                     <p className="text-base-content/70 mt-1">
-                        Manage and monitor all Post Reposts Remark
+                        Manage and monitor all Post Remark
                     </p>
                 </div>
                 <button
@@ -126,7 +126,7 @@ export default function PostreportIndex() {
                     className="btn btn-primary"
                 >
                     <Plus size={16} />
-                    Create Post Remarks
+                    Create Post Remark
                 </button>
             </div>
 
@@ -255,10 +255,10 @@ export default function PostreportIndex() {
                             <Edit className="text-white" size={36} />
                         </div>
                         <h2 className="text-4xl font-bold text-gray-800 mb-3">
-                            {editingPostReports ? "Edit Spinner" : "Create Spinner"}
+                            {editingPostReports ? "Edit Post Remark" : "Create Post Remark"}
                         </h2>
                         <p className="text-gray-600 text-lg">
-                            Configure your spinner details
+                            Configure your Post Remark details
                         </p>
                     </div>
 
@@ -276,10 +276,10 @@ export default function PostreportIndex() {
                             )}
                         </div>
 
-                        <PrimaryButton
+                        <button
                             disabled={isSubmitting}
                             type="submit"
-                            className="w-full bg-primary"
+                            className="w-full btn bg-primary text-white"
                         >
                             {isSubmitting
                                 ? editingPostReports
@@ -288,7 +288,7 @@ export default function PostreportIndex() {
                                 : editingPostReports
                                     ? "Update"
                                     : "Create"}
-                        </PrimaryButton>
+                        </button>
                     </form>
                 </div>
             </Modal>

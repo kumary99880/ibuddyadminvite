@@ -53,7 +53,7 @@ export default function EventTicketView() {
     return (
 
 
-        <div className="max-w-5xl mx-auto my-8 bg-white shadow-lg rounded-2xl overflow-hidden ">
+        <div className="w-full  my-8 bg-white shadow-lg rounded-2xl overflow-hidden ">
             {/* Header */}
             <div className="p-6 border-b flex justify-between items-center">
                 <h1 className="text-2xl font-bold text-gray-800">{event.title}</h1>

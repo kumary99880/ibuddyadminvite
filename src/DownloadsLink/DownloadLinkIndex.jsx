@@ -174,31 +174,32 @@ export default function DownloadLinkIndex() {
                     </thead>
 
                     <tbody>
-
-                        {
-                            downloads?.docs.map((item, index) => {
-                                return <tr>
+                        {downloads?.docs.length > 0 ? (
+                            downloads?.docs.map((item, index) => (
+                                <tr key={index}>
                                     <TableCell>{index + 1}</TableCell>
                                     <TableCell>
-
-                                        <h4 className='font-semibold'>  {item.source}</h4>
-
+                                        <h4 className="font-semibold">{item.source}</h4>
                                     </TableCell>
-
-                                    <TableCell>
-                                        {item.ipAddress}
-                                    </TableCell>
-
-                                    <TableCell>
-                                        {item.fbclid}
-                                    </TableCell>
-
+                                    <TableCell>{item.ipAddress}</TableCell>
+                                    <TableCell>{item.fbclid}</TableCell>
                                     <TableCell>{item.createdAt}</TableCell>
-
                                 </tr>
-                            })
-                        }
+                            )) 
+                        ) : (
+                            <tr>
+                                <td colSpan={5}>
+                                    <div className="flex flex-col items-center justify-center py-12 text-center">
+                                        {/* <Image size={48} className="text-base-content/30 mb-4" /> */}
+                                        <h3 className="text-lg font-semibold text-base-content/70">
+                                            No found download clicks data
+                                        </h3>
+                                    </div>
+                                </td>
+                            </tr>
+                        )}
                     </tbody>
+
                 </table>
 
                 {/* Pagination */}
