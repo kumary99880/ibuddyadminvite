@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { User, Search, Calendar, Filter, Users, Activity, MapPin, ExternalLink, Eye, ArrowUpDown, Download } from 'lucide-react'
+import { User, Search, Calendar, Filter, Users, Activity, MapPin, ExternalLink, Eye, ArrowUpDown, Download, LockKeyhole } from 'lucide-react'
 import axios from 'axios'
 import Pagination from '../components/Pagination'
 import { useSearchParams, Link } from 'react-router'
@@ -53,7 +53,8 @@ export default function UsersIndex() {
       from: '',
       to: '',
       search: '',
-      sortBy: ''
+      sortBy: '',
+      blocked:'All'
     }
   })
 
@@ -124,6 +125,9 @@ export default function UsersIndex() {
     searchParams.set('to', data.to)
     searchParams.set('q', data.q)
 
+   
+    searchParams.set('blocked', data.blocked)
+
     if (data.sortBy) {
       const [field, order] = data.sortBy.split('-')
       searchParams.set('sortBy', field)
@@ -180,7 +184,7 @@ export default function UsersIndex() {
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {/* Date Period */}
               <div className="form-control">
                 <label className="label">
@@ -229,6 +233,23 @@ export default function UsersIndex() {
                 />
               </div>
 
+              {/* Blocked */}
+              
+              <div>
+                <label className="label">
+                  <span className="label-text font-medium flex items-center gap-2">
+                    <LockKeyhole size={16} />
+                    
+                   Blocked
+                  </span>
+                </label>
+                <select className="select select-bordered w-full" {...register('blocked')}>
+                  <option value="All">All </option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+
               {/* Sort By */}
               <div className="form-control">
                 <label className="label">
@@ -249,6 +270,8 @@ export default function UsersIndex() {
                   <option value="followings_count-asc">Followings (Low to High)</option>
                 </select>
               </div>
+
+
             </div>
 
             <div className="flex justify-end">

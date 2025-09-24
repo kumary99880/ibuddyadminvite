@@ -25,6 +25,9 @@ import FollowersList from './FollowersList'
 import FollowingList from './FollowingList'
 import Modal from '../components/Modal'
 import Pagination from '../components/Pagination'
+import { Switch } from '@headlessui/react'
+import { toast } from 'react-toastify'
+import js from '@eslint/js'
 
 
 export default function UserDetail() {
@@ -61,31 +64,31 @@ export default function UserDetail() {
     }
   }
 
-const getUserPosts = async (page) => {
-  try {
-    setPostsLoading(true);
+  const getUserPosts = async (page) => {
+    try {
+      setPostsLoading(true);
 
-    const response = await axios.get(
-      `${import.meta.env.VITE_BASE_URL}/admin/posts`,
-      {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
-        },
-        params: {
-          user_id: id,              
-          page: page, 
-          limit: 10                    
-        },
-      }
-    );
+      const response = await axios.get(
+        `${import.meta.env.VITE_BASE_URL}/admin/posts`,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+          params: {
+            user_id: id,
+            page: page,
+            limit: 10
+          },
+        }
+      );
 
-    setUserPosts(response.data.data || []);
-  } catch (error) {
-    console.error("Error fetching user posts:", error);
-  } finally {
-    setPostsLoading(false);
-  }
-};
+      setUserPosts(response.data.data || []);
+    } catch (error) {
+      console.error("Error fetching user posts:", error);
+    } finally {
+      setPostsLoading(false);
+    }
+  };
 
 
   useEffect(() => {
@@ -93,13 +96,49 @@ const getUserPosts = async (page) => {
       getUser()
       getUserPosts(searchParams.get('page') || 1)
     }
-  }, [id,searchParams])
+  }, [id, searchParams])
 
   useEffect(() => {
     if (id && activeTab === 'posts') {
       getUserPosts()
     }
   }, [id, activeTab])
+
+
+  const BlockUser = async ( blocked) => {
+  try {
+    const confirmAction = window.confirm(
+      `Are you sure you want to ${blocked == true ? 'unblock' : 'block'} this user?`
+    );
+
+    if (!confirmAction) return;
+
+    const newStatus = !blocked;
+
+    const response = await axios.put(
+      `${import.meta.env.VITE_BASE_URL}/api/blocked-user/${id}`,
+      { blocked: newStatus }, 
+      {
+        headers: {
+          Authorization: 'Bearer ' + localStorage.getItem('token')
+        }
+      }
+    );
+
+    const jsonRes = response.data;
+
+    if (jsonRes.success) {
+    
+      setUser(prev => ({ ...prev, blocked: jsonRes.user.blocked }));
+      toast.success(`${jsonRes.user.blocked ? 'Blocked' : 'Unblocked'} user`);
+    }
+
+  } catch (error) {
+    console.error(error.message);
+    toast.error('Something went wrong!');
+  }
+};
+
 
   if (loading) {
     return (
@@ -141,6 +180,22 @@ const getUserPosts = async (page) => {
             <p className="text-base-content/70">Detailed information about {user.name}</p>
           </div>
         </div>
+
+        <div className='flex gap-4 items-center'>
+          <h2 className='text-xl font-bold'>User Blocked : </h2>
+          <Switch
+            checked={user.blocked == 1}
+            onChange={(val) => BlockUser(val ? 1 : 0)}
+            className={`${user.blocked == 1 ? 'bg-primary' : 'bg-gray-300'} 
+                                                      relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none`}
+          >
+            <span className="sr-only">Enable or disable contest</span>
+            <span
+              className={`${user.blocked == 1 ? 'translate-x-6' : 'translate-x-1'} 
+                                                          inline-block h-4 w-4 transform rounded-full bg-white transition-transform`}
+            />
+          </Switch>
+        </div>
       </div>
 
       {/* Tabs */}
@@ -157,7 +212,7 @@ const getUserPosts = async (page) => {
           onClick={() => setActiveTab('posts')}
         >
           <Image size={16} className="mr-2" />
-          Posts ({userPosts.totalDocs ? userPosts.totalDocs : 0 })
+          Posts ({userPosts.totalDocs ? userPosts.totalDocs : 0})
         </button>
       </div>
 
@@ -507,11 +562,11 @@ const getUserPosts = async (page) => {
                         <td>
                           <div className="flex flex-col gap-1">
                             <div className={`badge w-[110px] badge-sm 
-                            ${post.status === 'Published' ? 
-                              'bg-success' : 
-                              post.status === 'Draft' ?
-                              'bg-warning': 'bg-error'
-                            }
+                            ${post.status === 'Published' ?
+                                'bg-success' :
+                                post.status === 'Draft' ?
+                                  'bg-warning' : 'bg-error'
+                              }
                               `}>
                               {post.status}
                             </div>
@@ -540,14 +595,14 @@ const getUserPosts = async (page) => {
 
                         {/* Boost */}
                         <td>
-                         
 
-                          <div 
-                         className={`flex w-[100px] justify-center rounded-lg text-white    ${post.is_boosted ? "bg-success" : "bg-secondary"
+
+                          <div
+                            className={`flex w-[100px] justify-center rounded-lg text-white    ${post.is_boosted ? "bg-success" : "bg-secondary"
                               }`}
                           >
-                               {post.is_boosted ? "Boosted" : "Not Boosted"}
-                              </div>
+                            {post.is_boosted ? "Boosted" : "Not Boosted"}
+                          </div>
                         </td>
 
                         {/* Actions */}
