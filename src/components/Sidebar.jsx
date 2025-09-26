@@ -110,6 +110,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
 
     { type: "link", name: "spinners", label: "Manage Spin & Win", icon: Circle, path: "/spinners" },
 
+
     {
       type: "submenu",
       name: "advertisements",
@@ -136,6 +137,8 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
         { label: "Business Categories", path: "/business/categories" },
       ],
     },
+
+        { type: "link", name: "mcq", label: "MCQ", icon: Circle, path: "/mcq" },
 
     {
       type: "submenu",
