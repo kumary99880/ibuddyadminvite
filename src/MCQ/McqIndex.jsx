@@ -1,25 +1,26 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import { Edit, Plus, Trash } from "lucide-react";
+import { Calendar, Edit, Filter, Plus, Search, Trash } from "lucide-react";
 
 import Pagination from "../components/Pagination";
-import InputLabel from "../components/InputLabel";
-import TextBox from "../components/TextBox";
+
+
 import PrimaryButton from "../components/PrimaryButton";
 import Modal from "../components/Modal";
 import TableHead from "../components/TableHead";
 import TableCell from "../components/TableCell";
-import Select from "../components/Select";
-import InputError from "../components/InputError";
+
+import CreateMCQ from "./CreateMCQ";
 
 export default function McqIndex() {
     const {
         register,
         control,
         handleSubmit,
+        watch,
         formState: { errors },
         reset,
     } = useForm({
@@ -30,29 +31,34 @@ export default function McqIndex() {
         },
     });
 
-    const { fields, append, remove } = useFieldArray({
-        control,
-        name: "choices",
-    });
+
+
+
+
+
 
 
     const [mcq, setMcq] = useState({});
     const [loading, setLoading] = useState(false);
-    const [searchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const [modal, setModal] = useState(false);
     const [editMcq, setEditMcq] = useState(null);
+    const [showModal, setShowModal] = useState(false)
 
     // Fetch all mcq
     const getMcq = async (page = 1) => {
         try {
             setLoading(true);
+            const params = Object.fromEntries(searchParams.entries());
+            params.page = page;
+
             const response = await axios.get(
                 import.meta.env.VITE_BASE_URL + "/admin/mcq",
                 {
                     headers: {
                         Authorization: "Bearer " + localStorage.getItem("token"),
                     },
-                    params: { page },
+                    params: params,
                 }
             );
             if (response.data.success) {
@@ -69,46 +75,10 @@ export default function McqIndex() {
 
     useEffect(() => {
         getMcq(searchParams.get("page") || 1);
-    }, []);
+    }, [searchParams]);
 
     // Handle Create or Update
-    const onSubmit = async (data) => {
-        try {
-            if (editMcq) {
-                // Update
-                const response = await axios.put(
-                    `${import.meta.env.VITE_BASE_URL}/admin/mcq/${editMcq._id}`,
-                    data,
-                    { headers: { Authorization: "Bearer " + localStorage.getItem("token") } }
-                );
-                if (response.data.success) {
-                    toast.success("MCQ updated successfully");
-                } else {
-                    toast.error(response.data.message || "Failed to update mcq");
-                }
-            } else {
-                // Create
-                const response = await axios.post(
-                    `${import.meta.env.VITE_BASE_URL}/admin/mcq`,
-                    data,
-                    { headers: { Authorization: "Bearer " + localStorage.getItem("token") } }
-                );
-                if (response.data.success) {
-                    toast.success("MCQ created successfully");
-                } else {
-                    toast.error(response.data.message || "Failed to create mcq");
-                }
-            }
 
-            getMcq(searchParams.get("page") || 1);
-            setModal(false);
-            setEditMcq(null);
-            reset();
-        } catch (error) {
-            console.error(error);
-            toast.error("Something went wrong");
-        }
-    };
 
     // Open modal and prefill form for edit
     const handleEdit = (mcq) => {
@@ -118,7 +88,7 @@ export default function McqIndex() {
             choices: mcq.choices,
             answer: mcq.answer,
         });
-        setModal(true);
+        setShowModal(true);
     };
 
     // Delete mcq
@@ -143,25 +113,125 @@ export default function McqIndex() {
         }
     };
 
+
+
+    const handleFileChange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        try {
+            setLoading(true);
+            const res = await axios.post(
+                `${import.meta.env.VITE_BASE_URL}/upload-mcq`,
+                formData,
+                {
+                    headers: { "Content-Type": "multipart/form-data" },
+                }
+            );
+
+            console.log("Upload response:", res.data);
+            toast.success(res.data.message);
+        } catch (err) {
+            console.error(err);
+            alert(err.response?.data?.message || "Upload failed");
+        } finally {
+            setLoading(false);
+            e.target.value = null; // reset input so the same file can be uploaded again
+        }
+    };
+
+
+
+    const onSubmitFilter = async (data) => {
+
+
+        const newParams = new URLSearchParams(searchParams.toString());
+        newParams.set('page', 1)
+
+        newParams.set('search', data.search)
+        newParams.set('label', data.label)
+
+
+        setSearchParams(newParams)
+    }
+
+
     return (
         <div className="p-6 space-y-6 bg-base-100 min-h-screen">
             {/* Header */}
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold">MCQ Management</h1>
-                <button
-                    onClick={() => {
-                        setEditMcq(null);
-                        reset({
-                            title: "",
-                            choices: [""],
-                            answer: "",
-                        }, { keepDefaultValues: true });
-                        setModal(true);
-                    }}
-                    className="btn btn-primary flex items-center gap-2"
-                >
-                    <Plus size={16} /> Create MCQ
-                </button>
+                <div className="flex gap-4">
+                    <label className="btn btn-primary">
+                        {loading ? "Uploading..." : "Bulk Uploads"}
+                        <input
+                            type="file"
+                            accept=".xlsx, .xls"
+                            style={{ display: "none" }}
+                            onChange={handleFileChange}
+                        />
+                    </label>
+
+                    <button
+                        onClick={() => {
+                            setEditMcq(null);
+
+                            setShowModal(true);
+                        }}
+                        className="btn btn-primary flex items-center gap-2"
+                    >
+                        <Plus size={16} /> Create MCQ
+                    </button>
+                </div>
+
+            </div>
+
+            {/* Filters Card */}
+            <div className="card bg-base-200">
+                <div className="card-body">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className='flex gap-4 items-center'>
+                            <Filter className="text-primary" size={20} />
+                            <h2 className="card-title">Filter MCQ</h2>
+                        </div>
+
+
+
+                    </div>
+
+                    <form onSubmit={handleSubmit(onSubmitFilter)} className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {/* Search */} <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Search size={16} />
+                                        Search MCQ </span>
+                                </label>
+                                <input type="text" placeholder="Search MCQ..." className="input input-bordered w-full" {...register("search")} />
+                            </div> {/* Label Filter */} <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Calendar size={16} /> Label </span>
+                                </label>
+                                <select className="select select-bordered w-full" {...register("label")} >
+                                    <option value="All">All</option>
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Difficult">Difficult</option>
+                                </select>
+                            </div>
+                            {/* Apply Filters */}
+                            <div className="form-control flex justify-end mt-6">
+                                <button type="submit" className="btn w-full btn-primary flex items-center gap-2">
+                                    <Search size={16} /> Apply Filters
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
 
             {/* Table */}
@@ -177,7 +247,9 @@ export default function McqIndex() {
                                 <thead className="bg-primary text-primary-content">
                                     <tr>
                                         <TableHead className="text-white">Title</TableHead>
+                                        <TableHead className="text-white">Choice</TableHead>
                                         <TableHead className="text-white">Answer</TableHead>
+                                        <TableHead className="text-white">Label</TableHead>
                                         <TableHead className="text-white">Created At</TableHead>
                                         <TableHead className="text-white">Actions</TableHead>
                                     </tr>
@@ -187,7 +259,15 @@ export default function McqIndex() {
                                         mcq.docs.map((item) => (
                                             <tr key={item._id}>
                                                 <TableCell>{item.title}</TableCell>
+                                                <TableCell>
+                                                    {item?.choices?.map((choice, index) => (
+                                                        <span key={index}>
+                                                            {choice}{index < item.choices.length - 1 ? ", " : ""}
+                                                        </span>
+                                                    ))}
+                                                </TableCell>
                                                 <TableCell>{item.answer}</TableCell>
+                                                <TableCell>{item.difficulty}</TableCell>
                                                 <TableCell>{item.createdAt}</TableCell>
                                                 <TableCell>
                                                     <div className="flex gap-2">
@@ -232,83 +312,27 @@ export default function McqIndex() {
             </div>
 
             {/* Modal */}
-            <Modal show={modal} onClose={() => setModal(false)}>
+            <Modal show={showModal} onClose={() => setShowModal(false)}>
                 <div className="max-w-2xl mx-auto bg-white rounded-3xl p-10 shadow-2xl">
                     <div className="text-center mb-10">
                         <h2 className="text-4xl font-bold mb-3">
-                            {editMcq ? "Edit mcq" : "Create mcq"}
+                            {editMcq ? "Edit MCQ" : "Create MCQ"}
                         </h2>
-                        <p className="text-gray-600 text-lg">Configure your mcq details</p>
+                        <p className="text-gray-600 text-lg">Configure your MCQ details</p>
                     </div>
 
-                    <form onSubmit={handleSubmit(onSubmit)}>
-                        {/* Title */}
-                        <div className="mb-3">
-                            <InputLabel>Title</InputLabel>
-                            <TextBox
-                                className="w-full"
-                                type="text"
-                                {...register("title", { required: "Title is required" })}
-                            />
-                            <InputError message={errors.title?.message} className="mt-2" />
-                        </div>
 
-                        {/* Dynamic Choices */}
-                        <div className="mb-3">
-                            <InputLabel>Choices</InputLabel>
-                            {fields.map((field, index) => (
-                                <div key={field.id} className="flex items-center gap-2 mb-2">
-                                    <TextBox
-                                        className="w-full"
-                                        placeholder={`Choice ${index + 1}`}
-                                        {...register(`choices.${index}`, {
-                                            required: "Choice is required",
-                                        })}
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() => remove(index)}
-                                        className="text-red-500 hover:text-red-700"
-                                    >
-                                        ✕
-                                    </button>
-                                </div>
-                            ))}
+                    <CreateMCQ
+                        onCreate={() => {
+                            setShowModal(false)
+                        }}
+                        onUpdate={()=>{
+                            getMcq(1)
+                        }}
+                        editMcq={editMcq}
+                        setShowModal={setShowModal}
 
-                            <button
-                                type="button"
-                                onClick={() => { append("")}} // 👈 empty string append karega
-                                className="text-blue-500 hover:text-blue-700 mt-2"
-                            >
-                                + Add Choice
-                            </button>
-
-                            <InputError message={errors.choices?.message} className="mt-2" />
-                        </div>
-
-
-                        {/* Answer Select (from choices) */}
-                        <div className="mb-3">
-                            <InputLabel>Correct Answer</InputLabel>
-                            <Select
-                                className="w-full"
-                                {...register("answer", { required: "Answer is required" })}
-                            >
-                                <option value="">Select correct answer</option>
-                                {fields.map((field, index) => (
-                                    <option key={field.id} value={field.answer}>
-                                        {field.answer || `Choice ${index + 1}`}
-                                    </option>
-                                ))}
-                            </Select>
-                            <InputError message={errors.answer?.message} className="mt-2" />
-                        </div>
-
-                        {/* Submit */}
-                        <button className="btn btn-primary w-full" type="submit">
-                            {editMcq ? "Update" : "Create"}
-                        </button>
-                    </form>
+                    />
                 </div>
             </Modal>
         </div>
