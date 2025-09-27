@@ -80,8 +80,6 @@ export default function PostReportIndex() {
         searchParams.set('from', data.from)
         searchParams.set('to', data.to)
 
-
-
         setSearchParams(searchParams)
     }
 
@@ -274,7 +272,7 @@ export default function PostReportIndex() {
                                                     <div className="flex flex-col items-center justify-center py-12 text-center">
                                                         <Image size={48} className="text-base-content/30 mb-4" />
                                                         <h3 className="text-lg font-semibold text-base-content/70">
-                                                            No posts found
+                                                            No posts Reports found
                                                         </h3>
                                                         <p className="text-base-content/50">
                                                             Posts will appear here when users create them

@@ -50,6 +50,7 @@ import DownloadLinkIndex from './DownloadsLink/DownloadLinkIndex'
 import ContestCategoryIndex from './ContestCategory/ContestCategoryIndex'
 import PostreportIndex from './PostReportRemark/PostRemarkIndex'
 import PostReportIndex from './posts/PostReportIndex'
+import McqIndex from './MCQ/McqIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -72,10 +73,14 @@ function App() {
                 <Route path='/contests/:id/edit' element={<EditContest />}></Route>
                 <Route path='/contests/:id' element={<ContestDetails />}></Route>
 
-
+ 
 
                 <Route path='/posts' element={<PostsIndex />}></Route>
                 <Route path='/posts/:id' element={<PostDetails />}></Route>
+
+                {/* MCQ */}
+                {/* <route path='/mcq' element={<McqIndex/>}/> */}
+                <Route path='/mcq' element={<McqIndex/>}></Route>
 
 
                 <Route path='/users' element={<UsersIndex />}></Route>

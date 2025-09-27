@@ -58,10 +58,10 @@ export default function NotificationsIndex() {
 
             <div className='rounded bg-white'>
                 <table className='w-full table table-zebra'>
-                    <thead className='bg-primary text-primary-content'>
+                    <thead className='bg-primary text-white'>
                         <tr>
                             <TableHead className='text-white'>Title</TableHead>
-                            <TableHead className='text-white'>Body</TableHead>
+                            <TableHead className='text-white font-semibold'>Body</TableHead>
                             <TableHead className='text-white'>Image</TableHead>
 
                             <TableHead className='text-white'>Date & Time</TableHead>
