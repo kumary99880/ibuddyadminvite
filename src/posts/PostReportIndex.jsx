@@ -304,6 +304,7 @@ export default function PostReportIndex() {
                                                                 <p className="text-sm line-clamp-3 max-w-xs">
                                                                     {item.post?.desc}
                                                                 </p>
+                                                                <a className='hover:text-blue-500 border-b border-blue-500'>View post</a>
                                                             </div>
                                                         </div>
                                                     </td>

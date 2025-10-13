@@ -70,7 +70,7 @@ export default function ContestIndex() {
                             <div className="stat-value text-primary">{contests?.totalDocs || 0}</div>
                         </div>
                     </div>
-                    <Link to="/contests/create" className="btn btn-primary">
+                    <Link to="/contest/create" className="btn btn-primary">
                         <Plus size={16} />
                         Create Contest
                     </Link>

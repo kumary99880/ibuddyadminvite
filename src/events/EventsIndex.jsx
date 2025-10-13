@@ -81,7 +81,7 @@ export default function EventsIndex() {
            <button
             className='btn btn-primary'
             onClick={() => {
-              navigate('/events/create')
+              navigate('/event/create')
             }
             }
           >+ Create new Event</button>

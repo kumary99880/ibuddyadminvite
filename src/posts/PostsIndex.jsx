@@ -15,7 +15,8 @@ import {
     MessageCircle,
     Search,
     Filter,
-    Download
+    Download,
+    Blocks
 } from 'lucide-react'
 import Pagination from '../components/Pagination'
 import { useForm } from 'react-hook-form'
@@ -39,6 +40,7 @@ export default function PostsIndex() {
             period: 'All',
             from: '',
             to: '',
+            blocked: 'All',
 
         }
     })
@@ -76,6 +78,7 @@ export default function PostsIndex() {
         searchParams.set('from', data.from)
         searchParams.set('to', data.to)
         searchParams.set('search', data.search)
+        searchParams.set('blocked', data.blocked)
 
 
         setSearchParams(searchParams)
@@ -187,7 +190,7 @@ export default function PostsIndex() {
                     </div>
 
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 ">
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 ">
                             {/* Date Period */}
                             <div className="form-control">
                                 <label className="label">
@@ -236,6 +239,20 @@ export default function PostsIndex() {
                                 />
                             </div>
 
+                            <div className='form-control'>
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Blocks size={16} />
+                                        Blocked/Unblocked
+                                    </span>
+                                </label>
+                                <select className="select select-bordered w-full" {...register('blocked')}>
+                                    <option value="All">All </option>
+                                    <option value="true">Blocked</option>
+                                    <option value="false">Unblocked</option>
+                                </select>
+                            </div>
+
                             {/* Apply Filters */}
                             <div className="flex justify-end mt-6">
                                 <button type="submit" className="btn w-full btn-primary">
@@ -269,6 +286,8 @@ export default function PostsIndex() {
                                             <th className="font-semibold">Contest</th>
                                             <th className="font-semibold">Engagement</th>
                                             <th className="font-semibold">Status</th>
+                                            <th className="font-semibold">Blocked</th>
+                                            <th className="font-semibold">Post reports</th>
                                             <th className="font-semibold">Trending</th>
                                             <th className="font-semibold">Published</th>
                                             <th className="font-semibold">Actions</th>
@@ -356,27 +375,35 @@ export default function PostsIndex() {
                                                     <div className="flex flex-col gap-1  w-auto">
                                                         <div className='w-[120px]'>
                                                             <div
-                                                            className={` flex justify-center rounded-lg ${item.status ==='Published' ?
-                                                                'bg-success':
-                                                                item.status === 'Under Review'?
-                                                                'bg-warning' : 'bg-error'
+                                                                className={` flex justify-center rounded-lg ${item.status === 'Published' ?
+                                                                    'bg-success' :
+                                                                    item.status === 'Under Review' ?
+                                                                        'bg-warning' : 'bg-error'
 
 
-                                                            } `}
-                                               
-                                                        >
-                                                            {item.status}
-                                                        </div>
+                                                                    } `}
+
+                                                            >
+                                                                {item.status}
+                                                            </div>
                                                         </div>
                                                         <div className='w-[120px]'>
-                                                              {item.el_status && (
-                                                            <div className=" bg-secondary text-white flex justify-center rounded-lg ">
-                                                                {item.el_status}
-                                                            </div>
-                                                        )}
+                                                            {item.el_status && (
+                                                                <div className=" bg-secondary text-white flex justify-center rounded-lg ">
+                                                                    {item.el_status}
+                                                                </div>
+                                                            )}
                                                         </div>
-                                                      
+
                                                     </div>
+                                                </td>
+
+                                                <td>
+                                                    {item?.isBlocked ? 'Blocked' : 'Unblocked'}
+                                                </td>
+
+                                                <td>
+                                                    {item?.reportsCount}
                                                 </td>
 
                                                 {/* Trending */}

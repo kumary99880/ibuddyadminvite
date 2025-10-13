@@ -27,7 +27,7 @@ export default function CreateContest() {
         }
     });
 
-    const navigate=useNavigate()
+    const navigate = useNavigate()
 
     const onSubmit = async (data) => {
         try {
@@ -41,7 +41,7 @@ export default function CreateContest() {
             formData.append('joining_fee', data.joining_fee)
             formData.append('small_description', data.small_description)
 
-            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/contests', formData, {
+            const response = await axios.post(import.meta.env.VITE_BASE_URL + '/admin/contests', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                     Authorization: 'Bearer ' + localStorage.getItem('token')
@@ -50,7 +50,7 @@ export default function CreateContest() {
 
             const jsonRes = response.data
             console.log(jsonRes)
-            if(jsonRes.success){
+            if (jsonRes.success) {
                 toast.success('Contest Created SUccessfully')
                 navigate('/contests')
 
@@ -78,32 +78,32 @@ export default function CreateContest() {
             <form onSubmit={handleSubmit(onSubmit)} >
                 <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-4">
 
-                        <div className="w-full mb-3">
-                            <InputLabel>Title  <span className="text-red-500">*</span></InputLabel>
-                            <TextBox className={'w-full'} type="text" name="title" placeholder="Title"  {...register('title', { required: 'This field is required' })}></TextBox>
-                            {errors.title && <InputError message={errors.title.message} />}
-                        </div>
+                    <div className="w-full mb-3">
+                        <InputLabel>Title  <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="text" name="title" placeholder="Title"  {...register('title', { required: 'This field is required' })}></TextBox>
+                        {errors.title && <InputError message={errors.title.message} />}
+                    </div>
 
-                        <div className="w-full mb-3">
-                            <InputLabel>Slug <span className="text-red-500">*</span></InputLabel>
-                            <TextBox className={'w-full'} type="text" name="slug" placeholder="Slug"   {...register('slug', { required: 'This field is required' })}></TextBox>
-                            {errors.slug && <InputError message={errors.slug.message} />}
+                    <div className="w-full mb-3">
+                        <InputLabel>Slug <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="text" name="slug" placeholder="Slug"   {...register('slug', { required: 'This field is required' })}></TextBox>
+                        {errors.slug && <InputError message={errors.slug.message} />}
 
-                        </div>
-                        
-                        <div className="w-full mb-3">
-                            <InputLabel>Joining Fee <span className="text-red-500">*</span></InputLabel>
-                            <TextBox className={'w-full'} type="number" name="joining_fee" placeholder="Joining Fee"   {...register('joining_fee', { required: 'This field is required' })}></TextBox>
-                            {errors.joining_fee && <InputError message={errors.joining_fee.message} />}
-                        </div>
+                    </div>
+
+                    <div className="w-full mb-3">
+                        <InputLabel>Joining Fee <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="number" name="joining_fee" placeholder="Joining Fee"   {...register('joining_fee', { required: 'This field is required' })}></TextBox>
+                        {errors.joining_fee && <InputError message={errors.joining_fee.message} />}
+                    </div>
 
 
 
-                        <div className="w-full mb-3">
-                            <InputLabel>Small Description <span className="text-red-500">*</span></InputLabel>
-                            <TextBox className={'w-full'} type="text" name="small_description" placeholder="Small Description"   {...register('small_description', { required: 'This field is required' })}></TextBox>
-                            {errors.small_description && <InputError message={errors.small_description.message} />}
-                        </div>
+                    <div className="w-full mb-3">
+                        <InputLabel>Small Description <span className="text-red-500">*</span></InputLabel>
+                        <TextBox className={'w-full'} type="text" name="small_description" placeholder="Small Description"   {...register('small_description', { required: 'This field is required' })}></TextBox>
+                        {errors.small_description && <InputError message={errors.small_description.message} />}
+                    </div>
 
 
 
@@ -134,32 +134,32 @@ export default function CreateContest() {
 
                     <div className="mb-3">
                         <InputLabel>Description</InputLabel>
-                     
+
 
                         <Editor
-                                                   onEditorChange={(a, e) => {
-                                                       setValue('description', a);
-                                                   }}
-                                                   value={watch('description')}
-                                                   tinymceScriptSrc={'/vendors/tinymce/tinymce.min.js'}
-                                                   init={{
-                                                       branding: false,
-                                                       menubar: true,
-                                                       promotion:false,
-                                                       plugins: 'lists',
-                                                       toolbar: 'undo redo | formatselect | ' +
-                                                           'bold italic | alignleft aligncenter ' +
-                                                           'alignright alignjustify | bullist numlist outdent indent | fontsizeinput lineheight styles',
-                                                       content_style: 'body { font-family:Poppins,Arial,sans-serif; }'
-                                                   }}
-                                               >
-                       
-                                               </Editor>
+                            onEditorChange={(a, e) => {
+                                setValue('description', a);
+                            }}
+                            value={watch('description')}
+                            tinymceScriptSrc={'/vendors/tinymce/tinymce.min.js'}
+                            init={{
+                                branding: false,
+                                menubar: true,
+                                promotion: false,
+                                plugins: 'lists',
+                                toolbar: 'undo redo | formatselect | ' +
+                                    'bold italic | alignleft aligncenter ' +
+                                    'alignright alignjustify | bullist numlist outdent indent | fontsizeinput lineheight styles',
+                                content_style: 'body { font-family:Poppins,Arial,sans-serif; }'
+                            }}
+                        >
+
+                        </Editor>
                     </div>
 
 
 
-                  
+
 
                 </div>
 
