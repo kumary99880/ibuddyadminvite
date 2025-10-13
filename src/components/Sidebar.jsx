@@ -58,6 +58,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
     
 
    
+    { type: "link", name: "comments", label: "Comments", icon: Image, path: "/comments" },
 
 
     { type: "link", name: "posts", label: "Posts", icon: Image, path: "/posts" },

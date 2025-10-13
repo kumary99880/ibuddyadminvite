@@ -51,6 +51,7 @@ import ContestCategoryIndex from './ContestCategory/ContestCategoryIndex'
 import PostreportIndex from './PostReportRemark/PostRemarkIndex'
 import PostReportIndex from './posts/PostReportIndex'
 import McqIndex from './MCQ/McqIndex'
+import CommentsIndex from './comments/CommentsIndex'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -73,6 +74,7 @@ function App() {
                 <Route path='/contests/:id/edit' element={<EditContest />}></Route>
                 <Route path='/contests/:id' element={<ContestDetails />}></Route>
 
+                <Route path='/comments' element={<CommentsIndex />}></Route>
  
 
                 <Route path='/posts' element={<PostsIndex />}></Route>
