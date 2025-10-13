@@ -637,7 +637,7 @@ export default function PostDetails() {
                                 onClick={() => setShowPostBlockedModal(true)}
 
                             >
-                            {(post.isBlocked === false || post.isBlocked == null) ? 'Blocked Post' : 'Unblocked Post'}
+                                {(post.isBlocked === false || post.isBlocked == null) ? 'Blocked Post' : 'Unblocked Post'}
 
                                 <div className='p-2'>
                                     <Modal
@@ -660,7 +660,7 @@ export default function PostDetails() {
                                                         Reason
                                                     </InputLabel>
                                                     <TextArea
-                                                       
+
                                                         placeholder='Enter reason for blocking/unblocking'
                                                         {...register('blocked_reason', { required: true })}
                                                         className='w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
@@ -737,7 +737,7 @@ export default function PostDetails() {
                                                     <TableCell>Engagement</TableCell>
                                                     <TableCell>{post.engagement ? post.engagement : 'Null'}</TableCell>
                                                 </tr>
-                                                 <tr>
+                                                <tr>
                                                     <TableCell>Blocked Reason</TableCell>
                                                     <TableCell>{post.blocked_reason ? post.blocked_reason : 'Null'}</TableCell>
                                                 </tr>
@@ -745,9 +745,13 @@ export default function PostDetails() {
                                                     <TableCell>Dislikes</TableCell>
                                                     <TableCell>{post.dislikes_count}</TableCell>
                                                 </tr>
-                                                 <tr>
+                                                <tr>
                                                     <TableCell>Post Report Count</TableCell>
-                                                    <TableCell>{post.reportsCount}</TableCell>
+                                                    <TableCell>
+                                                        <p className={`${post.reportsCount >= 4 ? 'text-red-500' : 'text-gray-500'}`}>
+                                                            {post.reportsCount}
+                                                        </p>
+                                                    </TableCell>
                                                 </tr>
                                                 <tr>
                                                     <TableCell>
@@ -831,7 +835,7 @@ export default function PostDetails() {
                                     </>
                                 )}
 
-                                
+
                             </div>
                         </div>
 
