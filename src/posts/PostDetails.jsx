@@ -649,7 +649,7 @@ export default function PostDetails() {
                                         }}
                                     >
                                         <h3 className='font-semibold text-center text-2xl m-4 '>
-                                            {post.isBlocked === true ? 'Blocked Post' : 'Unblocked Post'}
+                                            {(post.isBlocked === false || post.isBlocked == null) ? 'Blocked Post' : 'Unblocked Post'}
                                         </h3>
                                         <form
                                             className=' p-3'
@@ -688,7 +688,7 @@ export default function PostDetails() {
                                                         type="submit"
                                                         className={` btn btn-primary`}
                                                     >
-                                                        {post.isBlocked === false ? 'Blocked Post' : 'Unblock Post'}
+                                                        {(post.isBlocked === false || post.isBlocked == null) ? 'Blocked Post' : 'Unblock Post'}
                                                     </button>
                                                 </div>
                                             </div>
