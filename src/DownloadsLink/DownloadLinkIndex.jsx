@@ -27,6 +27,7 @@ export default function DownloadLinkIndex() {
             period: 'All',
             from: '',
             to: '',
+            conversion: 'All',
 
         }
     })
@@ -47,6 +48,8 @@ export default function DownloadLinkIndex() {
             }
         } catch (error) {
             console.error(error)
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -63,6 +66,7 @@ export default function DownloadLinkIndex() {
         newParams.set('period', data.period)
         newParams.set('from', data.from)
         newParams.set('to', data.to)
+        newParams.set('conversion', data.conversion)
 
         setSearchParams(newParams)
     }
@@ -83,8 +87,6 @@ export default function DownloadLinkIndex() {
 
                 </div>
                 <div className='flex  gap-4'>
-
-
                     <div className="stats shadow">
                         <div className="stat">
                             <div className="stat-figure text-primary">
@@ -109,98 +111,151 @@ export default function DownloadLinkIndex() {
                         </div>
                     </div>
 
-                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-xl">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                             {/* Date Period */}
-                            <div className="form-control ">
+                            <div className="form-control">
                                 <label className="label">
                                     <span className="label-text font-medium flex items-center gap-2">
                                         <Calendar size={16} />
                                         Date Period
                                     </span>
                                 </label>
-                                <select className="select select-bordered w-full" {...register('period')}>
+                                <select
+                                    className="select select-bordered w-full"
+                                    {...register('period')}
+                                >
                                     <option value="All">All Time</option>
                                     <option value="Today">Today</option>
                                     <option value="Custom">Custom Range</option>
                                 </select>
 
                                 {watch('period') === 'Custom' && (
-                                    <div className="grid grid-cols-2 gap-2 mt-3">
+                                    <div className="grid grid-cols-2 w-[600px] gap-2 mt-3">
                                         <div className="form-control">
                                             <label className="label">
                                                 <span className="label-text text-sm">From</span>
                                             </label>
-                                            <input type="date" className="input input-bordered input-sm" {...register('from')} />
+                                            <input
+                                                type="date"
+                                                className="input input-bordered input-sm"
+                                                {...register('from')}
+                                            />
                                         </div>
+
+
                                         <div className="form-control">
                                             <label className="label">
                                                 <span className="label-text text-sm">To</span>
                                             </label>
-                                            <input type="date" className="input input-bordered input-sm" {...register('to')} />
+                                            <input
+                                                type="date"
+                                                className="input input-bordered input-sm"
+                                                {...register('to')}
+                                            />
                                         </div>
                                     </div>
                                 )}
                             </div>
 
+                            <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <Calendar size={16} />
+                                        Conversion
+                                    </span>
+                                </label>
+                                <select
+                                    className="select select-bordered w-full"
+                                    {...register('conversion')}
+                                >
+                                    <option value="All">All</option>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
 
-                            <div className="flex justify-start mt-6">
-                                <button type="submit" className="btn btn-primary">
+
+                            </div>
+
+                            {/* Button */}
+                            <div className="flex  w-full mt-6 md:mt-0">
+                                <button type="submit" className="btn w-full  btn-primary">
                                     <Search size={16} />
                                     Apply Filters
                                 </button>
                             </div>
-
                         </div>
-
-
                     </form>
+
                 </div>
             </div>
 
 
             <div className='bg-white rounded'>
-                <table className="table table-zebra">
-                    <thead className="bg-primary text-primary-content ">
-                        <tr>
-                            <TableHead className='font-semibold text-white'>#</TableHead>
-                            <TableHead className='font-semibold text-white'>Source</TableHead>
-                            <TableHead className='font-semibold text-white'>Ip Address</TableHead>
-                            <TableHead className='font-semibold text-white'>fbclid</TableHead>
-                            <TableHead className='font-semibold text-white'>Created At</TableHead>
-
-
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {downloads?.docs.length > 0 ? (
-                            downloads?.docs.map((item, index) => (
-                                <tr key={index}>
-                                    <TableCell>{index + 1}</TableCell>
-                                    <TableCell>
-                                        <h4 className="font-semibold">{item.source}</h4>
-                                    </TableCell>
-                                    <TableCell>{item.ipAddress}</TableCell>
-                                    <TableCell>{item.fbclid}</TableCell>
-                                    <TableCell>{item.createdAt}</TableCell>
-                                </tr>
-                            )) 
-                        ) : (
+                <div className='overflow-auto'>
+                    <table className="table table-zebra">
+                        <thead className="bg-primary text-primary-content ">
                             <tr>
-                                <td colSpan={5}>
-                                    <div className="flex flex-col items-center justify-center py-12 text-center">
-                                        {/* <Image size={48} className="text-base-content/30 mb-4" /> */}
-                                        <h3 className="text-lg font-semibold text-base-content/70">
-                                            No found download clicks data
-                                        </h3>
+                                <TableHead className='font-semibold text-white'>#</TableHead>
+                                <TableHead className='font-semibold text-white'>Source</TableHead>
+                                <TableHead className='font-semibold text-white'>Ip Address</TableHead>
+                                <TableHead className='font-semibold text-white'>Conversion</TableHead>
+                                <TableHead className='font-semibold text-white'>fbclid</TableHead>
+                                <TableHead className='font-semibold text-white'>Created At</TableHead>
+
+
+                            </tr>
+                        </thead>
+                        {loading ? (
+                            <tr>
+                                <td colSpan={6}>
+                                    <div className="flex items-center justify-center gap-4 py-12">
+                                        <span className="loading loading-spinner loading-lg text-primary"></span>
+                                        <h1 className='font-bold text-gray-500'>Loading...</h1>
                                     </div>
                                 </td>
                             </tr>
-                        )}
-                    </tbody>
+                        ) :
+                            (
+                                <>
+                                    <tbody>
 
-                </table>
+                                        {downloads?.docs.length > 0 ? (
+                                            downloads?.docs.map((item, index) => (
+                                                <tr key={index}>
+                                                    <TableCell>{index + 1}</TableCell>
+                                                    <TableCell>
+                                                        <h4 className="font-semibold">{item.source}</h4>
+                                                    </TableCell>
+                                                    <TableCell>{item.ipAddress}</TableCell>
+                                                    <TableCell>{item.conversionCount}</TableCell>
+                                                    <TableCell>{item.fbclid}</TableCell>
+                                                    <TableCell>{item.createdAt}</TableCell>
+                                                </tr>
+                                            ))
+                                        ) : (
+                                            <tr>
+                                                <td colSpan={5}>
+                                                    <div className="flex flex-col items-center justify-center py-12 text-center">
+
+
+                                                        <h3 className="text-lg font-semibold text-base-content/70">
+                                                            No found download clicks data
+                                                        </h3>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        )}
+                                    </tbody>
+                                </>
+                            )
+                        }
+
+
+
+                    </table>
+                </div>
+
 
                 {/* Pagination */}
                 {downloads && downloads.docs && downloads.docs.length > 0 && (

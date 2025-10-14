@@ -54,7 +54,8 @@ export default function UsersIndex() {
       to: '',
       search: '',
       sortBy: '',
-      blocked:'All'
+      blocked:'All',
+      sortByPostReports:''
     }
   })
 
@@ -127,6 +128,7 @@ export default function UsersIndex() {
 
    
     searchParams.set('blocked', data.blocked)
+    searchParams.set('sortByPostReports', data.sortByPostReports)
 
     if (data.sortBy) {
       const [field, order] = data.sortBy.split('-')
@@ -184,7 +186,7 @@ export default function UsersIndex() {
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
               {/* Date Period */}
               <div className="form-control">
                 <label className="label">
@@ -271,6 +273,20 @@ export default function UsersIndex() {
                 </select>
               </div>
 
+              <div>
+                <label className='label'>
+                  <span className='label-text font-medium flex items-center gap-2'>
+                    <ArrowUpDown size={16}/>
+                    sort By Post Reports
+                  </span>
+                </label>
+                <select className='select select-bordered w-full' {...register('sortByPostReports')}>
+                  <option value="">Default</option>
+                  <option value="highToLow">High To Low</option>
+                  <option value="lowToHigh">Low To High</option>
+                </select>
+              </div>
+
 
             </div>
 
@@ -301,6 +317,7 @@ export default function UsersIndex() {
                       <th className="font-semibold">Contact Info</th>
                       <th className="font-semibold">Stats</th>
                       <th className="font-semibold">Demographics</th>
+                      <th className="font-semibold">Post Reports Count</th>
                       <th className="font-semibold">Activity</th>
                       <th className="font-semibold">Joined</th>
                       <th className="font-semibold">Actions</th>
@@ -360,6 +377,10 @@ export default function UsersIndex() {
                             <div>Age: <span className="font-medium">{item.age || 'N/A'}</span></div>
                             <div>Gender: <span className="font-medium">{item.gender || 'N/A'}</span></div>
                           </div>
+                        </td>
+
+                        <td>
+                          {item.postReports_count}
                         </td>
 
                         {/* Activity */}

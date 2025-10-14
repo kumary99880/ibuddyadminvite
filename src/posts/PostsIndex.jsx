@@ -16,7 +16,8 @@ import {
     Search,
     Filter,
     Download,
-    Blocks
+    Blocks,
+    ArrowUpDown
 } from 'lucide-react'
 import Pagination from '../components/Pagination'
 import { useForm } from 'react-hook-form'
@@ -41,6 +42,7 @@ export default function PostsIndex() {
             from: '',
             to: '',
             blocked: 'All',
+            sortByReports: 'default',
 
         }
     })
@@ -79,6 +81,9 @@ export default function PostsIndex() {
         searchParams.set('to', data.to)
         searchParams.set('search', data.search)
         searchParams.set('blocked', data.blocked)
+        searchParams.set('sortByReports', data.sortByReports)
+
+      
 
 
         setSearchParams(searchParams)
@@ -253,15 +258,33 @@ export default function PostsIndex() {
                                 </select>
                             </div>
 
-                            {/* Apply Filters */}
-                            <div className="flex justify-end mt-6">
-                                <button type="submit" className="btn w-full btn-primary">
-                                    <Search size={16} />
-                                    Apply Filters
-                                </button>
+
+
+                            {/* Sort by Reports (High → Low / Low → High) */}
+                            <div className="form-control">
+                                <label className="label">
+                                    <span className="label-text font-medium flex items-center gap-2">
+                                        <ArrowUpDown size={16} />
+                                        Sort by Reports
+                                    </span>
+                                </label>
+                                <select className="select select-bordered w-full" {...register('sortByReports')}>
+                                    <option value="default">Default</option>
+                                    <option value="highToLow">High to Low</option>
+                                    <option value="lowToHigh">Low to High</option>
+                                </select>
                             </div>
 
                         </div>
+                        {/* Apply Filters */}
+                        <div className="flex justify-end w-full mt-6">
+                            <button type="submit" className="btn  btn-primary">
+                                <Search size={16} />
+                                Apply Filters
+                            </button>
+                        </div>
+
+
 
 
                     </form>
@@ -272,8 +295,9 @@ export default function PostsIndex() {
             <div className="card bg-base-200 shadow-lg">
                 <div className="card-body p-0">
                     {loading ? (
-                        <div className="flex items-center justify-center py-12">
+                        <div className="flex items-center gap-4 justify-center py-12">
                             <span className="loading loading-spinner loading-lg text-primary"></span>
+                            <h1 className='font-bold text-gray-500'>Loading...</h1>
                         </div>
                     ) : (
                         <>
@@ -287,7 +311,7 @@ export default function PostsIndex() {
                                             <th className="font-semibold">Engagement</th>
                                             <th className="font-semibold">Status</th>
                                             <th className="font-semibold">Blocked</th>
-                                            <th className="font-semibold">Post reports</th>
+                                            <th className="font-semibold">Post Reports</th>
                                             <th className="font-semibold">Trending</th>
                                             <th className="font-semibold">Published</th>
                                             <th className="font-semibold">Actions</th>

@@ -208,7 +208,7 @@ export default function PostReportIndex() {
                                 </select>
 
                                 {watch('period') === 'Custom' && (
-                                    <div className="grid grid-cols-2 gap-2 mt-3">
+                                    <div className="grid grid-cols-2 w-[600px] gap-2 mt-3">
                                         <div className="form-control">
                                             <label className="label">
                                                 <span className="label-text text-sm">From</span>
