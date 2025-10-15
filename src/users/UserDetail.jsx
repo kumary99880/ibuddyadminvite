@@ -105,39 +105,39 @@ export default function UserDetail() {
   }, [id, activeTab])
 
 
-  const BlockUser = async ( blocked) => {
-  try {
-    const confirmAction = window.confirm(
-      `Are you sure you want to ${blocked == true ? 'unblock' : 'block'} this user?`
-    );
+  const BlockUser = async (blocked) => {
+    try {
+      const confirmAction = window.confirm(
+        `Are you sure you want to ${blocked == true ? 'Unblock' : 'Block'} this user?`
+      );
 
-    if (!confirmAction) return;
+      if (!confirmAction) return;
 
-    const newStatus = !blocked;
+      const newStatus = !blocked;
 
-    const response = await axios.put(
-      `${import.meta.env.VITE_BASE_URL}/api/blocked-user/${id}`,
-      { blocked: newStatus }, 
-      {
-        headers: {
-          Authorization: 'Bearer ' + localStorage.getItem('token')
+      const response = await axios.put(
+        `${import.meta.env.VITE_BASE_URL}/api/blocked-user/${id}`,
+        { blocked: newStatus },
+        {
+          headers: {
+            Authorization: 'Bearer ' + localStorage.getItem('token')
+          }
         }
+      );
+
+      const jsonRes = response.data;
+
+      if (jsonRes.success) {
+
+        setUser(prev => ({ ...prev, blocked: jsonRes.user.blocked }));
+        toast.success(`${jsonRes.user.blocked ? 'Blocked' : 'Unblocked'} user`);
       }
-    );
 
-    const jsonRes = response.data;
-
-    if (jsonRes.success) {
-    
-      setUser(prev => ({ ...prev, blocked: jsonRes.user.blocked }));
-      toast.success(`${jsonRes.user.blocked ? 'Blocked' : 'Unblocked'} user`);
+    } catch (error) {
+      console.error(error.message);
+      toast.error('Something went wrong!');
     }
-
-  } catch (error) {
-    console.error(error.message);
-    toast.error('Something went wrong!');
-  }
-};
+  };
 
 
   if (loading) {
@@ -212,7 +212,7 @@ export default function UserDetail() {
           onClick={() => setActiveTab('posts')}
         >
           <Image size={16} className="mr-2" />
-          Posts ({userPosts.totalDocs ? userPosts.totalDocs : 0})
+          Posts ({user.postCount ? user.postCount : 0})
         </button>
       </div>
 
@@ -490,11 +490,13 @@ export default function UserDetail() {
               User Posts
             </h3>
 
-            {postsLoading ? (
+            {/* {postsLoading ? (
               <div className="flex items-center justify-center py-12">
                 <span className="loading loading-spinner loading-lg text-primary"></span>
               </div>
-            ) : userPosts?.docs?.length > 0 ? (
+            ) : */}
+
+            {userPosts?.docs?.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="table table-zebra">
                   <thead className="bg-primary text-primary-content">
@@ -509,128 +511,130 @@ export default function UserDetail() {
                     </tr>
                   </thead>
                   <tbody>
-                    {userPosts.docs.map((post) => (
-                      <tr key={post._id} className="hover">
-                        {/* Post */}
-                        <td>
-                          <div className="flex items-start gap-3">
-                            <div className="avatar">
-                              <div className="mask mask-squircle w-16 h-16">
-                                {post.image ? (
-                                  <img
-                                    src={post.image}
-                                    alt="Post"
-                                    className="object-cover"
-                                  />
-                                ) : (
-                                  <div className="bg-base-300 flex items-center justify-center w-16 h-16 rounded">
-                                    <Image size={20} className="text-base-content/40" />
+                    {postsLoading ? (
+                      <div className="flex items-center justify-center py-12">
+                        <span className="loading loading-spinner loading-lg text-primary"></span>
+                      </div>
+                    ) :
+                      (
+
+                        userPosts.docs.map((post) => (
+                          <tr key={post._id} className="hover">
+                            {/* Post */}
+                            <td>
+                              <div className="flex items-start gap-3">
+                                <div className="avatar">
+                                  <div className="mask mask-squircle w-16 h-16">
+                                    {post.image ? (
+                                      <img
+                                        src={post.image}
+                                        alt="Post"
+                                        className="object-cover"
+                                      />
+                                    ) : (
+                                      <div className="bg-base-300 flex items-center justify-center w-16 h-16 rounded">
+                                        <Image size={20} className="text-base-content/40" />
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                                <div className="flex-1">
+                                  <p className="text-sm line-clamp-3">{post.desc}</p>
+                                </div>
+                              </div>
+                            </td>
+
+                            {/* Contest */}
+                            <td className="text-sm">{post.contest?.title || "No Contest"}</td>
+
+                            {/* Engagement */}
+                            <td>
+                              <div className="flex flex-col gap-1">
+                                <div className="flex items-center gap-2 text-xs">
+                                  <Heart size={12} className="text-red-500" />
+                                  <span>{post.likes_count || 0} likes</span>
+                                </div>
+                                <div className="flex items-center gap-2 text-xs">
+                                  <ThumbsDown size={12} className="text-gray-500" />
+                                  <span>{post.dislikes_count || 0} dislikes</span>
+                                </div>
+                                <div className="flex items-center gap-2 text-xs">
+                                  <Eye size={12} className="text-blue-500" />
+                                  <span>{post.viewsCount || 0} views</span>
+                                </div>
+                              </div>
+                            </td>
+
+                            {/* Status */}
+                            <td>
+                              <div className="flex flex-col gap-1">
+                                <div
+                                  className={`badge w-[110px] badge-sm ${post.status === "Published"
+                                    ? "bg-success"
+                                    : post.status === "Draft"
+                                      ? "bg-warning"
+                                      : "bg-error"
+                                    }`}
+                                >
+                                  {post.status}
+                                </div>
+
+                                {post.el_status && (
+                                  <div className="badge w-[110px] badge-sm badge-secondary">
+                                    {post.el_status}
+                                  </div>
+                                )}
+
+                                {post.trending === 1 && (
+                                  <div className="badge badge-sm badge-error flex items-center gap-1">
+                                    <TrendingUp size={10} />
+                                    Trending
                                   </div>
                                 )}
                               </div>
-                            </div>
-                            <div className="flex-1">
-                              <p className="text-sm line-clamp-3">{post.desc}</p>
-                            </div>
-                          </div>
-                        </td>
+                            </td>
 
-                        {/* Contest */}
-                        <td className="text-sm">
-                          {post.contest?.title || "No Contest"}
-                        </td>
+                            {/* Published */}
+                            <td className="text-sm">
+                              {new Date(post.createdAt).toLocaleDateString("en-GB", {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                              })}
+                            </td>
 
-                        {/* Engagement */}
-                        <td>
-                          <div className="flex flex-col gap-1">
-                            <div className="flex items-center gap-2 text-xs">
-                              <Heart size={12} className="text-red-500" />
-                              <span>{post.likes_count || 0} likes</span>
-                            </div>
-                            <div className="flex items-center gap-2 text-xs">
-                              <ThumbsDown size={12} className="text-gray-500" />
-                              <span>{post.dislikes_count || 0} dislikes</span>
-                            </div>
-                            <div className="flex items-center gap-2 text-xs">
-                              <Eye size={12} className="text-blue-500" />
-                              <span>{post.viewsCount || 0} views</span>
-                            </div>
-                          </div>
-                        </td>
-
-                        {/* Status */}
-                        <td>
-                          <div className="flex flex-col gap-1">
-                            <div className={`badge w-[110px] badge-sm 
-                            ${post.status === 'Published' ?
-                                'bg-success' :
-                                post.status === 'Draft' ?
-                                  'bg-warning' : 'bg-error'
-                              }
-                              `}>
-                              {post.status}
-                            </div>
-                            {post.el_status && (
-                              <div className="badge w-[110px] badge-sm badge-secondary">
-                                {post.el_status}
+                            {/* Boosted */}
+                            <td>
+                              <div
+                                className={`flex w-[100px] justify-center rounded-lg text-white ${post.is_boosted ? "bg-success" : "bg-secondary"
+                                  }`}
+                              >
+                                {post.is_boosted ? "Boosted" : "Not Boosted"}
                               </div>
-                            )}
-                            {post.trending === 1 && (
-                              <div className="badge badge-sm badge-error flex items-center gap-1">
-                                <TrendingUp size={10} />
-                                Trending
-                              </div>
-                            )}
-                          </div>
-                        </td>
+                            </td>
 
-                        {/* Published */}
-                        <td className="text-sm">
-                          {new Date(post.createdAt).toLocaleDateString("en-GB", {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric",
-                          })}
-                        </td>
+                            {/* Actions */}
+                            <td>
+                              <Link
+                                to={`/posts/${post._id}`}
+                                className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
+                              >
+                                <Eye size={14} />
+                                View
+                              </Link>
+                            </td>
+                          </tr>
+                        ))
 
-                        {/* Boost */}
-                        <td>
+                      )}
 
-
-                          <div
-                            className={`flex w-[100px] justify-center rounded-lg text-white    ${post.is_boosted ? "bg-success" : "bg-secondary"
-                              }`}
-                          >
-                            {post.is_boosted ? "Boosted" : "Not Boosted"}
-                          </div>
-                        </td>
-
-                        {/* Actions */}
-                        <td>
-                          <Link
-                            to={`/posts/${post._id}`}
-                            className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
-                          >
-                            <Eye size={14} />
-                            View
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
                   </tbody>
                 </table>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <Image size={48} className="text-base-content/30 mb-4" />
-                <h3 className="text-lg font-semibold text-base-content/70">
-                  No posts found
-                </h3>
-                <p className="text-base-content/50">
-                  This user hasn&apos;t created any posts yet
-                </p>
-              </div>
+              <p className="text-center text-sm text-gray-500 mt-4">No posts found.</p>
             )}
+
 
             {/* Pagination */}
             {userPosts?.docs?.length > 0 && (

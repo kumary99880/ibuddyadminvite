@@ -317,6 +317,7 @@ export default function UsersIndex() {
                       <th className="font-semibold">Contact Info</th>
                       <th className="font-semibold">Stats</th>
                       <th className="font-semibold">Demographics</th>
+                      <th className="font-semibold">Blocked/Unblocked</th>
                       <th className="font-semibold">Post Reports Count</th>
                       <th className="font-semibold">Activity</th>
                       <th className="font-semibold">Joined</th>
@@ -380,7 +381,11 @@ export default function UsersIndex() {
                         </td>
 
                         <td>
-                          {item.postReports_count}
+                          {item.blocked === true ? "Blocked" : "Unblocked"}
+                        </td>
+
+                        <td>
+                          {item.postReports_count ? item.postReports_count : "Null"}
                         </td>
 
                         {/* Activity */}
