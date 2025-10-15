@@ -54,8 +54,8 @@ export default function UsersIndex() {
       to: '',
       search: '',
       sortBy: '',
-      blocked:'All',
-      sortByPostReports:''
+      blocked: 'All',
+      sortByPostReports: ''
     }
   })
 
@@ -126,7 +126,7 @@ export default function UsersIndex() {
     searchParams.set('to', data.to)
     searchParams.set('q', data.q)
 
-   
+
     searchParams.set('blocked', data.blocked)
     searchParams.set('sortByPostReports', data.sortByPostReports)
 
@@ -236,13 +236,13 @@ export default function UsersIndex() {
               </div>
 
               {/* Blocked */}
-              
+
               <div>
                 <label className="label">
                   <span className="label-text font-medium flex items-center gap-2">
                     <LockKeyhole size={16} />
-                    
-                   Blocked
+
+                    Blocked
                   </span>
                 </label>
                 <select className="select select-bordered w-full" {...register('blocked')}>
@@ -276,7 +276,7 @@ export default function UsersIndex() {
               <div>
                 <label className='label'>
                   <span className='label-text font-medium flex items-center gap-2'>
-                    <ArrowUpDown size={16}/>
+                    <ArrowUpDown size={16} />
                     sort By Post Reports
                   </span>
                 </label>
@@ -303,28 +303,31 @@ export default function UsersIndex() {
       {/* Users Table Card */}
       <div className="card bg-base-200 shadow-lg">
         <div className="card-body p-0">
-          {loading ? (
-            <div className="flex items-center justify-center py-12">
-              <span className="loading loading-spinner loading-lg text-primary"></span>
-            </div>
-          ) : (
-            <>
-              <div className="overflow-x-auto">
-                <table className="table table-zebra">
-                  <thead className="bg-primary text-primary-content">
-                    <tr>
-                      <th className="font-semibold">User</th>
-                      <th className="font-semibold">Contact Info</th>
-                      <th className="font-semibold">Stats</th>
-                      <th className="font-semibold">Demographics</th>
-                      <th className="font-semibold">Post Reports Count</th>
-                      <th className="font-semibold">Activity</th>
-                      <th className="font-semibold">Joined</th>
-                      <th className="font-semibold">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {users?.docs?.map((item, index) => (
+
+          <>
+            <div className="overflow-x-auto">
+              <table className="table table-zebra">
+                <thead className="bg-primary text-primary-content">
+                  <tr>
+                    <th className="font-semibold">User</th>
+                    <th className="font-semibold">Contact Info</th>
+                    <th className="font-semibold">Stats</th>
+                    <th className="font-semibold">Demographics</th>
+                    <th className="font-semibold">Blocked/Unblocked</th>
+                    <th className="font-semibold">Post Reports Count</th>
+                    <th className="font-semibold">Activity</th>
+                    <th className="font-semibold">Joined</th>
+                    <th className="font-semibold">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {loading ? (
+                    <div className="flex flex-row items-center justify-center gap-4 py-12 animate-pulse">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <h1 className="font-semibold text-gray-400 text-lg">Loading...</h1>
+                    </div>
+                  ) : (
+                    users?.docs?.map((item, index) => (
                       <tr key={item.id || index} className="hover">
                         {/* User Info */}
                         <td>
@@ -380,7 +383,11 @@ export default function UsersIndex() {
                         </td>
 
                         <td>
-                          {item.postReports_count}
+                          {item.blocked === true ? "Blocked" : "Unblocked"}
+                        </td>
+
+                        <td>
+                          {item.postReports_count ? item.postReports_count : "Null"}
                         </td>
 
                         {/* Activity */}
@@ -425,28 +432,31 @@ export default function UsersIndex() {
                           </Link>
                         </td>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    ))
+                  )
+                  }
+
+                </tbody>
+              </table>
+            </div>
+
+            {/* Empty State */}
+            {users?.docs?.length === 0 && (
+              <div className="flex flex-col items-center justify-center py-12 text-center">
+                <Users size={48} className="text-base-content/30 mb-4" />
+                <h3 className="text-lg font-semibold text-base-content/70">No users found</h3>
+                <p className="text-base-content/50">Try adjusting your search criteria</p>
               </div>
+            )}
 
-              {/* Empty State */}
-              {users?.docs?.length === 0 && (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <Users size={48} className="text-base-content/30 mb-4" />
-                  <h3 className="text-lg font-semibold text-base-content/70">No users found</h3>
-                  <p className="text-base-content/50">Try adjusting your search criteria</p>
-                </div>
-              )}
+            {/* Pagination */}
+            {users && users.docs.length > 0 && (
+              <div className="border-t border-base-300 p-4">
+                <Pagination data={users} />
+              </div>
+            )}
+          </>
 
-              {/* Pagination */}
-              {users && users.docs.length > 0 && (
-                <div className="border-t border-base-300 p-4">
-                  <Pagination data={users} />
-                </div>
-              )}
-            </>
-          )}
         </div>
       </div>
 
