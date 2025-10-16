@@ -1041,7 +1041,7 @@ export default function UserDetail() {
             ) : (
               <div className="text-center py-8">
                 <FileText size={48} className="mx-auto text-base-content/30 mb-4" />
-                <p className="text-base-content/60">No post reports found for this user.</p>
+                <p className="text-base-content/60">No Comments found for this user.</p>
               </div>
             )}
 
