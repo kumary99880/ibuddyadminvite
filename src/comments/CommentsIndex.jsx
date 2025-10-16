@@ -1,6 +1,6 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { 
   MessageCircle,
   User,
@@ -17,6 +17,8 @@ export default function CommentsIndex() {
   const [comments, setComments] = useState([])
   const [loading, setLoading] = useState(false)
   const [searchParams, setSearchParams] = useSearchParams()
+
+  
 
   const { register, handleSubmit, watch } = useForm({
     defaultValues: {
@@ -174,7 +176,7 @@ export default function CommentsIndex() {
                     <tr>
                       <th className="font-semibold">Comment</th>
                       <th className="font-semibold">User</th>
-                      <th className="font-semibold">Post</th>
+                   
                       <th className="font-semibold">Reply To</th>
                       <th className="font-semibold">Status</th>
                       <th className="font-semibold">Created</th>
@@ -199,25 +201,12 @@ export default function CommentsIndex() {
                               <div className="font-medium">{item.user?.name}</div>
                               <Link
                                 to={`/users/${item.user?._id}`}
-                                className="text-xs text-base-content/70">@{item.user?.username}</Link>
+                                className="text-xs hover:text-blue-500 border-b border-blue-500 text-base-content/70">@{item.user?.username}</Link>
                             </div>
                           </div>
                         </td>
 
-                        {/* Post */}
-                        <td>
-                          {item.post ? (
-                            <Link
-                              to={`/posts/${item.post._id}`}
-                              className="link link-warning text-sm flex items-center gap-1"
-                            >
-                              View Post
-                              <ExternalLink size={10} />
-                            </Link>
-                          ) : (
-                            <span className="text-sm text-base-content/50">No post</span>
-                          )}
-                        </td>
+                       
 
                         {/* Reply To */}
                         <td>

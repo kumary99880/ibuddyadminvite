@@ -4,10 +4,10 @@
 
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
 import Modal from '../components/Modal'
 import TableCell from '../components/TableCell'
-import { Download, Edit } from 'lucide-react'
+import { Download, Edit, Link } from 'lucide-react'
 import { toast } from 'react-toastify'
 import InputLabel from '../components/InputLabel'
 import Select from '../components/Select'
@@ -19,6 +19,7 @@ import TextBox from '../components/TextBox'
 import { useForm } from 'react-hook-form'
 
 export default function PostDetails() {
+
     const { id } = useParams()
     const [post, setPost] = useState(null)
     const [contests, setContests] = useState([])
@@ -29,6 +30,8 @@ export default function PostDetails() {
     const [showRejectModal, setShowRejectModal] = useState(false)
     const [changingStatus, setChangingStatus] = useState(false)
     const [reason, setReason] = useState('')
+
+    const navigate = useNavigate()
 
     const tabs = ['Information',]
     const [selTab, setSelTab] = useState(tabs[0])
@@ -233,10 +236,16 @@ export default function PostDetails() {
                                                     <TableCell>Caption</TableCell>
                                                     <TableCell>{post.desc}</TableCell>
                                                 </tr>
+
                                                 <tr>
                                                     <TableCell>User</TableCell>
-                                                    <TableCell>{post.user?.name} ({post.user?.username})</TableCell>
+                                                    <TableCell>
+                                                        <span onClick={()=>navigate(`/users/${post.user?._id}`)} className="cursor-pointer border-b border-blue-500 hover:text-blue-500">
+                                                            {post.user?.name} ({post.user?.username})
+                                                        </span>
+                                                    </TableCell>
                                                 </tr>
+
                                                 <tr>
                                                     <TableCell>Contest</TableCell>
                                                     <TableCell>
@@ -263,7 +272,7 @@ export default function PostDetails() {
                                                     <TableCell>{post.engagement ? post.engagement : 'Null'}</TableCell>
                                                 </tr>
                                                 <tr>
-                                                    <TableCell>Blocked Reason</TableCell>
+                                                    <TableCell> {(post.isBlocked === false || post.isBlocked == null) ? 'Blocked Reason' : 'Unblocked Reason'}</TableCell>
                                                     <TableCell>{post.blocked_reason ? post.blocked_reason : 'Null'}</TableCell>
                                                 </tr>
                                                 <tr>

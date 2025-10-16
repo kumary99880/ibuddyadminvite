@@ -387,7 +387,7 @@ export default function UsersIndex() {
                         </td>
 
                         <td>
-                          {item.postReports_count ? item.postReports_count : "Null"}
+                          {item.postReports_count ? item.postReports_count : 0}
                         </td>
 
                         {/* Activity */}

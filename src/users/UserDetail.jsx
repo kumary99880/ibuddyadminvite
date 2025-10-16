@@ -18,7 +18,14 @@ import {
   Eye,
   Image,
   TrendingUp,
-  X
+  X,
+  CreditCard,
+  DollarSign,
+  Trophy,
+  FileText,
+  Ticket,
+  MessageCircle,
+  FolderClosed
 } from 'lucide-react'
 import axios from 'axios'
 import FollowersList from './FollowersList'
@@ -34,8 +41,12 @@ export default function UserDetail() {
   const { id } = useParams()
   const [user, setUser] = useState(null)
   const [userPosts, setUserPosts] = useState([])
+  const [userTransaction, setUserTransaction] = useState([])
+  const [userPostReports, setUserPostReports] = useState([])
+  const [userComments, setUserComments] = useState([])
   const [loading, setLoading] = useState(true)
   const [postsLoading, setPostsLoading] = useState(false)
+  const [transactionLoading, setTransactions] = useState(false)
   const [previousImage, setPreviousImage] = useState(false)
   const [error, setError] = useState(null)
   const [activeTab, setActiveTab] = useState('profile')
@@ -91,16 +102,120 @@ export default function UserDetail() {
   };
 
 
+  const getUserTransactions = async (page) => {
+    try {
+      setTransactions(true);
+
+      const response = await axios.get(
+        `${import.meta.env.VITE_BASE_URL}/admin/transactions`,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+          params: {
+            user_id: id,
+            page: page,
+            limit: 10
+          },
+        }
+      );
+
+      setUserTransaction(response.data.data || []);
+    } catch (error) {
+      console.error("Error fetching user posts:", error);
+    } finally {
+      setTransactions(false);
+    }
+  };
+
+
+  const getUserPostReports = async (page) => {
+    try {
+      setLoading(true);
+
+      const response = await axios.get(
+        `${import.meta.env.VITE_BASE_URL}/admin/post-report`,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+          params: {
+            user_id: id,
+            page: page,
+            limit: 10
+          },
+        }
+      );
+
+      setUserPostReports(response.data.data || []);
+    } catch (error) {
+      console.error("Error fetching user posts:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  const getUserComments = async (page) => {
+    try {
+      setLoading(true);
+
+      const response = await axios.get(
+        `${import.meta.env.VITE_BASE_URL}/admin/comments`,
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+          params: {
+            user_id: id, 
+            page:page,  
+            limit: 10
+          },
+        }
+      );
+
+      setUserComments(response.data.data || []);
+    } catch (error) {
+      console.error("Error fetching user posts:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
   useEffect(() => {
     if (id) {
       getUser()
       getUserPosts(searchParams.get('page') || 1)
+      getUserTransactions(searchParams.get('page') || 1)
+      getUserPostReports(searchParams.get('page') || 1)
+      getUserComments(searchParams.get('page') || 1)
     }
   }, [id, searchParams])
 
   useEffect(() => {
     if (id && activeTab === 'posts') {
       getUserPosts()
+    }
+  }, [id, activeTab])
+
+  useEffect(() => {
+    if (id && activeTab === 'transactions') {
+      getUserTransactions()
+    }
+  }, [id, activeTab])
+
+
+  useEffect(() => {
+    if (id && activeTab === 'postReports') {
+      getUserPostReports()
+    }
+  }, [id, activeTab])
+
+
+  useEffect(() => {
+    if (id && activeTab === 'comments') {
+      getUserComments()
     }
   }, [id, activeTab])
 
@@ -212,11 +327,43 @@ export default function UserDetail() {
           onClick={() => setActiveTab('posts')}
         >
           <Image size={16} className="mr-2" />
-          Posts ({user.postCount ? user.postCount : 0})
+          Posts ({userPosts.totalDocs || 0})
         </button>
+
+        <button
+          className={`tab tab-lg ${activeTab === 'transactions' ? 'tab-active' : ''}`}
+          onClick={() => setActiveTab('transactions')}
+        >
+          <CreditCard size={16} className="mr-2" />
+          Transactions
+          ({userTransaction.totalDocs || 0})
+        </button>
+
+
+        <button
+          className={`tab tab-lg ${activeTab === 'postReports' ? 'tab-active' : ''}`}
+          onClick={() => setActiveTab('postReports')}
+        >
+          <FolderClosed size={16} className="mr-2" />
+          Post Reports
+          ({userPostReports.totalDocs || 0})
+        </button>
+
+        <button
+          className={`tab tab-lg ${activeTab === 'comments' ? 'tab-active' : ''}`}
+          onClick={() => setActiveTab('comments')}
+        >
+          <MessageCircle size={16} className="mr-2" />
+          Comments
+          ({userComments.totalDocs || 0})
+        </button>
+
       </div>
 
+
+
       {/* Tab Content */}
+
       {activeTab === 'profile' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* User Profile Card */}
@@ -481,14 +628,11 @@ export default function UserDetail() {
 
 
 
-      {/* Posts Tab */}
+      {/* Posts Content */}
       {activeTab === 'posts' && (
         <div className="card bg-base-200 shadow-lg">
           <div className="card-body">
-            <h3 className="card-title flex items-center gap-2 mb-4">
-              <Image className="text-primary" size={20} />
-              User Posts
-            </h3>
+            
 
             {/* {postsLoading ? (
               <div className="flex items-center justify-center py-12">
@@ -645,6 +789,380 @@ export default function UserDetail() {
           </div>
         </div>
       )}
+
+
+      {/* Transactions Content */}
+      {activeTab === 'transactions' && (
+        <div className="card bg-base-200 shadow-lg">
+          <div className="card-body">
+            
+
+            {userTransaction?.docs?.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="table table-zebra">
+                  <thead className="bg-primary text-primary-content">
+                    <tr>
+                      <th className="font-semibold">Transaction ID</th>
+                      <th className="font-semibold">Amount</th>
+                      <th className="font-semibold">Type</th>
+                      <th className="font-semibold">Related Content</th>
+                      <th className="font-semibold">Payment Info</th>
+                      <th className="font-semibold">Status</th>
+                      <th className="font-semibold">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {userTransaction?.docs?.map((item, index) => (
+                      <tr key={item._id} className="hover">
+                        {/* Transaction ID */}
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <CreditCard size={16} className="text-primary" />
+                            <code className="bg-base-300 px-2 py-1 rounded text-sm">
+                              {item.txn_id}
+                            </code>
+                          </div>
+                        </td>
+
+                        {/* Amount */}
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <DollarSign size={16} className="text-success" />
+                            <span className="font-bold text-success">Rs.{item.amount}</span>
+                          </div>
+                        </td>
+
+                        {/* Type */}
+                        <td>
+                          <div className="space-y-1">
+                            {item.contest && (
+                              <div className="badge badge-warning">Contest</div>
+                            )}
+                            {item.post && (
+                              <div className="badge badge-info">Post</div>
+                            )}
+                            {item.eventTicket && (
+                              <div className="badge badge-secondary">Event Ticket</div>
+                            )}
+                            {item.advertisement && (
+                              <div className="badge badge-accent">Advertisement</div>
+                            )}
+                            {!item.contest && !item.post && !item.eventTicket && !item.advertisement && (
+                              <div className="badge badge-ghost">Other</div>
+                            )}
+                          </div>
+                        </td>
+
+                        {/* Related Content */}
+                        <td>
+                          <div className="space-y-1">
+                            {item.contest && (
+                              <div className="flex items-center gap-2">
+                                <Trophy size={14} className="text-warning" />
+                                <span className="text-sm">
+                                  Contest Payment
+                                </span>
+                              </div>
+                            )}
+                            {item.post && (
+                              <div className="flex items-center gap-2">
+                                <FileText size={14} className="text-info" />
+                                <span className="text-sm">
+                                  Post Payment
+                                </span>
+                              </div>
+                            )}
+                            {item.eventTicket && (
+                              <div className="flex items-center gap-2">
+                                <Ticket size={14} className="text-secondary" />
+                                <span className="text-sm">
+                                  Event Ticket
+                                </span>
+                              </div>
+                            )}
+                            {!item.contest && !item.post && !item.eventTicket && (
+                              <span className="text-sm text-base-content/50">General Transaction</span>
+                            )}
+                          </div>
+                        </td>
+
+                        {/* Payment Info */}
+                        <td>
+                          <div className="text-sm space-y-1">
+                            {item.mihpayid && (
+                              <>
+                                <div className="text-base-content/70">MIH Pay ID:</div>
+                                <code className="bg-base-300 px-1 py-0.5 rounded text-xs">
+                                  {item.mihpayid}
+                                </code>
+                              </>
+                            )}
+                            {item.pg_type && (
+                              <div className="text-base-content/70">
+                                Type: {item.pg_type}
+                              </div>
+                            )}
+                            {!item.mihpayid && !item.pg_type && (
+                              <span className="text-base-content/50">N/A</span>
+                            )}
+                          </div>
+                        </td>
+
+                        {/* Status */}
+                        <td>
+                          <div className={`badge ${item.status === 'Pending' ? 'badge-warning' :
+                            item.status === 'success' ? 'badge-success' :
+                              item.status === 'failure' ? 'badge-error' :
+                                'badge-warning'
+                            } badge-lg`}>
+                            {item.status}
+                          </div>
+                        </td>
+
+                        {/* Date */}
+                        <td>
+                          <div className="text-sm space-y-1">
+                            <div>{item.createdAt}</div>
+                            {item.updatedAt !== item.createdAt && (
+                              <div className="text-xs text-base-content/50">
+                                Updated: {new Date(item.updatedAt).toLocaleDateString()}
+                              </div>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <CreditCard size={48} className="mx-auto text-base-content/30 mb-4" />
+                <p className="text-base-content/60">No transactions found for this user.</p>
+              </div>
+            )}
+
+            {/* Show transaction count */}
+            {/* Pagination */}
+            {userTransaction?.docs?.length > 0 && (
+              <div className="border-t border-base-300 p-4">
+                <Pagination data={userTransaction} />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+
+
+      {/* Post Reports Content */}
+
+      {activeTab === 'postReports' && (
+        <div className="card bg-base-200 shadow-lg">
+          <div className="card-body">
+           
+
+            {userPostReports?.docs?.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="table table-zebra">
+                  <thead className="bg-primary text-primary-content">
+                    <tr>
+                      <th className="font-semibold">Post Content</th>
+                      <th className="font-semibold">User</th>
+                      <th className="font-semibold">Reason</th>
+                      <th className="font-semibold">Reported At</th>
+                      {/* <th className="font-semibold">Actions</th> */}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {userPostReports.docs.map((item, index) => (
+                      <tr key={item._id || index} className="hover">
+                        {/* Post Content */}
+                        <td>
+                          <div
+                            className="flex items-start gap-4 cursor-pointer"
+                            onClick={() => navigate(`/posts/${item.post._id}`)}
+                          >
+                            <div className="avatar">
+                              <div className="mask mask-squircle w-16 h-16">
+                                {item.post?.image && (
+                                  <img
+                                    src={item.post.image}
+                                    alt="Post"
+                                    className="object-cover"
+                                  />
+                                )}
+                              </div>
+                            </div>
+                            <div className="flex-1">
+                              <p className="text-sm line-clamp-3 max-w-xs">
+                                {item.post?.desc}
+                              </p>
+                              <a className='hover:text-blue-500 border-b border-blue-500'>View post</a>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Author */}
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <User size={16} className="text-info" />
+                            <div>
+                              <div className="font-medium">{item.user?.name}</div>
+                              <Link
+                                to={`/users/${item.user?._id}`}
+                                className="text-xs text-base-content/70"
+                              >
+                                @{item.user?.username}
+                              </Link>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Reason */}
+                        <td>{item.reason}</td>
+
+                        {/* Reported Date */}
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <Calendar size={12} className="text-gray-500" />
+                            <span className="text-sm">
+                              {item.createdAt
+                                ? new Date(item.createdAt).toLocaleDateString()
+                                : "N/A"}
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <FileText size={48} className="mx-auto text-base-content/30 mb-4" />
+                <p className="text-base-content/60">No post reports found for this user.</p>
+              </div>
+            )}
+
+            {/* Pagination */}
+            {userPostReports?.docs?.length > 0 && (
+              <div className="border-t border-base-300 p-4">
+                <Pagination data={userPostReports} />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+
+      {/* Post Reports Content */}
+
+      {activeTab === 'comments' && (
+        <div className="card bg-base-200 shadow-lg">
+          <div className="card-body">
+           
+
+            {userComments?.docs?.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="table table-zebra">
+                  <thead className="bg-primary text-primary-content">
+                    <tr>
+                      <th className="font-semibold">Comment</th>
+                      <th className="font-semibold">User</th>
+                   
+                      <th className="font-semibold">Reply To</th>
+                      <th className="font-semibold">Status</th>
+                      <th className="font-semibold">Created</th>
+                      <th className="font-semibold">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {userComments?.docs?.map((item, index) => (
+                      <tr key={item._id || index} className="hover">
+                        {/* Comment Text */}
+                        <td>
+                          <p className="text-sm line-clamp-3 max-w-xs">
+                            {item.comment}
+                          </p>
+                        </td>
+
+                        {/* User */}
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <User size={16} className="text-info" />
+                            <div>
+                              <div className="font-medium">{item.user?.name}</div>
+                              <Link
+                                to={`/users/${item.user?._id}`}
+                                className="text-xs text-base-content/70">@{item.user?.username}</Link>
+                            </div>
+                          </div>
+                        </td>
+
+                    
+
+                        {/* Reply To */}
+                        <td>
+                          {
+                            item.reply_to_comment?.name
+                          }
+
+                        </td>
+
+                        {/* Status */}
+                        <td>
+                          <div className='w-[120px]'>
+                            <div className={`flex justify-center rounded-lg ${item.status === 1 ? 'bg-success' : 'bg-error'}`}>
+                              {item.status === 1 ? 'Active' : 'Disabled'}
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Created Date */}
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <Calendar size={12} className="text-gray-500" />
+                            <span className="text-sm">
+                              {new Date(item.createdAt).toLocaleDateString()}
+                            </span>
+                          </div>
+                        </td>
+
+                        {/* Actions */}
+                        <td>
+                          {item.post && (
+                            <Link
+                              to={`/posts/${item.post._id}`}
+                              className="btn btn-ghost btn-sm text-primary hover:bg-primary hover:text-primary-content"
+                            >
+                              <Eye size={14} />
+                              View Post
+                            </Link>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <FileText size={48} className="mx-auto text-base-content/30 mb-4" />
+                <p className="text-base-content/60">No post reports found for this user.</p>
+              </div>
+            )}
+
+            {/* Pagination */}
+            {userComments?.docs?.length > 0 && (
+              <div className="border-t border-base-300 p-4">
+                <Pagination data={userComments} />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
 
 
 

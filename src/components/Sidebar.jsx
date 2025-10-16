@@ -18,7 +18,8 @@ import {
   ClipboardList,
   CreditCard,
   Factory,
-  FolderClosed
+  FolderClosed,
+  MessageCircle
 } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router";
 import useApp from "../contexts/AppContext";
@@ -58,7 +59,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
     
 
    
-    { type: "link", name: "comments", label: "Comments", icon: Image, path: "/comments" },
+    { type: "link", name: "comments", label: "Comments", icon: MessageCircle, path: "/comments" },
 
 
     { type: "link", name: "posts", label: "Posts", icon: Image, path: "/posts" },
