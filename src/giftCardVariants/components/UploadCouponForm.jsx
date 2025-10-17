@@ -84,9 +84,10 @@ export default function UploadCouponForm({ gift_card_variant_id, onCreate }) {
 
 
 
-                <PrimaryButton
+                <button
+                className='btn btn-primary'
                     disabled={isSubmitting}
-                    type='submit'>Upload</PrimaryButton>
+                    type='submit'>Upload</button>
             </form>
         </div>
     )

@@ -118,9 +118,11 @@ export default function EditVariantForm({ onUpdate, variant }) {
                     <InputError message={errors.gift_card_brand_id?.message} />
                 </div>
 
-                <PrimaryButton disabled={isSubmitting} type='submit'>
+                <button
+                className='btn btn-primary'
+                 disabled={isSubmitting} type='submit'>
                     Update
-                </PrimaryButton>
+                </button>
             </form>
         </div>
     )

@@ -79,9 +79,9 @@ export default function VariantDetail() {
                     </div>
 
                     <div>
-                        <PrimaryButton>
+                        <button className='btn btn-primary'>
                             Edit
-                        </PrimaryButton>
+                        </button>
                     </div>
 
 
@@ -93,11 +93,12 @@ export default function VariantDetail() {
                 <div className='flex items-center justify-between px-4'>
                     <h4>Gift Cards</h4>
 
-                    <PrimaryButton
+                    <button
+                    className='btn btn-primary'
                     onClick={() => {
                         setShowUploadModal(true)
                     }}
-                    >Create new</PrimaryButton>
+                    >Create new</button>
                    
                 </div>
 

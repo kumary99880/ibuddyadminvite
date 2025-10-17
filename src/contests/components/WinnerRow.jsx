@@ -9,7 +9,7 @@ import axios from 'axios'
 
 export default function WinnerRow({ item, index, contest, giftCardBrands }) {
 
-    const { trigger,  register, setValue, handleSubmit, formState: { errors, isSubmitting } } = useForm({
+    const { trigger, register, setValue, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         defaultValues: {
             title: '',
             amount: item.prize?.amount || '',
@@ -26,10 +26,10 @@ export default function WinnerRow({ item, index, contest, giftCardBrands }) {
 
     async function onSubmit(data) {
         try {
-            console.log(data)
-            const response = await axios.post(import.meta.env.VITE_BASE_URL+'/admin/gift-cards',data)
-            const jsonRes= response.data
-            if(jsonRes.success){
+
+            const response = await axios.post(import.meta.env.VITE_BASE_URL + '/admin/gift-cards', data)
+            const jsonRes = response.data
+            if (jsonRes.success) {
                 toast.success('Gift Card created successfully')
             }
         } catch (error) {
@@ -73,7 +73,7 @@ export default function WinnerRow({ item, index, contest, giftCardBrands }) {
                     {...register('amount')}
                     onChange={(e) => {
                         console.log(e.target.value)
-                        setValue('title','Gift Card Worth Rs'+ e.target.value)
+                        setValue('title', 'Gift Card Worth Rs' + e.target.value)
                     }}
                     placeholder="Amount"
                 />
@@ -98,19 +98,22 @@ export default function WinnerRow({ item, index, contest, giftCardBrands }) {
 
             <TableCell>
                 {item.prize != null ? (
-                    <PrimaryButton disabled={isSubmitting} onClick={() => {}}>
+                    <button
+                        className='btn btn-primary'
+                        disabled={isSubmitting} onClick={() => { }}>
                         PAID
-                    </PrimaryButton>
+                    </button>
                 ) : (
                     // Instead of wrapping a form in a table row (which is invalid HTML),
                     // we use handleSubmit on the button click.
-                    <PrimaryButton
+                    <button
                         type="button"
+                        className='btn btn-primary'
                         disabled={isSubmitting}
                         onClick={handleSubmit(onSubmit)}
                     >
                         Create
-                    </PrimaryButton>
+                    </button>
                 )}
             </TableCell>
         </tr>
