@@ -44,6 +44,7 @@ export default function UserDetail() {
   const [userTransaction, setUserTransaction] = useState([])
   const [userPostReports, setUserPostReports] = useState([])
   const [userComments, setUserComments] = useState([])
+  const [userLoginActivity, setLoginActivity] = useState([])
   const [loading, setLoading] = useState(true)
   const [postsLoading, setPostsLoading] = useState(false)
   const [transactionLoading, setTransactions] = useState(false)
@@ -67,9 +68,33 @@ export default function UserDetail() {
       setUser(response.data.data)
 
 
+
     } catch (error) {
       console.error('Error fetching user:', error)
       setError('Failed to load user details')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const getLoginActivity = async (page) => {
+    try {
+      setLoading(true)
+      const response = await axios.get(`${import.meta.env.VITE_BASE_URL}/admin/user-login-activity/${id}`, {
+        headers: {
+          Authorization: 'Bearer ' + localStorage.getItem('token')
+        },
+        params:{
+          page
+        }
+      })
+
+      setLoginActivity(response.data.data)
+
+
+    } catch (error) {
+      console.error('Error fetching getLoginActivity:', error)
+      setError('Failed to load getLoginActivity details')
     } finally {
       setLoading(false)
     }
@@ -167,8 +192,8 @@ export default function UserDetail() {
             Authorization: "Bearer " + localStorage.getItem("token"),
           },
           params: {
-            user_id: id, 
-            page:page,  
+            user_id: id,
+            page: page,
             limit: 10
           },
         }
@@ -190,6 +215,7 @@ export default function UserDetail() {
       getUserTransactions(searchParams.get('page') || 1)
       getUserPostReports(searchParams.get('page') || 1)
       getUserComments(searchParams.get('page') || 1)
+      getLoginActivity(searchParams.get('page') || 1)
     }
   }, [id, searchParams])
 
@@ -197,27 +223,25 @@ export default function UserDetail() {
     if (id && activeTab === 'posts') {
       getUserPosts()
     }
-  }, [id, activeTab])
 
-  useEffect(() => {
     if (id && activeTab === 'transactions') {
       getUserTransactions()
     }
-  }, [id, activeTab])
 
-
-  useEffect(() => {
     if (id && activeTab === 'postReports') {
       getUserPostReports()
     }
-  }, [id, activeTab])
 
-
-  useEffect(() => {
     if (id && activeTab === 'comments') {
       getUserComments()
     }
+
+    if (id && activeTab === 'loginActivity') {
+      getLoginActivity()
+    }
   }, [id, activeTab])
+
+
 
 
   const BlockUser = async (blocked) => {
@@ -356,6 +380,16 @@ export default function UserDetail() {
           <MessageCircle size={16} className="mr-2" />
           Comments
           ({userComments.totalDocs || 0})
+        </button>
+
+
+        <button
+          className={`tab tab-lg ${activeTab === 'loginActivity' ? 'tab-active' : ''}`}
+          onClick={() => setActiveTab('loginActivity')}
+        >
+          <MessageCircle size={16} className="mr-2" />
+          Login Activity
+          ({userLoginActivity.totalDocs || 0})
         </button>
 
       </div>
@@ -632,7 +666,7 @@ export default function UserDetail() {
       {activeTab === 'posts' && (
         <div className="card bg-base-200 shadow-lg">
           <div className="card-body">
-            
+
 
             {/* {postsLoading ? (
               <div className="flex items-center justify-center py-12">
@@ -795,7 +829,7 @@ export default function UserDetail() {
       {activeTab === 'transactions' && (
         <div className="card bg-base-200 shadow-lg">
           <div className="card-body">
-            
+
 
             {userTransaction?.docs?.length > 0 ? (
               <div className="overflow-x-auto">
@@ -960,7 +994,7 @@ export default function UserDetail() {
       {activeTab === 'postReports' && (
         <div className="card bg-base-200 shadow-lg">
           <div className="card-body">
-           
+
 
             {userPostReports?.docs?.length > 0 ? (
               <div className="overflow-x-auto">
@@ -1061,7 +1095,7 @@ export default function UserDetail() {
       {activeTab === 'comments' && (
         <div className="card bg-base-200 shadow-lg">
           <div className="card-body">
-           
+
 
             {userComments?.docs?.length > 0 ? (
               <div className="overflow-x-auto">
@@ -1070,7 +1104,7 @@ export default function UserDetail() {
                     <tr>
                       <th className="font-semibold">Comment</th>
                       <th className="font-semibold">User</th>
-                   
+
                       <th className="font-semibold">Reply To</th>
                       <th className="font-semibold">Status</th>
                       <th className="font-semibold">Created</th>
@@ -1100,7 +1134,7 @@ export default function UserDetail() {
                           </div>
                         </td>
 
-                    
+
 
                         {/* Reply To */}
                         <td>
@@ -1163,6 +1197,65 @@ export default function UserDetail() {
         </div>
       )}
 
+
+      {/* Post Reports Content */}
+
+      {activeTab === 'loginActivity' && (
+        <div className="card bg-base-200 shadow-lg">
+          <div className="card-body">
+
+
+            {userLoginActivity?.docs?.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="table table-zebra">
+                  <thead className="bg-primary text-primary-content">
+                    <tr>
+                      <th className="font-semibold">IP Address</th>
+                      <th className="font-semibold">Login Time</th>
+
+
+
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {userLoginActivity?.docs?.map((item, index) => (
+                      <tr key={item._id || index} className="hover">
+                        {/* Comment Text */}
+                        <td>
+                          <p className="text-sm line-clamp-3 max-w-xs">
+                            {item.ip_address}
+                          </p>
+                        </td>
+
+                        {/* Reply To */}
+                        <td>
+                          {
+                            item.login_time
+                          }
+
+                        </td>
+
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <FileText size={48} className="mx-auto text-base-content/30 mb-4" />
+                <p className="text-base-content/60">No post reports found for this user.</p>
+              </div>
+            )}
+
+            {/* Pagination */}
+            {userLoginActivity?.docs?.length > 0 && (
+              <div className="border-t border-base-300 p-4">
+                <Pagination data={userLoginActivity} />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
 
 
