@@ -25,7 +25,8 @@ import {
   FileText,
   Ticket,
   MessageCircle,
-  FolderClosed
+  FolderClosed,
+  Key
 } from 'lucide-react'
 import axios from 'axios'
 import FollowersList from './FollowersList'
@@ -387,7 +388,8 @@ export default function UserDetail() {
           className={`tab tab-lg ${activeTab === 'loginActivity' ? 'tab-active' : ''}`}
           onClick={() => setActiveTab('loginActivity')}
         >
-          <MessageCircle size={16} className="mr-2" />
+          <Key size={16} className="mr-2" />
+         
           Login Activity
           ({userLoginActivity.totalDocs || 0})
         </button>
